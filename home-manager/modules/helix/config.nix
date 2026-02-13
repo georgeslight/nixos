@@ -10,6 +10,7 @@
         cursorline = true;
         mouse = true;
         color-modes = true;
+        bufferline = "always";
 
         lsp = {
           display-inlay-hints = true;
@@ -70,6 +71,10 @@
         };
         x = "select_line_below";
         X = "select_line_above";
+        
+        C-w = {
+          c = ":buffer-close";  
+        };
       };
 
       keys.insert = {
