@@ -1,12 +1,15 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
   inputs,
   ...
 }:
 
 {
   system.stateVersion = "25.05";
+
+  # nixpkgs.config.allowUnfree = true;
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   
@@ -32,6 +35,9 @@
     neofetch
     file
     unzip
+    pkgs-unstable.crush
+    pkgs-unstable.claude-code
+    bun
   ];
 
   # User configuration
