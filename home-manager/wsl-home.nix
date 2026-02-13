@@ -11,6 +11,7 @@
     ./modules/zsh.nix
     ./modules/helix/helix.nix
     ./modules/yazi.nix
+    # ./modules/crush.nix
   ];
 
   home.username = "ligero";
@@ -34,6 +35,7 @@
     lsof
     tmux
     glow
+    lazysql
   ];
 
   home.file = {
