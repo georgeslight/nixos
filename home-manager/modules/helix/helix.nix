@@ -48,12 +48,18 @@
     pkgs.taplo
     # YAML
     pkgs.yaml-language-server
+    # Prettierd
+    pkgs.prettierd
     # Docker
     pkgs.docker-compose-language-service
     pkgs.dockerfile-language-server-nodejs
     # SQL
     pkgs.python313Packages.sqlparse
 
+    # Java
+    pkgs.jdt-language-server
+    pkgs.google-java-format
+    # pkgs.temurin-jre-bin-17
     # TODO georges check scooter for project wide search
   ];
 

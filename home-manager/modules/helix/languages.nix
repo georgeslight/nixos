@@ -44,6 +44,24 @@
             ];
           };
         }
+        {
+          name = "java";
+          formatter = {
+            command = "google-java-format";
+            args = ["-"];
+          };
+          indent = {
+            tab-width = 4;
+            unit = "    ";
+          };
+        }
+        {
+          name = "yaml";
+          formatter = {
+            command = "prettierd";
+            args = [ ".yaml" ];
+          };
+        }
       ];
     };
   };
