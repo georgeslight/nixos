@@ -9,10 +9,9 @@
 {
   imports = [
     ./modules/zsh.nix
-    ./modules/zsh-wsl.nix
+    # ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
     ./modules/yazi.nix
-    # ./modules/crush.nix
     ./modules/lazysql.nix
   ];
 
@@ -37,7 +36,6 @@
     lsof
     tmux
     glow
-    # lazysql
   ];
 
   home.file = {
