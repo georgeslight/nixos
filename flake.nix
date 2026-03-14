@@ -46,7 +46,7 @@
         # the path to your home.nix.
         modules = [
           inputs.hyprdynamicmonitors.homeManagerModules.default
-          ./home-manager/home.nix
+          ./home/home.nix
         ];
 
         # Optionally use extraSpecialArgs

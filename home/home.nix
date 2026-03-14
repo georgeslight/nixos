@@ -16,6 +16,7 @@
     ./modules/gtk.nix
     ./modules/crush.nix
     ./modules/hyprdynamicmonitors.nix
+    # ./modules/ghostty.nix
   ];
 
   home.username = "ligero";
