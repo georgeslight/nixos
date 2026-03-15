@@ -7,6 +7,11 @@
 }:
 
 {
+
+  imports = [
+    inputs.hyprdynamicmonitors.homeManagerModules.default
+  ];
+
   home.packages = [
     inputs.hyprdynamicmonitors.packages.${system}.default
   ];

@@ -1,11 +1,11 @@
 {
-  description = "Home Manager configuration of ligero";
+  description = "Nix / NixOS configuration of ligero";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
+      url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     helix.url = "github:helix-editor/helix/master"; # helix editor, master branch
@@ -28,43 +28,63 @@
       system = "x86_64-linux";
       pkgs = import nixpkgs {
         inherit system;
-        config.allowUnfree = true;  
+        config.allowUnfree = true;
       };
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
       };
+      # Args to pass to everything
+      specialArgs = {
+        inherit inputs pkgs-unstable system;
+        # inherit pkgs;
+      };
     in
     {
-      # Home Manager
-      homeConfigurations."ligero" = home-manager.lib.homeManagerConfiguration {
+      # Home Manager for Arch
+      homeConfigurations.ligero = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
-        extraSpecialArgs = {
-          inherit inputs pkgs-unstable system;
-        };
+        extraSpecialArgs = specialArgs;
         # Specify your home configuration modules here, for example,
         # the path to your home.nix.
         modules = [
           inputs.hyprdynamicmonitors.homeManagerModules.default
-          ./home/home.nix
+          ./home.nix
         ];
-
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
       };
 
-      # NixOS-WSL
-      nixosConfigurations.wsl = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit inputs;
-          inherit pkgs-unstable;
+      # NixOS systems
+      nixosConfigurations = {
+        # NixOS on desktop
+        nix-desktop = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = specialArgs;
+          modules = [
+            # ./nixos/configuration.nix
+            ./nixos/hyprland.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = specialArgs;
+                users.ligero = import ./home.nix;
+              };
+            }
+          ];
         };
-        modules = [
-          nixos-wsl.nixosModules.wsl
-          home-manager.nixosModules.home-manager
-          ./hosts/wsl.nix
-        ];
+        #   # NixOS-WSL
+        wsl = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = specialArgs;
+          modules = [
+            nixos-wsl.nixosModules.wsl
+            home-manager.nixosModules.home-manager
+            ./hosts/wsl.nix
+          ];
+        };
       };
     };
 }

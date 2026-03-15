@@ -52,7 +52,7 @@
     pkgs.prettierd
     # Docker
     pkgs.docker-compose-language-service
-    pkgs.dockerfile-language-server-nodejs
+    pkgs.dockerfile-language-server
     # SQL
     pkgs.python313Packages.sqlparse
 

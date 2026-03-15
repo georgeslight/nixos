@@ -9,8 +9,9 @@ in
 {
   programs.rofi = {
     enable = true;
-    package = pkgs.rofi-wayland;
-    theme = "./themes/tokyonight.rasi";
+    package = pkgs.rofi;
+    theme = "tokyonight";
+    font = "JetBrainsMono Nerd Font 12";
 
     extraConfig = {
       modi = [
@@ -19,16 +20,16 @@ in
         "run"
         "emoji:rofimoji"
       ];
-      icon-theme = "Papirus-Dark";
+      # icon-theme = "Papirus-Dark";
       show-icons = true;
       terminal = "kitty";
       drun-display-format = "{icon} {name}";
       location = 0;
       disable-history = false;
       sidebar-mode = false;
-      display-drun = "󱓞 ";
-      display-run = " ";
-      display-window = " ";
+      display-drun = "󱓞";
+      display-run = "";
+      display-window = "";
       display-recursivebrowser = " ";
 
       # adding vim keybindings
