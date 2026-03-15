@@ -63,6 +63,7 @@
     meslo-lgs-nf # Meslo Nerd Font patched for Powerlevel10k
     eza
     bat
+    ripgrep
   ];
 
   programs.zoxide = {
