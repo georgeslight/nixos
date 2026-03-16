@@ -26,6 +26,7 @@ in
     ./modules/waybar.nix
 
     ./modules/hyprpaper.nix
+    ./modules/hyprsunset.nix
   ];
 
   home.username = "ligero";
