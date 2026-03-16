@@ -5,11 +5,9 @@
   inputs,
   ...
 }:
-
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
 in
-
 {
   imports = [
     ./modules/zsh.nix
@@ -19,29 +17,24 @@ in
     ./modules/dunst.nix
     ./modules/gtk.nix
     # ./modules/crush.nix
-    ./modules/hyprdynamicmonitors.nix
     # ./modules/ghostty.nix
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
     ./modules/waybar.nix
-
+    ./modules/hyprland.nix
     ./modules/hyprpaper.nix
     ./modules/hyprsunset.nix
+    ./modules/hyprlock.nix
+    ./modules/hypridle.nix
+  ];
+
+  home.packages = with pkgs; [
+    monitui
   ];
 
   home.username = "ligero";
   home.homeDirectory = "/home/ligero";
   home.stateVersion = "25.05";
-
-  programs.zsh = {
-    enable = true;
-  };
-
-  home.packages = with pkgs; [
-    monitui
-    # calcure
-    # vdirsyncer # calcure -> nextcloud
-  ];
 
   home.sessionVariables = {
     EDITOR = "hx";

@@ -57,8 +57,8 @@
 
       # NixOS systems
       nixosConfigurations = {
-        # NixOS on desktop
-        nix-desktop = nixpkgs.lib.nixosSystem {
+        # NixOS & Hyprland
+        hyprland = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = specialArgs;
           modules = [
