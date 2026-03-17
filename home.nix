@@ -26,6 +26,7 @@ in
     ./modules/hyprsunset.nix
     ./modules/hyprlock.nix
     ./modules/hypridle.nix
+    ./modules/pyprland.nix
   ];
 
   home.packages = with pkgs; [
