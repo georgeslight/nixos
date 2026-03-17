@@ -81,23 +81,24 @@
     # hyprlock
 
     # Waybar tui's
-    btop          # Memory stats
-    impala        # network
-    wiremix       # audio
-    bluetui       # bluetooth
-    bluez         # bluetui dep
+    btop # Memory stats
+    impala # network
+    wiremix # audio
+    bluetui # bluetooth
+    bluez # bluetui dep
     brightnessctl # brightness
 
     # Apps
     librewolf
     # yazi # installed in modules
     thunderbird
-    protonmail-desktop
     proton-pass
     signal-desktop
+    whatsapp-electron
     krita
     discord
     onlyoffice-desktopeditors
+    spotify
 
     # Dev
     yaak
@@ -113,7 +114,7 @@
   ];
 
   programs.zsh = {
-    enable = true; 
+    enable = true;
     shellInit = ''
       if [ "$(tty)" = "/dev/tty1" ]; then
         exec hyprland
@@ -127,13 +128,13 @@
     enable = true;
     powerOnBoot = true;
   };
-  
+
   # Fonts configuration
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
   ];
-  
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
