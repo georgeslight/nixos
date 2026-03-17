@@ -3,6 +3,7 @@
 {
   programs.kitty = {
     enable = true;
+    package = null;
     shellIntegration.enableZshIntegration = true;
 
     themeFile = "tokyo_night_night";

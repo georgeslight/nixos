@@ -82,7 +82,7 @@
           modules = [
             nixos-wsl.nixosModules.wsl
             home-manager.nixosModules.home-manager
-            ./hosts/wsl.nix
+            ./nixos/wsl.nix
           ];
         };
       };

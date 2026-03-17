@@ -66,7 +66,7 @@
     ghostty
     kitty
     wget
-    zsh
+    # zsh # already installed in users.user.ligero
     iwd
     tree
 
@@ -90,7 +90,7 @@
 
     # Apps
     librewolf
-    yazi
+    # yazi # installed in modules
     thunderbird
     protonmail-desktop
     proton-pass
@@ -104,6 +104,7 @@
     lazygit
     lazydocker
     go
+    pkgs-unstable.claude-code
   ];
 
   nix.settings.experimental-features = [

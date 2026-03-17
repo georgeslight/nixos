@@ -8,7 +8,6 @@
 {
   programs.zsh = {
     enable = true;
-    package = pkgs.zsh;
 
     # Add Powerlevel10k theme
     initContent = ''
