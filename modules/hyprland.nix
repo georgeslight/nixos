@@ -4,12 +4,18 @@
     enable = true;
 
     extraConfig = ''
-      source = ~/.config/hypr/bindings.conf
       windowrule = suppressevent maximize, class:.*
       windowrule = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0E
     '';
 
     settings = {
+      "$mod" = "SUPER";
+      "$terminal" = "kitty";
+      "$menu" = "rofi -show drun";
+      "$files" = "rofi -show recursivebrowser";
+      "$fileManager" = "yazi";
+      "$browser" = "librewolf";
+
       # MONITORS
       monitor = [
         "eDP-1, preferred, 0x0, 1, transform, 0" # Laptop display
@@ -154,7 +160,191 @@
       };
 
       # KEYBINDINGS
-      
+      # Basic binds
+      bind = [
+        "$mod, RETURN, exec, $terminal"
+        "$mod, SPACE, exec, $menu"
+        # "$mod ALT, SPACE, exec, $files"
+        "$mod, E, exec, pypr toggle $fileManager"
+        "$mod, Q, killactive"
+        "$mod, B, exec, $browser"
+
+        # Rofi menus
+        "$mod, D, exec, ~/.config/hypr/bin/menu/menu.sh"
+        "$mod CTRL, SPACE, exec, ~/.config/hypr/bin/menu/packages/packages.sh"
+        # "$mod SHIFT, E, exec, rofi -modi emoji -show emoji"
+        "$mod, ESCAPE, exec, ~/.config/hypr/bin/menu/power/power-handler.sh"
+
+        # Scratchpad
+        "$mod, Z, exec, pypr toggle term"
+        "$mod, A, exec, pypr toggle deepseek"
+
+        # Window management
+        "$mod, V, togglefloating"
+        # "$mod, R, exec, $menu"
+        "$mod, P, pseudo"
+        "$mod, SEMICOLON, togglesplit"
+
+        # Move focus
+        "$mod, left, movefocus, l"
+        "$mod, right, movefocus, r"
+        "$mod, up, movefocus, u"
+        "$mod, down, movefocus, d"
+        "$mod, H, movefocus, l"
+        "$mod, L, movefocus, r"
+        "$mod, K, movefocus, u"
+        "$mod, J, movefocus, d"
+
+        # Swap windows
+        "$mod SHIFT, H, swapwindow, l"
+        "$mod SHIFT, L, swapwindow, r"
+        "$mod SHIFT, K, swapwindow, u"
+        "$mod SHIFT, J, swapwindow, d"
+        "$mod SHIFT, left, swapwindow, l"
+        "$mod SHIFT, right, swapwindow, r"
+        "$mod SHIFT, up, swapwindow, u"
+        "$mod SHIFT, down, swapwindow, d"
+
+        # WORKSPACES
+        # Multiple Monitor
+        "$mod, 1, exec, hyprsome workspace 1"
+        "$mod, 2, exec, hyprsome workspace 2"
+        "$mod, 3, exec, hyprsome workspace 3"
+        "$mod, 4, exec, hyprsome workspace 4"
+        "$mod, 5, exec, hyprsome workspace 5"
+        "$mod, 6, exec, hyprsome workspace 6"
+        "$mod, 7, exec, hyprsome workspace 7"
+        "$mod, 8, exec, hyprsome workspace 8"
+        "$mod, 9, exec, hyprsome workspace 9"
+        # "$mod, 0, exec, hyprsome workspace 10"
+
+        # Move active window to a workspace with mod + SHIFT + [0-9]
+        "$mod SHIFT, 1, exec, hyprsome move 1"
+        "$mod SHIFT, 2, exec, hyprsome move 2"
+        "$mod SHIFT, 3, exec, hyprsome move 3"
+        "$mod SHIFT, 4, exec, hyprsome move 4"
+        "$mod SHIFT, 5, exec, hyprsome move 5"
+        "$mod SHIFT, 6, exec, hyprsome move 6"
+        "$mod SHIFT, 7, exec, hyprsome move 7"
+        "$mod SHIFT, 8, exec, hyprsome move 8"
+        "$mod SHIFT, 9, exec, hyprsome move 9"
+        # "$mod SHIFT, 0, exec, hyprsome move 10"
+
+        # Scroll through existing workspaces with mod + scroll
+        # "$mod, mouse_down, exec, hyprsome workspace e+1 # NOT WORKING"
+        # "$mod, mouse_up, exec, hyprsome workspace e-1 # NOT WORKING"
+
+        # DEFAULT
+        # Move active window to a workspace with mod + SHIFT + [0-9]
+        # "$mod SHIFT, 1, movetoworkspace, 1"
+        # "$mod SHIFT, 2, movetoworkspace, 2"
+        # "$mod SHIFT, 3, movetoworkspace, 3"
+        # "$mod SHIFT, 4, movetoworkspace, 4"
+        # "$mod SHIFT, 5, movetoworkspace, 5"
+        # "$mod SHIFT, 6, movetoworkspace, 6"
+        # "$mod SHIFT, 7, movetoworkspace, 7"
+        # "$mod SHIFT, 8, movetoworkspace, 8"
+        # "$mod SHIFT, 9, movetoworkspace, 9"
+        # "$mod SHIFT, 0, movetoworkspace, 10"
+
+        # Example special workspace (scratchpad)
+        "$mod, S, togglespecialworkspace, magic"
+        "$mod SHIFT, S, movetoworkspace, special:magic"
+
+        # Scroll through existing workspaces with mod + scroll
+        "$mod, mouse_down, workspace, e+1"
+        "$mod, mouse_up, workspace, e-1"
+
+        # Change to next and prev workspaces with mod (shift) + tab
+        "$mod, TAB, workspace, e+1"
+        "$mod SHIFT, TAB, workspace, e-1"
+
+        # Switch workspaces with mod + [0-9]
+        # "$mod, 1, workspace, 1"
+        # "$mod, 2, workspace, 2"
+        # "$mod, 3, workspace, 3"
+        # "$mod, 4, workspace, 4"
+        # "$mod, 5, workspace, 5"
+        # "$mod, 6, workspace, 6"
+        # "$mod, 7, workspace, 7"
+        # "$mod, 8, workspace, 8"
+        # "$mod, 9, workspace, 9"
+        # "$mod, 0, workspace, 10"
+
+      ];
+      # Special binds with modifiers
+      bindd = [
+        "$mod, F, Full width, fullscreen, 1"
+      ];
+      # Resize binds
+      binde = [
+        "$mod CTRL, right, resizeactive, 10 0"
+        "$mod CTRL, left, resizeactive, -10 0"
+        "$mod CTRL, up, resizeactive, 0 -10"
+        "$mod CTRL, down, resizeactive, 0 10"
+      ];
+      # Media keys with playerctl
+      bindl = [
+        ", XF86AudioNext, exec, playerctl next"
+        ", XF86AudioPause, exec, playerctl play-pause"
+        ", XF86AudioPlay, exec, playerctl play-pause"
+        ", XF86AudioPrev, exec, playerctl previous"
+        ",switch:on:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh close"
+        ",switch:off:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh open"
+      ];
+      # Volume and brightness keys
+      bindel = [
+        ",XF86AudioRaiseVolume, exec, ~/.config/hypr/bin/volume.sh up"
+        ",XF86AudioLowerVolume, exec, ~/.config/hypr/bin/volume.sh down"
+        ",XF86AudioMute, exec, ~/.config/hypr/bin/volume.sh mute"
+        ",XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+        ",XF86MonBrightnessUp, exec, ~/.config/hypr/bin/brightness.sh up"
+        ",XF86MonBrightnessDown, exec, ~/.config/hypr/bin/brightness.sh down"
+      ];
+      # Mouse bindings
+      bindm = [
+        "$mod, mouse:272, movewindow"
+        "$mod, mouse:273, resizewindow"
+      ];
+      # Workspace to monitor assignments
+      workspace = [
+        # Dell XPS
+        "1, monitor:eDP-1"
+        "2, monitor:eDP-1"
+        "3, monitor:eDP-1"
+        "4, monitor:eDP-1"
+        "5, monitor:eDP-1"
+        "6, monitor:eDP-1"
+        "7, monitor:eDP-1"
+        "8, monitor:eDP-1"
+        "9, monitor:eDP-1"
+        "10, monitor:eDP-1"
+
+        # Dell U2717D
+        # "10, monitor:DP-1"
+        "11, monitor:DP-3"
+        "12, monitor:DP-3"
+        "13, monitor:DP-3"
+        "14, monitor:DP-3"
+        "15, monitor:DP-3"
+        "16, monitor:DP-3"
+        "17, monitor:DP-3"
+        "18, monitor:DP-3"
+        "19, monitor:DP-3"
+        "20, monitor:DP-3"
+
+        # Arzopa
+        "21, monitor:DP-4"
+        "22, monitor:DP-4"
+        "23, monitor:DP-4"
+        "24, monitor:DP-4"
+        "25, monitor:DP-4"
+        "26, monitor:DP-4"
+        "27, monitor:DP-4"
+        "28, monitor:DP-4"
+        "29, monitor:DP-4"
+        "30, monitor:DP-4"
+      ];
       # WINDOWS AND WORKSPACES
     };
   };
