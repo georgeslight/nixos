@@ -3,11 +3,6 @@
   wayland.windowManager.hyprland = {
     enable = true;
 
-    extraConfig = ''
-      windowrule = suppressevent maximize, class:.*
-      windowrule = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0E
-    '';
-
     settings = {
       "$mod" = "SUPER";
       "$terminal" = "kitty";
@@ -16,13 +11,17 @@
       "$fileManager" = "yazi";
       "$browser" = "librewolf";
 
-      # MONITORS
+      ################
+      # ### MONITORS ###
+      # ################
       monitor = [
         "eDP-1, preferred, 0x0, 1, transform, 0" # Laptop display
         "DP-3, preferred, -2560x-840, 1, transform, 0" # Arzopa
         "DP-4, preferred, -2560x600, 1, transform, 0" # Dell Monitor
       ];
-      # AUTOSTART
+      #################
+      # ### AUTOSTART ###
+      # #################
       exec-once = [
         # "waybar"
         # "hyprpaper"
@@ -32,15 +31,33 @@
         # "dunst"
         "pypr"
       ];
-      # ENVIRONMENT VARIABLES
+      #############################
+      # ### ENVIRONMENT VARIABLES ###
+      # #############################
       env = [
         "XCURSOR_SIZE,24"
         "XCURSOR_THEME,catppuccin-mocha-dark-cursors"
         "HYPRCURSOR_SIZE,24"
         "HYPRCURSOR_THEME,catppuccin-mocha-dark-cursors"
       ];
+      ###################
+      # ### PERMISSIONS ###
+      # ###################
+      # See https://wiki.hypr.land/Configuring/Permissions/
+      # Please note permission changes here require a Hyprland restart and are not applied on-the-fly
+      # for security reasons
+      # ecosystem = {
+      #   enforce_permissions = 1;
+      # };
+      # permissions = [
+      #   "/usr/(bin|local/bin)/grim, screencopy, allow"
+      #   "/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland, screencopy, allow"
+      #   "/usr/(bin|local/bin)/hyprpm, plugin, allow"
+      # ];
 
-      # LOOK AND FEEL
+      #####################
+      # ### LOOK AND FEEL ###
+      # #####################
       general = {
         gaps_in = 2.5;
         gaps_out = 2.5;
@@ -134,7 +151,9 @@
         enable_hyprcursor = true;
       };
 
-      # INPUT
+      #############
+      # ### INPUT ###
+      # #############
       # https://wiki.hypr.land/Configuring/Variables/#input
       input = {
         kb_layout = "us";
@@ -159,7 +178,9 @@
         sensitivity = "-0.5";
       };
 
-      # KEYBINDINGS
+      ###################
+      # ### KEYBINDINGS ###
+      # ###################
       # Basic binds
       bind = [
         "$mod, RETURN, exec, $terminal"
@@ -345,7 +366,19 @@
         "29, monitor:DP-4"
         "30, monitor:DP-4"
       ];
-      # WINDOWS AND WORKSPACES
+      ##############################
+      # ### WINDOWS AND WORKSPACES ###
+      # ##############################
+
+      # See https://wiki.hypr.land/Configuring/Window-Rules/ for more
+      # See https://wiki.hypr.land/Configuring/Workspace-Rules/ for workspace rules
+      windowrule = [
+        # Ignore maximize requests from apps. You'll probably like this.
+        "suppressevent maximize, class:.*"
+        # Fix some dragging issues with XWayland
+        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+      ];
+
     };
   };
 }
