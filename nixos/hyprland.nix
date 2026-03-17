@@ -72,13 +72,13 @@
 
     # Hyprland
     pkgs-unstable.elephant
-    hypridle
-    hyprsunset
-    dunst
-    pyprland
+    # hypridle
+    # hyprsunset
+    # dunst
+    # pyprland
     hyprland-workspaces
     hyprsome
-    hyprlock
+    # hyprlock
 
     # Waybar tui's
     btop          # Memory stats
