@@ -27,6 +27,7 @@ in
     ./modules/hyprlock.nix
     ./modules/hypridle.nix
     ./modules/pyprland.nix
+    ./modules/wmmenu/wmmenu.nix
   ];
 
   home.packages = with pkgs; [

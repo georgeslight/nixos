@@ -31,7 +31,7 @@
 
         "custom/rofi" = {
           format = "";
-          on-click = "~/.config/hypr/bin/menu/menu.sh";
+          on-click = "wmmenu";
           tooltop = false;
         };
         "hyprland/workspaces" = {
