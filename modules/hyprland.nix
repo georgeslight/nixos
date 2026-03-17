@@ -4,7 +4,6 @@
     enable = true;
 
     extraConfig = ''
-      source = ~/.config/hypr/input.conf
       source = ~/.config/hypr/bindings.conf
       windowrule = suppressevent maximize, class:.*
       windowrule = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0E
@@ -19,12 +18,12 @@
       ];
       # AUTOSTART
       exec-once = [
-        "waybar"
-        "hyprpaper"
+        # "waybar"
+        # "hyprpaper"
         "elephant"
-        "hypridle"
-        "hyprsunset"
-        "dunst"
+        # "hypridle"
+        # "hyprsunset"
+        # "dunst"
         "pypr"
       ];
       # ENVIRONMENT VARIABLES
@@ -128,6 +127,35 @@
         hide_on_key_press = true;
         enable_hyprcursor = true;
       };
+
+      # INPUT
+      # https://wiki.hypr.land/Configuring/Variables/#input
+      input = {
+        kb_layout = "us";
+        kb_variant = "";
+        kb_model = "";
+        kb_options = "";
+        kb_rules = "";
+
+        follow_mouse = 1;
+
+        sensitivity = 0; # -1.0 - 1.0, 0 means no modification.
+
+        touchpad = {
+          natural_scroll = false;
+        };
+      };
+      # See https://wiki.hypr.land/Configuring/Gestures
+      gesture = "3, horizontal, workspace";
+      # https://wiki.hypr.land/Configuring/Keywords/#per-device-input-configs
+      device = {
+        name = "epic-mouse-v1";
+        sensitivity = "-0.5";
+      };
+
+      # KEYBINDINGS
+      
+      # WINDOWS AND WORKSPACES
     };
   };
 }
