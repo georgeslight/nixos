@@ -197,10 +197,10 @@
         "$mod, B, exec, $browser"
 
         # Rofi menus
-        "$mod, D, exec, ~/.config/hypr/bin/menu/menu.sh"
+        "$mod, D, exec, wmmenu"
         "$mod CTRL, SPACE, exec, ~/.config/hypr/bin/menu/packages/packages.sh"
         # "$mod SHIFT, E, exec, rofi -modi emoji -show emoji"
-        "$mod, ESCAPE, exec, ~/.config/hypr/bin/menu/power/power-handler.sh"
+        "$mod, ESCAPE, exec, power-wmmenu"
 
         # Scratchpad
         "$mod, Z, exec, pypr toggle term"
