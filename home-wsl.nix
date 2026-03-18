@@ -23,12 +23,7 @@
   home.packages = with pkgs; [
     lazygit
     lazydocker
-    fzf
-    bat
-    eza
-    zoxide
     fd
-    ripgrep
     k9s
     ncspot
     qemu
