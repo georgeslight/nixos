@@ -1,8 +1,6 @@
 {
-  config,
   pkgs,
   pkgs-unstable,
-  inputs,
   ...
 }:
 
@@ -49,19 +47,6 @@
       "docker"
     ]; # sudo + docker permissions
     shell = pkgs.zsh;
-  };
-
-  home-manager.useGlobalPkgs = true; # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
-  home-manager.useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
-  home-manager.users.ligero = {
-    imports = [ ../home-manager/wsl-home.nix ]; # Home Manager config for WSL
-    home.stateVersion = "25.05";
-  };
-
-  # Pass special args to home-manager
-  home-manager.extraSpecialArgs = {
-    inherit inputs;
-    pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system};
   };
 
   programs.zsh.enable = true;

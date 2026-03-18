@@ -67,10 +67,10 @@
             home-manager.nixosModules.home-manager
             {
               home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                extraSpecialArgs = specialArgs;
-                users.ligero = import ./home.nix;
+                useGlobalPkgs = true;             # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
+                useUserPackages = true;           # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
+                extraSpecialArgs = specialArgs;   # Pass special args to home-manager
+                users.ligero = import ./home.nix; # Home Manager config
               };
             }
           ];
@@ -81,8 +81,16 @@
           specialArgs = specialArgs;
           modules = [
             nixos-wsl.nixosModules.wsl
-            home-manager.nixosModules.home-manager
             ./nixos/wsl.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;                 # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
+                useUserPackages = true;               # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
+                extraSpecialArgs = specialArgs;       # Pass special args to home-manager
+                users.ligero = import ./home-wsl.nix; # Home Manager config for WSL
+              };
+            }
           ];
         };
       };
