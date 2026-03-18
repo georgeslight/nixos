@@ -32,6 +32,38 @@ in
 
   home.packages = with pkgs; [
     monitui
+
+    # Terminals
+    ghostty
+    # kitty is managed by modules/kitty.nix
+
+    # Utilities
+    tree
+
+    # Waybar TUIs
+    btop # memory stats
+    impala # network
+    wiremix # audio
+    bluetui # bluetooth
+
+    # Apps
+    librewolf
+    # yazi # installed in modules
+    thunderbird
+    proton-pass
+    signal-desktop
+    whatsapp-electron
+    krita
+    discord
+    onlyoffice-desktopeditors
+    spotify
+
+    # Dev
+    yaak
+    lazygit
+    lazydocker
+    go
+    pkgs-unstable.claude-code
   ];
 
   home.username = "ligero";

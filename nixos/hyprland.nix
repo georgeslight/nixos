@@ -63,12 +63,9 @@
   environment.systemPackages = with pkgs; [
     # System
     git
-    ghostty
-    kitty
     wget
-    # zsh # already installed in users.user.ligero
+    # zsh
     iwd
-    tree
 
     # Hyprland
     pkgs-unstable.elephant
@@ -80,32 +77,9 @@
     hyprsome
     # hyprlock
 
-    # Waybar tui's
-    btop # Memory stats
-    impala # network
-    wiremix # audio
-    bluetui # bluetooth
-    bluez # bluetui dep
+    # Hardware access
+    bluez # bluetooth stack
     brightnessctl # brightness
-
-    # Apps
-    librewolf
-    # yazi # installed in modules
-    thunderbird
-    proton-pass
-    signal-desktop
-    whatsapp-electron
-    krita
-    discord
-    onlyoffice-desktopeditors
-    spotify
-
-    # Dev
-    yaak
-    lazygit
-    lazydocker
-    go
-    pkgs-unstable.claude-code
   ];
 
   nix.settings.experimental-features = [
