@@ -63,6 +63,7 @@
     eza
     bat
     ripgrep
+    tree
   ];
 
   programs.zoxide = {

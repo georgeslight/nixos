@@ -37,9 +37,6 @@ in
     ghostty
     # kitty is managed by modules/kitty.nix
 
-    # Utilities
-    tree
-
     # Waybar TUIs
     btop # memory stats
     impala # network
