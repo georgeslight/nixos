@@ -21,11 +21,11 @@
       # ### MONITORS ###
       # ################
       # Managed by monitui
-      # monitor = [
-        # "eDP-1, preferred, 0x0, 1, transform, 0" # Laptop display
-        # "DP-3, preferred, -2560x-840, 1, transform, 0" # Arzopa
-        # "DP-4, preferred, -2560x600, 1, transform, 0" # Dell Monitor
-      # ];
+      monitor = [
+        "eDP-1, preferred, 0x0, 1, transform, 0" # Laptop display
+        "DP-3, preferred, -2560x-840, 1, transform, 0" # Arzopa
+        "DP-4, preferred, -2560x600, 1, transform, 0" # Dell Monitor
+      ];
       #################
       # ### AUTOSTART ###
       # #################
