@@ -28,6 +28,7 @@ in
     ./modules/hypridle.nix
     ./modules/pyprland.nix
     ./modules/wmmenu/wmmenu.nix
+    ./modules/librewolf.nix
   ];
 
   home.packages = with pkgs; [
@@ -44,7 +45,7 @@ in
     bluetui # bluetooth
 
     # Apps
-    librewolf
+    # librewolf is managed by modules/librewolf.nix
     # yazi # installed in modules
     thunderbird
     proton-pass
