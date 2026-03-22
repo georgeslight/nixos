@@ -1,9 +1,9 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 
 {
   programs.librewolf = {
     enable = true;
-    package = pkgs-unstable.librewolf;
+    package = pkgs.librewolf;
     nativeMessagingHosts = [ pkgs.firefoxpwa ];
   };
 
