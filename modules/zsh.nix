@@ -64,6 +64,7 @@
     bat
     ripgrep
     tree
+    lsof
   ];
 
   programs.zoxide = {
