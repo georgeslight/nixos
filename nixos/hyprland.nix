@@ -118,6 +118,7 @@
   # };
 
   # List services that you want to enable:
+  services.udisks2.enable = true; # DBus service that allows applictions to query nd mnipulate storge devices
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

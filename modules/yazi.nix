@@ -19,6 +19,15 @@ let
     rev = "master";
     hash = "sha256-1qi7wnFAc8z9mFq1mbBQqQIsSe5uyTogmsSiNXS7F0w=";
   };
+  # Fetch the restore plugin
+  mountPlugin =
+    (pkgs.fetchFromGitHub {
+      owner = "yazi-rs";
+      repo = "plugins";
+      rev = "main";
+      hash = "sha256-pAkBlodci4Yf+CTjhGuNtgLOTMNquty7xP0/HSeoLzE=";
+    })
+    + "/mount.yazi";
 in
 {
 
@@ -34,7 +43,10 @@ in
     # This will copy the entire repo to yazi/flavors/tokyonight.yazi
     flavors.tokyonight = tokyonightRepo;
     # Configure plugins
-    plugins.restore = restorePlugin;
+    plugins = {
+      restore = restorePlugin;
+      mount = mountPlugin;
+    };
 
     # Set hx as the default editor
     settings.opener = {
@@ -69,6 +81,11 @@ in
           run = "plugin restore -- --interactive";
           desc = "Restore deleted files/folders (Interactive)";
         }
+        {
+          on = "m";
+          run = "plugin mount";
+          desc = "Mount manager";
+        }
       ];
     };
   };
@@ -76,5 +93,6 @@ in
   home.packages = [
     # pkgs.yaziPlugins.restore
     pkgs.trash-cli
+    pkgs.udisks
   ];
 }
