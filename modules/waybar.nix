@@ -23,7 +23,7 @@
           "memory"
           "bluetooth"
           "network"
-          "audio"
+          "pulseaudio"
           "backlight"
           "battery"
           "group/power"
@@ -95,7 +95,7 @@
           tooltip-format = "{essid} ({signalStrength}%)";
           on-click = "pypr toggle impala";
         };
-        "audio" = {
+        "pulseaudio" = {
           format = "{icon}  {volume}%";
           tooltip = false;
           format-muted = " Muted";
@@ -118,7 +118,7 @@
             ];
           };
         };
-        "audio#microphone" = {
+        "pulseaudio#microphone" = {
           format = "{format_source}";
           format-source = " {volume}%";
           format-source-muted = " Muted";
