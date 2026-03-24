@@ -43,6 +43,8 @@ in
     impala # network
     wiremix # audio
     bluetui # bluetooth
+    pulseaudio # sound server
+    bc # software calculator
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
