@@ -57,6 +57,7 @@ in
     discord
     onlyoffice-desktopeditors
     spotify
+    kdePackages.okular
 
     # Dev
     yaak
