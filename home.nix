@@ -29,6 +29,7 @@ in
     ./modules/pyprland.nix
     ./modules/wmmenu/wmmenu.nix
     ./modules/librewolf.nix
+    ./modules/btop.nix
   ];
 
   home.packages = with pkgs; [
@@ -39,12 +40,13 @@ in
     # kitty is managed by modules/kitty.nix
 
     # Waybar TUIs
-    btop # memory stats
-    impala # network
-    wiremix # audio
-    bluetui # bluetooth
+    # btop       # memory stats
+    impala     # network
+    wiremix    # audio
+    bluetui    # bluetooth
     pulseaudio # sound server
-    bc # software calculator
+    bc         # software calculator
+    htop       # process viewer
 
     # Apps
     # librewolf is managed by modules/librewolf.nix

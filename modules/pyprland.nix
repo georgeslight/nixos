@@ -110,5 +110,25 @@
     max-size = "1920px 100%"
     margin = 50
     lazy = true
+
+    [scratchpads.btop]
+    animation = "fromTop"
+    command = "kitty --class kitty-btop -e btop"
+    class = "kitty-btop"
+    position = "20% 20%"
+    size = "60% 60%"
+    max-size = "1920px 100%"
+    margin = 50
+    lazy = true
+
+    [scratchpads.htop]
+    animation = "fromTop"
+    command = "kitty --class kitty-htop -e htop"
+    class = "kitty-htop"
+    position = "20% 20%"
+    size = "60% 60%"
+    max-size = "1920px 100%"
+    margin = 50
+    lazy = true
   '';
 }

@@ -61,12 +61,13 @@
             "▇"
             "█"
           ];
-          on-click = "kitty btop";
+          on-click = "pypr toggle btop";
         };
         "memory" = {
           interval = 30;
           format = "  {used:0.1f}G/{total:0.1f}G";
           tooltip-format = "Memory";
+          on-click = "pypr toggle htop";
         };
         "bluetooth" = {
           format = "󰂯";
