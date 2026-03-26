@@ -30,7 +30,8 @@
       # ### AUTOSTART ###
       # #################
       exec-once = [
-        # "waybar"
+        "dbus-update-activation-environment --systemd --all"
+        "waybar"
         # "hyprpaper"
         "elephant"
         # "hypridle"

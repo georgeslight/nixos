@@ -96,7 +96,7 @@
       fi
     '';
   };
-  programs.waybar.enable = true;
+  # programs.waybar.enable = true; # started via hyprland exec-once instead
 
   # Enable Bluetooth support
   hardware.bluetooth = {
