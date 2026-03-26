@@ -1,7 +1,17 @@
 { config, pkgs, ... }:
 
+let
+  ffpwaConfig = builtins.fromJSON (
+    builtins.readFile "${config.home.homeDirectory}/.local/share/firefoxpwa/config.json"
+  );
+  deepseekProfile = builtins.head (
+    builtins.filter (p: p.name == "DeepSeek") (builtins.attrValues ffpwaConfig.profiles)
+  );
+  deepseekSiteUlid = builtins.head deepseekProfile.sites;
+  deepseekProfileUlid = deepseekProfile.ulid;
+in
 {
-  home.packages = with pkgs; [ pkgs.pyprland ];
+  home.packages = with pkgs; [ pyprland ];
 
   # Manually create the config file
   home.file.".config/hypr/pyprland.toml".text = ''
@@ -72,8 +82,8 @@
 
     [scratchpads.deepseek]
     animation = "fromTop"
-    command = "/home/ligero/.local/share/firefoxpwa/runtime/firefox --class FFPWA-01KABK1AMP4F37BGP03VY5MWBE --name FFPWA-01KABK1AMP4F37BGP03VY5MWBE --profile /home/ligero/.local/share/firefoxpwa/profiles/01KABK1AKEY0ZAYXA82CS7AQVX --pwa 01KABK1AMP4F37BGP03VY5MWBE"
-    class = "FFPWA-01KABK1AMP4F37BGP03VY5MWBE"
+    command = "${pkgs.firefoxpwa}/share/firefoxpwa/runtime/firefox --class FFPWA-${deepseekSiteUlid} --name FFPWA-${deepseekSiteUlid} --profile ${config.home.homeDirectory}/.local/share/firefoxpwa/profiles/${deepseekProfileUlid} --pwa ${deepseekSiteUlid}"
+    class = "FFPWA-${deepseekSiteUlid}"
     position = "10% 10%"
     size = "80% 80%"
     max-size = "1920px 100%"
