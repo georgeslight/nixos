@@ -190,6 +190,9 @@
       # ###################
       # Basic binds
       bind = [
+        # Screenshot
+        "$mod, PRINT, exec, hyprshot -m region -o ~/Pictures/Screenshots/"
+        
         "$mod, RETURN, exec, $terminal"
         "$mod, SPACE, exec, $menu"
         # "$mod ALT, SPACE, exec, $files"

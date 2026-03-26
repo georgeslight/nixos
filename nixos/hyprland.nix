@@ -76,6 +76,7 @@
     hyprland-workspaces
     hyprsome
     # hyprlock
+    hyprshot
 
     # Hardware access
     bluez # bluetooth stack
