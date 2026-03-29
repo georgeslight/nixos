@@ -30,6 +30,7 @@ in
     ./modules/wmmenu/wmmenu.nix
     ./modules/librewolf.nix
     ./modules/btop.nix
+    ./modules/lazygit.nix
   ];
 
   home.packages = with pkgs; [
@@ -63,8 +64,9 @@ in
 
     # Dev
     yaak
-    lazygit
+    # lazygit
     lazydocker
+    tig
     go
     pkgs-unstable.claude-code
 

@@ -66,6 +66,9 @@
           ":set mouse true"
         ];
 
+        # Tig blame (via zellij pane)
+        # "C-b" = ":sh zellij run -d down -- tig blame %{buffer_name}";
+
         space = {
           o = "file_picker_in_current_buffer_directory";
         };
