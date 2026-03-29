@@ -17,7 +17,7 @@ in
     ./modules/dunst.nix
     ./modules/gtk.nix
     # ./modules/crush.nix
-    # ./modules/ghostty.nix
+    ./modules/ghostty.nix
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
     ./modules/waybar.nix
@@ -39,7 +39,7 @@ in
     monitui
 
     # Terminals
-    ghostty
+    # ghostty
     # kitty is managed by modules/kitty.nix
 
     # Waybar TUIs
