@@ -1,6 +1,11 @@
 {
   description = "Nix / NixOS configuration of ligero";
 
+  # nixConfig = {
+  #   extra-substituters = [ "https://devenv.cachix.org" ];
+  #   extra-trusted-public-keys = [ "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=" ];
+  # };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -13,6 +18,7 @@
       url = "github:nix-community/NixOS-WSL/release-25.05";
     };
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
+    # devenv.url = "github:cachix/devenv/latest";
   };
 
   outputs =

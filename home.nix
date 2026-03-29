@@ -31,6 +31,8 @@ in
     ./modules/librewolf.nix
     ./modules/btop.nix
     ./modules/lazygit.nix
+    # ./modules/yazelix.nix
+    # ./modules/zellij.nix
   ];
 
   home.packages = with pkgs; [
