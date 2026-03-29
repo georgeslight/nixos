@@ -67,6 +67,9 @@ in
     lazydocker
     go
     pkgs-unstable.claude-code
+
+    # Others
+    wl-clipboard # Comand-line copy/paste utilities for Wayland
   ];
 
   home.username = "ligero";
