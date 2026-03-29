@@ -7,15 +7,18 @@
 
       editor = {
         line-number = "relative";
-        cursorline = true;
-        mouse = true;
+        cursorline = true; # Number of lines of padding around the edge of the screen when scrolling
+        mouse = false;
         color-modes = true;
-        bufferline = "always";
+        bufferline = "multiple"; # Renders a line at the top of the editor displaying open buffers. Can be always, never or multiple (only shown if more than one buffer is in use)
+        scrolloff = 100; # Number of lines of padding around the edge of the screen when scrolling
+        auto-completion = true; # Enable automatic pop up of auto-completionauto-completion
 
         lsp = {
           display-inlay-hints = true;
-          # auto-signature-help = false; # Testing
-          # display-messages = true; # Testing
+          auto-signature-help = false; # Enable automatic popup of signature help (parameter hints)
+          display-messages = true; # Display LSP window/showMessage messages below statusline
+          goto-reference-include-declaration = false; # Include declaration in the goto references popup
         };
 
         cursor-shape = {
@@ -24,15 +27,19 @@
           select = "underline";
         };
 
+        file-picker = {
+          hidden = false; # Enables reading .ignore files
+        };
+
         inline-diagnostics = {
           cursor-line = "hint";
         };
 
-        # Testing
-        # indent-guides = {
-        #   character = "|";
-        #   render = true;
-        # };
+        indent-guides = {
+          render = true;
+          character = "▏"; # Literal character to use for rendering the indent guide
+          skip-levels = 1; # Number of indent levels to skip
+        };
 
         # Testing
         # statusline = {
@@ -67,23 +74,27 @@
         ];
 
         # Tig blame (via zellij pane)
-        # "C-b" = ":sh zellij run -d down -- tig blame %{buffer_name}";
+        "C-b" = ":sh zellij run -d down -- tig blame %{buffer_name}";
 
         space = {
           o = "file_picker_in_current_buffer_directory";
         };
         x = "select_line_below";
         X = "select_line_above";
-        
+
         C-w = {
-          c = ":buffer-close";  
+          c = ":buffer-close";
         };
       };
 
       keys.insert = {
         j.k = "normal_mode";
+        "C-l" = "move_next_long_word_start";
+        "C-h" = "move_prev_long_word_start";
+        "C-j" = "move_line_down";
+        "C-k" = "move_line_up";
+        "C-o" = "open_below";
       };
-
     };
   };
 }
