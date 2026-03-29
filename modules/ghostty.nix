@@ -19,7 +19,7 @@
       mouse-hide-while-typing = true;
       scrollback-limit = 1000000;
       window-save-state = "always";
-      
+
       keybind = [
         # Splits
         "ctrl+shift+h=goto_split:left"
@@ -45,6 +45,7 @@
         "ctrl+shift+w=close_surface"
       ];
 
+      window-theme = "ghostty";
       window-decoration = false;
       gtk-titlebar = false;
       gtk-tabs-location = "bottom";
@@ -76,16 +77,13 @@
         }
         /* Active tab */
         tabbar tab:checked {
-          background-color: #24283b;
-          color: #7aa2f7;
+          background-color: #1a1b26;
+          color: #c0caf5;
           border: none;
+          border-bottom: 2px solid #7aa2f7;
           border-radius: 0;
           box-shadow: none;
-        }
-        /* Hover */
-        tabbar tab:hover {
-          background-color: #1a1b26;
-          color: #a9b1d6;
+          font-weight: bold;
         }
         /* Remove button styling */
         tabbar tabbox button {
