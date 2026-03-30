@@ -9,7 +9,7 @@
 {
   imports = [
     ./modules/zsh.nix
-    # ./modules/zsh-wsl.nix
+    ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
@@ -32,6 +32,7 @@
     tmux       # Terminal multiplexer
     glow       # Render markdown on the CLI, with pizzazz
     glab       # GitLab CLI tool bringing GitLab to your command line
+    temurin-bin-17
   ];
 
   home.file = {
