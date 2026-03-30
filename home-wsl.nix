@@ -13,6 +13,7 @@
     ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
+    ./modules/ghostty.nix
   ];
 
   home.username = "ligero";
