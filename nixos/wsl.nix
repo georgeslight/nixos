@@ -49,6 +49,13 @@
     shell = pkgs.zsh;
   };
 
+    # Fonts configuration
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.symbols-only
+  ];
+
+
   programs.zsh.enable = true;
   time.timeZone = "Europe/Berlin";
 }
