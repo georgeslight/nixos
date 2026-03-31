@@ -14,6 +14,8 @@
     ./modules/yazi.nix
     ./modules/lazysql.nix
     ./modules/ghostty.nix
+    ./modules/tmux.nix
+    # ./modules/zellij.nix
   ];
 
   home.username = "ligero";
@@ -29,10 +31,11 @@
     qemu       # Generic and open source machine emulator and virtualizer
     kubectl    # Kubernetes CLI
     lsof       # Tool to list open files
-    tmux       # Terminal multiplexer
+    # tmux       # Terminal multiplexer
     glow       # Render markdown on the CLI, with pizzazz
     glab       # GitLab CLI tool bringing GitLab to your command line
     temurin-bin-17
+    zellij
   ];
 
   home.file = {
