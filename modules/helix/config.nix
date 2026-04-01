@@ -53,10 +53,13 @@
       };
 
       keys.normal = {
-        # Lazygit
-        "C-g" = [
-          ":write-all"
-          ":new"
+        # Lazygit with tmux
+        # "C-g" = [
+        #   ":sh tmux popup -d \"#{pane_current_path}\" -xC -yC -w80%% -h80%% -E lazygit"
+        # ];
+        "C-g" = [                 
+          ":write-all"            
+          ":new"                  
           ":insert-output lazygit"
           ":buffer-close!"
           ":redraw"
