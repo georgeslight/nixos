@@ -7,6 +7,7 @@
 }:
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
+  chronos = pkgs.callPackage ./modules/chronos.nix { };
 in
 {
   imports = [
@@ -33,13 +34,13 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
-    ./modules/chronos.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
 
   home.packages = with pkgs; [
     monitui
+    chronos
 
     # Terminals
     # ghostty
@@ -53,6 +54,7 @@ in
     pulseaudio # sound server
     bc         # software calculator
     htop       # process viewer
+    calcure    # calendar
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
