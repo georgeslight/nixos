@@ -31,6 +31,8 @@ in
     ./modules/librewolf.nix
     ./modules/btop.nix
     ./modules/lazygit.nix
+    ./modules/tmux.nix
+    ./modules/claude.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
@@ -70,7 +72,7 @@ in
     lazydocker
     tig
     go
-    pkgs-unstable.claude-code
+    # pkgs-unstable.claude-code
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
