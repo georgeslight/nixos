@@ -33,6 +33,7 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
+    ./modules/chronos.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
