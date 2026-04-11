@@ -34,6 +34,7 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
+    ./modules/zed.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
