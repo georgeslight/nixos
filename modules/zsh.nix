@@ -11,6 +11,8 @@
 
     # Add Powerlevel10k theme
     initContent = ''
+      # Go binaries
+      export PATH="$HOME/go/bin:$PATH"
       # Load p10k theme
       source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
       # Disable p10k configuration wizard
