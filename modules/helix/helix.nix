@@ -26,6 +26,7 @@
     pkgs.golangci-lint # Linter (for CLI)
     # Go Templ
     pkgs.templ
+    pkgs.gcc
 
     # Nix
     pkgs.nil
@@ -64,6 +65,8 @@
     
     # LSP AI
     pkgs-unstable.lsp-ai
+    # LSP tool providing custom code snippets and Code Actions for Helix Editor
+    pkgs.hx-lsp
   ];
 
   # # For Remap Caps-Lock to Esc

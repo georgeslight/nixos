@@ -1,9 +1,56 @@
 { config, pkgs, ... }:
 
+let
+  # Define the snippets content as a Nix attrset
+  goSnippets = {
+    "err" = {
+      prefix = "err";
+      body = [
+        "if err != nil {"
+        "\treturn err"
+        "}"
+      ];
+      description = "Error check and return";
+    };
+    "errf" = {
+      prefix = "errf";
+      body = [
+        "if err != nil {"
+        "\treturn fmt.Errorf(\"${"1:context"}: %w\", err)"
+        "}"
+      ];
+      description = "Error check with formatted error wrap";
+    };
+    "err-check" = {
+      prefix = [
+        "errcheck"
+        "iferr"
+      ];
+      body = [
+        "if err != nil {"
+        "\treturn nil, err"
+        "}"
+      ];
+      description = "Error check for functions with return values";
+    };
+  };
+
+  # Convert the attrset to JSON string
+  goSnippetsJSON = builtins.toJSON goSnippets;
+
+in
 {
+
+  home.file = {
+    ".config/helix/snippets/go.json".text = goSnippetsJSON;
+  };
+
   programs.helix = {
     languages = {
       language-server = {
+        hx-lsp = {
+          command = "hx-lsp";
+        };
         lsp-ai = {
           command = "lsp-ai";
           args = [ ];
@@ -68,7 +115,11 @@
             tab-width = 4;
             unit = "\t";
           };
-          language-servers = [ "gopls" "lsp-ai" ];
+          language-servers = [
+            "gopls"
+            "lsp-ai"
+            "hx-lsp"
+          ];
           formatter.command = "goimports"; # The LSP formatter (gofmt) does not fix imports, goimports should be used instead
         }
         {
