@@ -48,6 +48,7 @@
       bind W kill-window # ctrl+shift+a>X -> close window
 
       # === Quality of life === #
+      set -sg escape-time 0         # no delay on Esc (fixes Helix/Vim)
       set -g base-index 1        # tabs start at 1
       setw -g pane-base-index 1  # pane start at 1
       set -g renumber-windows on # renumber tabs when closing
