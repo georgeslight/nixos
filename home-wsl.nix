@@ -36,6 +36,7 @@
     glab       # GitLab CLI tool bringing GitLab to your command line
     temurin-bin-17
     zellij
+    go
   ];
 
   home.file = {
