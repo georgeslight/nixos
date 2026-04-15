@@ -20,6 +20,7 @@
       set -g prefix C-a
       unbind C-b
       bind C-a send-prefix
+      unbind c
 
       # === Splits (prefix + h/j/k/l) ===
       # Maps to: ctrl+shift+a>h/j/k/l
@@ -52,6 +53,12 @@
       set -g base-index 1        # tabs start at 1
       setw -g pane-base-index 1  # pane start at 1
       set -g renumber-windows on # renumber tabs when closing
+
+      # === Popup === #
+      # Lazygit
+      bind-key g display-popup -d '#{pane_current_path}' -w80% -h80% -E lazygit
+      # Claude Code -> detach: prefix-d
+      bind c run-shell 'CURRENT_DIR="#{pane_current_path}"; SESSION="claude-$(echo "$CURRENT_DIR" | md5sum | cut -c1-8)"; tmux has-session -t "$SESSION" 2>/dev/null || tmux new-session -d -s "$SESSION" -c "$CURRENT_DIR" claude; tmux display-popup -w80% -h80% -E "tmux attach-session -t $SESSION"'
     '';
   };
 }
