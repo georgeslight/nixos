@@ -37,6 +37,7 @@
     temurin-bin-17
     zellij
     go
+    exercism
   ];
 
   home.file = {

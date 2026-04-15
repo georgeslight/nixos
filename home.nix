@@ -78,6 +78,9 @@ in
     go
     # pkgs-unstable.claude-code
 
+    # Learn
+    exercism
+
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
   ];
