@@ -34,7 +34,6 @@
     # tmux       # Terminal multiplexer
     glow       # Render markdown on the CLI, with pizzazz
     glab       # GitLab CLI tool bringing GitLab to your command line
-    temurin-bin-17
     zellij
     go
     exercism

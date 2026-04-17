@@ -60,7 +60,7 @@
     # Java
     pkgs.jdt-language-server
     pkgs.google-java-format
-    # pkgs.temurin-jre-bin-17
+    pkgs.temurin-bin-17
     # TODO georges check scooter for project wide search
     
     # LSP AI

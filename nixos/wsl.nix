@@ -25,7 +25,8 @@
     # Prevents WSL from automatically updating /etc/hosts file with Windows host information.
     wslConf.network.generateHosts = false;
 
-    wslConf.interop.appendWindowsPath = false;
+    # SL automatically appends your Windows PATH environment variable to your Linux PATH
+    wslConf.interop.appendWindowsPath = true;
     
     # Enable integration with Docker Desktop (needs to be installed)
     docker-desktop.enable = false;
