@@ -4,7 +4,7 @@
   programs.tmux = {
     enable = true;
     package = pkgs.tmux;
-    # mouse = true;
+    mouse = true;
     # shell = "${pkgs.zsh}/bin/zsh";
 
     plugins = with pkgs; [
@@ -15,6 +15,9 @@
       # === Terminal settings === #
       set -g default-terminal "tmux-256color"
       set -as terminal-features ",xterm-256color:RGB"
+      
+      # === Refresh === #
+      bind r source-file ~/.config/tmux/tmux.conf \; display "Config reloaded!"
       
       # === Prefix: Ctrl+a (maps to your ctrl+shift+a leader) ===
       set -g prefix C-a

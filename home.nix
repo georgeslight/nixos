@@ -35,6 +35,7 @@ in
     ./modules/tmux.nix
     ./modules/claude.nix
     ./modules/zed.nix
+    ./modules/tmux.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
@@ -80,6 +81,7 @@ in
 
     # Learn
     exercism
+    pkgs-unstable.bootdev-cli
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland

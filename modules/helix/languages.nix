@@ -1,7 +1,6 @@
 { config, pkgs, ... }:
 
 let
-  # Define the snippets content as a Nix attrset
   goSnippets = {
     "err" = {
       prefix = "err";
