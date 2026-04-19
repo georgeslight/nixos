@@ -62,6 +62,8 @@
       bind-key g display-popup -d '#{pane_current_path}' -w80% -h80% -E lazygit
       # Claude Code -> detach: prefix-d
       bind c run-shell 'CURRENT_DIR="#{pane_current_path}"; SESSION="claude-$(echo "$CURRENT_DIR" | md5sum | cut -c1-8)"; tmux has-session -t "$SESSION" 2>/dev/null || tmux new-session -d -s "$SESSION" -c "$CURRENT_DIR" claude; tmux display-popup -w80% -h80% -E "tmux attach-session -t $SESSION"'
+      # Shell
+      bind e run-shell 'CURRENT_DIR="#{pane_current_path}"; SESSION="shell-$(echo "$CURRENT_DIR" | md5sum | cut -c1-8)"; tmux has-session -t "$SESSION" 2>/dev/null || tmux new-session -d -s "$SESSION" -c "$CURRENT_DIR"; tmux display-popup -w80% -h80% -E "tmux attach-session -t $SESSION"'
     '';
   };
 }
