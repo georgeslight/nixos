@@ -12,6 +12,15 @@
     enable = true;
     package = pkgs-unstable.lazygit;
     settings = {
+      gui.sidePanelWidth = 0.2;
+      git = {
+        pagers = [
+          {
+            colorArg = "never";
+            pager = "ydiff -p cat -s --wrap --width={{columnWidth}}";
+          }
+        ];
+      };
       customCommands = [
         {
           key = "b";
