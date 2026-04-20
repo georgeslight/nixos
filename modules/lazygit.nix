@@ -6,11 +6,16 @@
 }:
 
 {
-  home.packages = with pkgs; [ tig ];
+  home.packages = with pkgs; [
+    tig
+    ydiff
+    pkgs-unstable.ec
+  ];
 
   programs.lazygit = {
     enable = true;
     package = pkgs-unstable.lazygit;
+    enableZshIntegration = true;
     settings = {
       gui.sidePanelWidth = 0.2;
       git = {
