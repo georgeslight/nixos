@@ -1,13 +1,12 @@
 {
-  config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
 {
   imports = [
     ./hardware/hardware-configuration.nix
+    ../modules/hyprland.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -40,12 +39,6 @@
 
   services.getty.autologinUser = "ligero";
 
-  # Hyprland
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
   users.users.ligero = {
     isNormalUser = true;
     extraGroups = [
@@ -67,17 +60,6 @@
     # zsh
     iwd
 
-    # Hyprland
-    pkgs-unstable.elephant
-    # hypridle
-    # hyprsunset
-    # dunst
-    # pyprland
-    hyprland-workspaces
-    hyprsome
-    # hyprlock
-    hyprshot
-
     # Hardware access
     bluez # bluetooth stack
     brightnessctl # brightness
@@ -88,15 +70,7 @@
     "flakes"
   ];
 
-  programs.zsh = {
-    enable = true;
-    shellInit = ''
-      if [ "$(tty)" = "/dev/tty1" ]; then
-        exec hyprland
-      fi
-    '';
-  };
-  # programs.waybar.enable = true; # started via hyprland exec-once instead
+  programs.zsh.enable = true;
 
   # Enable Bluetooth support
   hardware.bluetooth = {

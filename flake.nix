@@ -55,7 +55,7 @@
         # the path to your home.nix.
         modules = [
           inputs.hyprdynamicmonitors.homeManagerModules.default
-          ./home.nix
+          ./users/ligero/home.nix
         ];
         # Optionally use extraSpecialArgs
         # to pass through arguments to home.nix
@@ -68,15 +68,14 @@
           inherit system;
           specialArgs = specialArgs;
           modules = [
-            # ./nixos/configuration.nix
-            ./nixos/hyprland.nix
+            ./machines/dell-xps.nix
             home-manager.nixosModules.home-manager
             {
               home-manager = {
                 useGlobalPkgs = true;             # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
                 useUserPackages = true;           # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs;   # Pass special args to home-manager
-                users.ligero = import ./home.nix; # Home Manager config
+                users.ligero = import ./users/ligero/home.nix; # Home Manager config
               };
             }
           ];
@@ -87,14 +86,14 @@
           specialArgs = specialArgs;
           modules = [
             nixos-wsl.nixosModules.wsl
-            ./nixos/wsl.nix
+            ./machines/wsl.nix
             home-manager.nixosModules.home-manager
             {
               home-manager = {
                 useGlobalPkgs = true;                 # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
                 useUserPackages = true;               # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs;       # Pass special args to home-manager
-                users.ligero = import ./home-wsl.nix; # Home Manager config for WSL
+                users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
               };
             }
           ];
