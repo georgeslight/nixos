@@ -4,6 +4,11 @@
     # Your settings need to go into the settings attribute set
     # most settings are documented in the appendix
     settings = {
+      vim.theme = {
+        enable = true;
+        name = "tokyonight";
+        style = "night";
+      };
       vim.viAlias = false;
       vim.vimAlias = true;
       vim.lsp = {
