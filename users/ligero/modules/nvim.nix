@@ -1,0 +1,74 @@
+{
+  programs.nvf = {
+    enable = true;
+    # Your settings need to go into the settings attribute set
+    # most settings are documented in the appendix
+    settings = {
+      vim.viAlias = false;
+      vim.vimAlias = true;
+      vim.lsp = {
+        enable = true;
+      };
+
+      vim.languages = {
+        nix.enable = true;
+        go.enable = true;
+      };
+
+      vim.mini = {
+        align.enable = true;
+        jump.enable = true;
+        statusline.enable = true;
+        pairs.enable = true;
+        icons.enable = true;
+        surround.enable = true;
+        bracketed.enable = true;
+        pick.enable = true;
+      };
+
+      # Popup helper
+      vim.binds.whichKey = {
+        enable = true;
+        setupOpts = {
+          preset = "helix";
+        };
+      };
+
+      vim.keymaps = [
+        {
+          key = "<leader>f";
+          action = "<cmd>Open file picker<CR>";
+          mode = "n";
+          desc = "Find files";
+        }
+        {
+          key = "<leader>/";
+          action = "<cmd>Global search in workspace folder<CR>";
+          mode = "n";
+          desc = "Live grep";
+        }
+        {
+          key = "<leader>b";
+          action = "<cmd>Open buffer picker<CR>";
+          mode = "n";
+          desc = "Buffers";
+        }
+        # {
+        #   key = "<leader>fr";
+        #   action = "<cmd>Pick oldfiles<CR>";
+        #   mode = "n";
+        #   desc = "Recent files";
+        # }
+      ];
+      # vim.telescope = {
+      #   enable = true;
+      #   keymaps = {
+      #     "<leader>ff" = "find_files";
+      #     "<leader>fg" = "live_grep";
+      #     "<leader>fb" = "buffers";
+      #     "<leader>fr" = "oldfiles";
+      #   };
+      # };
+    };
+  };
+}

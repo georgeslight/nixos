@@ -36,6 +36,7 @@ in
     ./modules/claude.nix
     ./modules/zed.nix
     ./modules/tmux.nix
+    ./modules/nvim.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
