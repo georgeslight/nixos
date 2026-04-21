@@ -37,22 +37,28 @@
       vim.keymaps = [
         {
           key = "<leader>f";
-          action = "<cmd>Open file picker<CR>";
+          action = "<cmd>Pick files<CR>";
           mode = "n";
-          desc = "Find files";
+          desc = "Find file";
         }
         {
           key = "<leader>/";
-          action = "<cmd>Global search in workspace folder<CR>";
+          action = "<cmd>Pick grep<CR>";
           mode = "n";
           desc = "Live grep";
         }
         {
           key = "<leader>b";
-          action = "<cmd>Open buffer picker<CR>";
+          action = "<cmd>Pick buffers<CR>";
           mode = "n";
           desc = "Buffers";
         }
+        # {
+        #   key = "<leader>j";
+        #   action = "<cmd>Pick jumplist<CR>";
+        #   mode = "n";
+        #   desc = "Jumplist";
+        # }
         # {
         #   key = "<leader>fr";
         #   action = "<cmd>Pick oldfiles<CR>";
