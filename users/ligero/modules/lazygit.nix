@@ -25,6 +25,9 @@
             pager = "ydiff -p cat -s --wrap --width={{columnWidth}}";
           }
         ];
+        log = {
+          showGraph = "always";
+        };
       };
       customCommands = [
         {
