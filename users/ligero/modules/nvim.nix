@@ -45,6 +45,9 @@
 
       # ── Git ──────────────────────────────────────────────────
       vim.git.gitsigns.enable = true;
+      vim.extraPlugins.lazygit-nvim = {
+        package = pkgs.vimPlugins.lazygit-nvim;
+      };
 
       # ── File explorer ───────────────────────────────────────
       vim.filetree.neo-tree.enable = true;
@@ -262,7 +265,7 @@
         # ── Git ────────────────────────────────────────────────
         {
           key = "<leader>gg";
-          action = "<cmd>lua require('toggleterm.terminal').Terminal:new({cmd='lazygit',direction='float',hidden=true}):toggle()<CR>";
+          action = "<cmd>LazyGit<CR>";
           mode = "n";
           desc = "Lazygit";
         }
