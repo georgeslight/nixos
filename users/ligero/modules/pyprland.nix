@@ -143,7 +143,7 @@ in
 
     [scratchpads.rebuild]
     animation = "fromTop"
-    command = "kitty --class kitty-rebuild -e sh -c 'sudo nixos-rebuild switch --impure --flake $HOME/nixos; echo \"\n\n\nDone. Press Enter to close...\"; read '"
+    command = "kitty --class kitty-rebuild -e sh -c 'sudo nixos-rebuild switch --impure --flake $HOME/nixos; echo \"\n\n========== Done. Press Enter to close... ==========\"; read '"
     class = "kitty-rebuild"
     position = "20% 20%"
     size = "60% 60%"
