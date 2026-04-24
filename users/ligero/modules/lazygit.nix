@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   pkgs-unstable,
   ...
@@ -19,7 +18,7 @@
     settings = {
       gui = {
         sidePanelWidth = 0.2;
-        nerdFontsVersion = 3;
+        nerdFontsVersion = "3";
         theme = {
           activeBorderColor = [ "#ff9e64" "bold" ];
           inactiveBorderColor = [ "#27a1b9" ];
