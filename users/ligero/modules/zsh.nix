@@ -71,16 +71,16 @@
 
   programs.bat = {
     enable = true;
-    config.theme = "tokyonight_storm";
+    config.theme = "tokyonight_night";
     themes = {
-      tokyonight_storm = {
+      tokyonight_night = {
         src = pkgs.fetchFromGitHub {
           owner = "folke";
           repo = "tokyonight.nvim";
           rev = "v4.14.1";
           sha256 = "sha256-iMXLuSPg2UdoIlFDOmjWWtiRMaaGoGjNxErg6kKTWpU=";
         };
-        file = "extras/sublime/tokyonight_storm.tmTheme";
+        file = "extras/sublime/tokyonight_night.tmTheme";
       };
     };
   };
