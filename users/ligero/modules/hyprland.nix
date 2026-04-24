@@ -191,6 +191,8 @@
       # ###################
       # Basic binds
       bind = [
+        # nixos-rebuild switch
+        "$mod, R, exec, pypr toggle rebuild"
         # Screenshot
         "$mod, PRINT, exec, hyprshot -m region -o ~/Pictures/Screenshots/"
         

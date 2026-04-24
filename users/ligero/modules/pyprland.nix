@@ -140,5 +140,15 @@ in
     max-size = "1920px 100%"
     margin = 50
     lazy = true
+
+    [scratchpads.rebuild]
+    animation = "fromTop"
+    command = "kitty --class kitty-rebuild -e sh -c 'sudo nixos-rebuild switch --impure --flake $HOME/nixos; echo \"\n\n\nDone. Press Enter to close...\"; read '"
+    class = "kitty-rebuild"
+    position = "20% 20%"
+    size = "60% 60%"
+    max-size = "1920px 100%"
+    margin = 50
+    lazy = true
   '';
 }
