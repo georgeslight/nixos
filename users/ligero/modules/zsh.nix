@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
@@ -30,15 +29,15 @@
     '';
 
     history = {
-      size = 5000;          # Number of history lines to keep
+      size = 5000; # Number of history lines to keep
       path = "${config.home.homeDirectory}/.zsh_history";
-      append = true;        # If set, zsh sessions will append their history list to the history file, rather than replace it
-      findNoDups = true;    # Do not display a line previously found in the history file
+      append = true; # If set, zsh sessions will append their history list to the history file, rather than replace it
+      findNoDups = true; # Do not display a line previously found in the history file
       ignoreAllDups = true; # If a new command line being added to the history list duplicates an older one, the older command is removed from the list (even if it is not the previous event)
-      ignoreSpace = true;   # Do not enter command lines into the history list if the first character is a space
-      share = true;         # Share command history between zsh sessions
-      saveNoDups = true;    # Do not write duplicate entries into the history file
-      ignoreDups = true;    # Do not enter command lines into the history list if they are duplicates of the previous event
+      ignoreSpace = true; # Do not enter command lines into the history list if the first character is a space
+      share = true; # Share command history between zsh sessions
+      saveNoDups = true; # Do not write duplicate entries into the history file
+      ignoreDups = true; # Do not enter command lines into the history list if they are duplicates of the previous event
       expireDuplicatesFirst = true;
     };
     syntaxHighlighting.enable = true;
@@ -69,6 +68,22 @@
     tree
     lsof
   ];
+
+  programs.bat = {
+    enable = true;
+    config.theme = "tokyonight_storm";
+    themes = {
+      tokyonight_storm = {
+        src = pkgs.fetchFromGitHub {
+          owner = "folke";
+          repo = "tokyonight.nvim";
+          rev = "v4.14.1";
+          sha256 = "sha256-iMXLuSPg2UdoIlFDOmjWWtiRMaaGoGjNxErg6kKTWpU=";
+        };
+        file = "extras/sublime/tokyonight_storm.tmTheme";
+      };
+    };
+  };
 
   programs.zoxide = {
     enable = true;
