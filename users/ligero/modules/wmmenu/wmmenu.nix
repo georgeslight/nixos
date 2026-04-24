@@ -3,35 +3,50 @@
 {
   imports = [
     ./system-wmmenu.nix
-    ./power-wmmenu.nix  
+    ./power-wmmenu.nix
   ];
-  
+
   home.packages = [
     (pkgs.writeShellApplication {
       name = "wmmenu";
       runtimeInputs = [
         pkgs.rofi
         pkgs.pyprland
+        pkgs.librewolf
+        pkgs.jq
         pkgs.rofimoji
       ];
       text = ''
           # Options
          apps="🚀 Apps"
-         find="🔍 Find"
-         packages="📦 Packages"
+         packages="📦 NS Packages"
+         home_search="🌐 Search Home"
+         nix_search="🌐 Search Nix"
          emojis="🤨 Emojis"
          system="🔧 System"
          power="⚡ Power"
 
-         chosen=$(printf '%s\n%s\n%s\n%s\n%s\n%s' "$apps" "$find" "$packages" "$emojis" "$system" "$power" | rofi -dmenu -i -no-fixed-num-lines -lines 3 -theme-str 'window {width: 500;} inputbar {enabled: false;} listview {scrollbar: false;} element {padding: 10px 10px 10px 30px; children: [element-text];}')
+         chosen=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s' "$apps"  "$packages" "$home_search" "$nix_search" "$emojis" "$system" "$power" | rofi -dmenu -i -no-fixed-num-lines -lines 3 -theme-str 'window {width: 500;} inputbar {enabled: false;} listview {scrollbar: false;} element {padding: 10px 10px 10px 30px; children: [element-text];}')
 
          case "$chosen" in
          "$apps")
           rofi -show drun
           exit 0
           ;;
-        "$find")
-          rofi -show recursivebrowser
+        "$nix_search")
+          query=$(rofi -dmenu -p "Search query for NixOS packages:")
+          if [ -n "$query" ]; then
+            encoded=$(jq -sRr @uri <<< "$query")
+            librewolf "https://search.nixos.org/packages?channel=25.11&include_modular_service_options=1&include_nixos_options=1&query=$encoded"
+          fi
+          exit 0
+          ;;
+        "$home_search")
+          query=$(rofi -dmenu -p "Search query for MyNixOS:")
+          if [ -n "$query" ]; then
+            encoded=$(jq -sRr @uri <<< "$query")
+            librewolf "https://mynixos.com/search?q=$encoded"
+          fi
           exit 0
           ;;
         "$packages")
