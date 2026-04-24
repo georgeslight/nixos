@@ -1,6 +1,4 @@
 {
-  config,
-  pkgs,
   pkgs-unstable,
   ...
 }:
@@ -21,6 +19,7 @@
       window-save-state = "always";
 
       keybind = [
+        "ctrl+i=unbind"
         # Splits
         "ctrl+shift+h=goto_split:left"
         "ctrl+shift+j=goto_split:bottom"
