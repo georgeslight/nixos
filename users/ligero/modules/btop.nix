@@ -1,13 +1,13 @@
 { pkgs, ... }:
 
 let
-  catppuccin-mocha = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/catppuccin/btop/refs/heads/main/themes/catppuccin_mocha.theme";
-    hash = "sha256-THRpq5vaKCwf9gaso3ycC4TNDLZtBB5Ofh/tOXkfRkQ=";
+  tokyonight-night = pkgs.fetchurl {
+    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/refs/heads/main/extras/btop/tokyonight_night.theme";
+    hash = "sha256-0bBzj716+4HOY7VZ8R/XcIO1N8AwmmCgHXk0j3swUjA=";
   };
 in
 {
-  home.file.".config/btop/themes/catpuccin_mocha.theme".source = catppuccin-mocha;
+  home.file.".config/btop/themes/tokyonight_night.theme".source = tokyonight-night;
 
   programs.btop = {
     enable = true;
@@ -16,7 +16,7 @@ in
     settings = {
       #* Name of a btop++/bpytop/bashtop formatted ".theme" file, "Default" and "TTY" for builtin themes.
       #* Themes should be placed in "../share/btop/themes" relative to binary or "$HOME/.config/btop/themes"
-      color_theme = "catpuccin_mocha";
+      color_theme = "tokyonight_night";
 
       #* If the theme set background should be shown, set to False if you want terminal background transparency.
       theme_background = true;
