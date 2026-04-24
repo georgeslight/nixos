@@ -66,7 +66,7 @@
       # NixOS systems
       nixosConfigurations = {
         # NixOS & Hyprland
-        hyprland = nixpkgs.lib.nixosSystem {
+        ligero = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = specialArgs;
           modules = [
