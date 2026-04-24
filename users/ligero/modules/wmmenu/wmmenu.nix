@@ -12,6 +12,7 @@
       runtimeInputs = [
         pkgs.rofi
         pkgs.pyprland
+        pkgs.rofimoji
       ];
       text = ''
           # Options
@@ -38,7 +39,7 @@
           exit 0
           ;;
         "$emojis")
-          rofi -show emoji
+          rofimoji --action copy
           exit 0
           ;;
         "$system")
