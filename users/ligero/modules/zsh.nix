@@ -85,9 +85,38 @@
     };
   };
 
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    defaultOptions = [
+      "--highlight-line"
+      "--info=inline-right"
+      "--ansi"
+      "--layout=reverse"
+      "--border=none"
+    ];
+    colors = {
+      "bg+" = "#2d3f76";
+      "bg" = "#1e2030";
+      "border" = "#589ed7";
+      "fg" = "#c8d3f5";
+      "gutter" = "#1e2030";
+      "header" = "#ff966c";
+      "hl+" = "#65bcff";
+      "hl" = "#65bcff";
+      "info" = "#545c7e";
+      "marker" = "#ff007c";
+      "pointer" = "#ff007c";
+      "prompt" = "#65bcff";
+      "query" = "#c8d3f5:regular";
+      "scrollbar" = "#589ed7";
+      "separator" = "#ff966c";
+      "spinner" = "#ff007c";
+    };
+  };
+
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
   };
-  programs.fzf.enableZshIntegration = true;
 }
