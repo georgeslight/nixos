@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   services.dunst = {
@@ -46,7 +46,6 @@
         horizontal_padding = 8;
         text_icon_padding = 0;
         frame_width = 3;
-        frame_color = "#7aa2f7"; # was "#aaaaaa"
         gap_size = 0;
         separator_color = "frame";
         highlight = "#7aa2f7";
@@ -91,24 +90,26 @@
       };
 
       urgency_low = {
-        background = "#24283b"; # was "#222222"
-        foreground = "#C5C8C6"; # was "#888888"
+        background = "#1e2030";
+        foreground = "#c8d3f5";
+        frame_color = "#c8d3f5";
         timeout = 10;
         default_icon = "dialog-information";
       };
 
       urgency_normal = {
-        background = "#24283b"; # was "#285577"
-        foreground = "#C5C8C6"; # was "#ffffff"
+        background = "#222436";
+        foreground = "#c8d3f5";
+        frame_color = "#8d3f5";
         timeout = 10;
         override_pause_level = 30;
         default_icon = "dialog-information";
       };
 
       urgency_critical = {
-        background = "#24283b"; # was "#900000"
-        foreground = "#C5C8C6"; # was "#ffffff"
-        frame_color = "#9274ca"; # was "#ff0000"
+        background = "#2f334d";
+        foreground = "#c53b53";
+        frame_color = "#c53b53";
         timeout = 0;
         override_pause_level = 60;
         default_icon = "dialog-warning";
