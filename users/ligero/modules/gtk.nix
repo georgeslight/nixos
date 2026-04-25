@@ -38,7 +38,7 @@
       gtk-application-prefer-dark-theme = true;
       gtk-cursor-blink = true;
       gtk-cursor-blink-time = 1000;
-      gtk-decoration-layout = ":minimize,maximize,close";
+      gtk-decoration-layout = ":close";
       gtk-enable-animations = true;
       gtk-primary-button-warps-slider = true;
       gtk-sound-theme-name = "freedesktop";
@@ -50,7 +50,7 @@
       gtk-button-images = true;
       gtk-cursor-blink = true;
       gtk-cursor-blink-time = 1000;
-      gtk-decoration-layout = ":minimize,maximize,close";
+      gtk-decoration-layout = ":close";
       gtk-enable-animations = true;
       gtk-primary-button-warps-slider = true;
       gtk-sound-theme-name = "freedesktop";
