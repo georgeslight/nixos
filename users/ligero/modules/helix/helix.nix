@@ -21,7 +21,7 @@
   home.packages = [
     # Go
     pkgs.gopls # Language Server
-    pkgs.delve # Debugger
+    pkgs-unstable.delve # Debugger
     pkgs.gotools # Go development tools (Formatter)
     pkgs.golangci-lint # Linter (for CLI)
     # Go Templ
