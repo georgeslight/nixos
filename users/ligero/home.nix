@@ -77,7 +77,7 @@ in
     # lazygit
     lazydocker
     tig
-    go
+    pkgs-unstable.go
     # pkgs-unstable.claude-code
 
     # Learn
@@ -93,6 +93,7 @@ in
   home.stateVersion = "25.05";
 
   home.sessionVariables = {
+    GOTOOLCHAIN = "local";
     EDITOR = "hx";
   };
 
