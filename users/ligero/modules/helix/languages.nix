@@ -155,6 +155,19 @@ in
             args = [ ".yaml" ];
           };
         }
+        {
+          name = "markdown";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "md"
+            ];
+          };
+          auto-format = true;
+        }
       ];
     };
   };

@@ -43,6 +43,7 @@
     pkgs.tailwindcss-language-server
     # MD
     pkgs.marksman
+    pkgs.deno
     # Hypr
     pkgs.hyprls
     # TOML
