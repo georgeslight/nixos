@@ -90,6 +90,12 @@ in
               };
             };
           };
+        jdtls = {
+          command = "jdtls";
+          args = [
+            "-data"
+            "/home/ligero/.cache/jdtls/workspace"
+          ];
         };
       };
       # Go
@@ -147,6 +153,9 @@ in
             tab-width = 4;
             unit = "    ";
           };
+          language-servers = [
+            "jdtls"
+          ];
         }
         {
           name = "yaml";
