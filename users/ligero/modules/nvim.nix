@@ -19,7 +19,7 @@
         tabstop = 2; # number of spaces a tab character counts for
         softtabstop = 2; # number of spaces inserted when pressing the Tab key
         shiftwidth = 2; # number of spaces used for each step of (auto)indent
-        scrolloff = 5; # helix default: keep context around cursor
+        scrolloff = 35; # helix default: keep context around cursor
         cursorline = true;
         number = true;
         relativenumber = true;
