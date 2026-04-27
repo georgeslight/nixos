@@ -82,32 +82,53 @@
       # terminal.toggleterm.enable = true;
 
       mini = {
-        pick.enable = true;
-        fuzzy.enable = true;
-        icons.enable = true;
-        # git.enable = true;
+        # Text editing
+        ai.enable = false;
         align.enable = true;
-        # jump.enable = true;
-        # statusline.enable = true;
-        pairs.enable = true;
-        # surround = {
-        #   enable = true;
-        #   # Remap surround to match Helix's match mode: ms/md/mr
-        #   setupOpts = {
-        #     mappings = {
-        #       add = "ms";            # helix: ms (match surround)
-        #       delete = "md";         # helix: md (match delete surround)
-        #       replace = "mr";        # helix: mr (match replace surround)
-        #       find = "";
-        #       find_left = "";
-        #       highlight = "";
-        #       update_n_lines = "";
-        #     };
-        #   };
-        # };
-        bracketed.enable = true;
         comment.enable = true;
-        # sessions.enable = true;
+        keymap.enable = true;
+        move.enable = true;
+        operators.enable = false;
+        pairs.enable = true;
+        snippets.enable = true;
+        splitjoin.enable = false;
+        surround.enable = false;
+        # General workflow
+        basics.enable = false;
+        bracketed.enable = false;
+        bufremove.enable = false;
+        clue.enable = false;
+        cmdline.enable = false;
+        deps.enable = false;
+        diff.enable = false;
+        extra.enable = false;
+        files.enable = false;
+        git.enable = false;
+        jump.enable = false;
+        jump2d.enable = false;
+        misc.enable = false;
+        pick.enable = true;
+        sessions.enable = false;
+        visits.enable = false;
+        # Appearance
+        animate.enable = true;
+        base16.enable = false;
+        colors.enable = true;
+        cursorword.enable = false;
+        hipatterns.enable = true;
+        hues.enable = false;
+        icons.enable = true;
+        indentscope.enable = false;
+        map.enable = false;
+        notify.enable = true;
+        starter.enable = false;
+        statusline.enable = false;
+        tabline.enable = true;
+        trailspace.enable = false;
+        # Other
+        doc.enable = false;
+        fuzzy.enable = false;
+        test.enable = false;
       };
 
       # Popup helper — helix-style space menu
