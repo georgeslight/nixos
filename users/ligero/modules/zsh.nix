@@ -78,7 +78,7 @@
           owner = "folke";
           repo = "tokyonight.nvim";
           rev = "v4.14.1";
-          sha256 = "sha256-iMXLuSPg2UdoIlFDOmjWWtiRMaaGoGjNxErg6kKTWpU=";
+          sha256 = "sha256-kQsV0x8/ycFp3+S6YKyiKFsAG5taOdQmx/dMuDqGyEQ=";
         };
         file = "extras/sublime/tokyonight_night.tmTheme";
       };
