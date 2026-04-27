@@ -86,7 +86,7 @@
         ai.enable = false;
         align.enable = true;
         comment.enable = true;
-        keymap.enable = true;
+        # keymap.enable = true;
         move.enable = true;
         operators.enable = false;
         pairs.enable = true;
@@ -98,8 +98,8 @@
         bracketed.enable = false;
         bufremove.enable = false;
         clue.enable = false;
-        cmdline.enable = false;
-        deps.enable = false;
+        # cmdline.enable = false;
+        # deps.enable = false;
         diff.enable = false;
         extra.enable = false;
         files.enable = false;
@@ -112,14 +112,14 @@
         visits.enable = false;
         # Appearance
         animate.enable = true;
-        base16.enable = false;
+        # base16.enable = false;
         colors.enable = true;
         cursorword.enable = false;
         hipatterns.enable = true;
         hues.enable = false;
         icons.enable = true;
-        indentscope.enable = false;
-        map.enable = false;
+        indentscope.enable = true;
+        # map.enable = false;
         notify.enable = true;
         starter.enable = false;
         statusline.enable = false;
@@ -188,36 +188,36 @@
           mode = "n";
           desc = "Git blame";
         }
-          {
-            key = "<leader>b";
-            action = "<cmd>Pick buffers<CR>";
-            mode = "n";
-            desc = "Buffer picker";
-          }
-          {
-            key = "<leader>j";
-            action = "<cmd>Pick jumplist<CR>";
-            mode = "n";
-            desc = "Jumplist picker";
-          }
+        {
+          key = "<leader>b";
+          action = "<cmd>Pick buffers<CR>";
+          mode = "n";
+          desc = "Buffer picker";
+        }
+        {
+          key = "<leader>j";
+          action = "<cmd>Pick jumplist<CR>";
+          mode = "n";
+          desc = "Jumplist picker";
+        }
         #   {
         #     key = "<leader>'";
         #     action = "<cmd>Pick oldfiles<CR>";
         #     mode = "n";
         #     desc = "Last opened picker";
         #   }
-          {
-            key = "<leader>d";
-            action = "<cmd>Pick diagnostic scope='current'<CR>";
-            mode = "n";
-            desc = "Diagnostics (buffer)";
-          }
-          {
-            key = "<leader>D";
-            action = "<cmd>Pick diagnostic scope='all'<CR>";
-            mode = "n";
-            desc = "Diagnostics (workspace)";
-          }
+        {
+          key = "<leader>d";
+          action = "<cmd>Pick diagnostic scope='current'<CR>";
+          mode = "n";
+          desc = "Diagnostics (buffer)";
+        }
+        {
+          key = "<leader>D";
+          action = "<cmd>Pick diagnostic scope='all'<CR>";
+          mode = "n";
+          desc = "Diagnostics (workspace)";
+        }
         #   {
         #     key = "<leader>s";
         #     action = "<cmd>Pick lsp scope='document_symbol'<CR>";
@@ -277,11 +277,11 @@
           desc = "Goto type definition";
         }
         {
-           key = "gD";
-           action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
-           mode = "n";
-           desc = "Goto declaration";
-         }
+          key = "gD";
+          action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
+          mode = "n";
+          desc = "Goto declaration";
+        }
         {
           key = "gl";
           action = "$";
