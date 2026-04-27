@@ -65,7 +65,7 @@
     # TODO georges check scooter for project wide search
     
     # LSP AI
-    pkgs-unstable.lsp-ai
+    # pkgs-unstable.lsp-ai
     # LSP tool providing custom code snippets and Code Actions for Helix Editor
     pkgs.hx-lsp
   ];
