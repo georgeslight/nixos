@@ -129,6 +129,7 @@ in
             "gopls"
             # "lsp-ai"
             "hx-lsp"
+            "blame-lsp"
           ];
           formatter.command = "goimports"; # The LSP formatter (gofmt) does not fix imports, goimports should be used instead
         }
@@ -159,6 +160,7 @@ in
             unit = "    ";
           };
           language-servers = [
+            "blame-lsp"
             "jdtls"
           ];
         }
