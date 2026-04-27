@@ -11,6 +11,7 @@
     ./modules/zsh.nix
     ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
+    ./modules/nvim.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
     ./modules/ghostty.nix
