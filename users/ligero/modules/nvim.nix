@@ -188,36 +188,36 @@
           mode = "n";
           desc = "Git blame";
         }
-        #   {
-        #     key = "<leader>b";
-        #     action = "<cmd>Pick buffers<CR>";
-        #     mode = "n";
-        #     desc = "Buffer picker";
-        #   }
-        #   {
-        #     key = "<leader>j";
-        #     action = "<cmd>Pick jumplist<CR>";
-        #     mode = "n";
-        #     desc = "Jumplist picker";
-        #   }
+          {
+            key = "<leader>b";
+            action = "<cmd>Pick buffers<CR>";
+            mode = "n";
+            desc = "Buffer picker";
+          }
+          {
+            key = "<leader>j";
+            action = "<cmd>Pick jumplist<CR>";
+            mode = "n";
+            desc = "Jumplist picker";
+          }
         #   {
         #     key = "<leader>'";
         #     action = "<cmd>Pick oldfiles<CR>";
         #     mode = "n";
         #     desc = "Last opened picker";
         #   }
-        #   {
-        #     key = "<leader>d";
-        #     action = "<cmd>Pick diagnostic scope='current'<CR>";
-        #     mode = "n";
-        #     desc = "Diagnostics (buffer)";
-        #   }
-        #   {
-        #     key = "<leader>D";
-        #     action = "<cmd>Pick diagnostic scope='all'<CR>";
-        #     mode = "n";
-        #     desc = "Diagnostics (workspace)";
-        #   }
+          {
+            key = "<leader>d";
+            action = "<cmd>Pick diagnostic scope='current'<CR>";
+            mode = "n";
+            desc = "Diagnostics (buffer)";
+          }
+          {
+            key = "<leader>D";
+            action = "<cmd>Pick diagnostic scope='all'<CR>";
+            mode = "n";
+            desc = "Diagnostics (workspace)";
+          }
         #   {
         #     key = "<leader>s";
         #     action = "<cmd>Pick lsp scope='document_symbol'<CR>";
@@ -270,49 +270,48 @@
           mode = "n";
           desc = "Goto implementation";
         }
-        # {
-        #   key = "gy";
-        #   action = "<cmd>lua vim.lsp.buf.type_definition()<CR>";
-        #   mode = "n";
-        #   desc = "Goto type definition";
-        # }
-        # {
-        #   key = "gD";
-        #   action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
-        #   mode = "n";
-        #   desc = "Goto declaration";
-        # }
+        {
+          key = "gy";
+          action = "<cmd>lua vim.lsp.buf.type_definition()<CR>";
+          mode = "n";
+          desc = "Goto type definition";
+        }
+        {
+           key = "gD";
+           action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
+           mode = "n";
+           desc = "Goto declaration";
+         }
         {
           key = "gl";
           action = "$";
           mode = "n";
-          desc = "Go to end of line";
+          desc = "Goto line end";
         }
         {
           key = "gh";
           action = "0";
           mode = "n";
-          desc = "Go to beginning of line";
+          desc = "Goto line start";
         }
         {
           key = "gs";
           action = "^";
           mode = "n";
-          desc = "Go to first char of line";
+          desc = "Goto first non-blank in line";
         }
         {
           key = "gg";
           action = "gg";
           mode = "n";
-          desc = "Go to beginning of file";
+          desc = "Goto file start";
         }
         {
           key = "ge";
           action = "G";
           mode = "n";
-          desc = "Go to end of file";
+          desc = "Goto last line";
         }
-
         #   # ── Match mode (Helix: m prefix) ───────────────────────
         #   # mm → match bracket (like Helix mm)
         #   {
