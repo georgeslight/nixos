@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.nvf = {
@@ -32,12 +32,12 @@
         indent.enable = true;
       };
 
-      # lsp = {
-      # enable = true;
-      # trouble.enable = true;
-      # lspsaga.enable = true;
-      # lightbulb.enable = true;
-      # };
+      lsp = {
+        enable = true;
+        # trouble.enable = true;
+        # lspsaga.enable = true;
+        # lightbulb.enable = true;
+      };
 
       # autocomplete.blink-cmp = {
       # enable = true;
@@ -45,10 +45,11 @@
 
       # formatter.conform-nvim.enable = true;
 
-      # languages = {
-      # nix.enable = true;
-      # go.enable = true;
-      # };
+      languages = {
+        nix.enable = true;
+        go.enable = true;
+        java.enable = true;
+      };
 
       # ── Git ──────────────────────────────────────────────────
       git.gitsigns.enable = true;
@@ -85,10 +86,10 @@
         fuzzy.enable = true;
         icons.enable = true;
         # git.enable = true;
-        # align.enable = true;
+        align.enable = true;
         # jump.enable = true;
         # statusline.enable = true;
-        # pairs.enable = true;
+        pairs.enable = true;
         # surround = {
         #   enable = true;
         #   # Remap surround to match Helix's match mode: ms/md/mr
@@ -104,8 +105,8 @@
         #     };
         #   };
         # };
-        # bracketed.enable = true;
-        # comment.enable = true;
+        bracketed.enable = true;
+        comment.enable = true;
         # sessions.enable = true;
       };
 
@@ -114,10 +115,24 @@
         enable = true;
         setupOpts = {
           preset = "helix";
+          timeout = 0;
         };
       };
 
       keymaps = [
+        # ── General ──────────────────────────────────────
+        {
+          key = "jk";
+          action = "<Esc>";
+          mode = "i";
+          desc = "Esc";
+        }
+        {
+          key = "<C-c>";
+          action = "gc";
+          mode = "n";
+          desc = "Comment line";
+        }
         # ── Space menu (Helix: space mode) ──────────────────────
         # Pickers
         {
@@ -215,37 +230,67 @@
         #     desc = "Code action";
         #   }
 
-        #   # ── Goto mode (Helix: g prefix) ────────────────────────
-        #   {
-        #     key = "gd";
-        #     action = "<cmd>lua vim.lsp.buf.definition()<CR>";
-        #     mode = "n";
-        #     desc = "Goto definition";
-        #   }
-        #   {
-        #     key = "gr";
-        #     action = "<cmd>lua vim.lsp.buf.references()<CR>";
-        #     mode = "n";
-        #     desc = "Goto references";
-        #   }
-        #   {
-        #     key = "gi";
-        #     action = "<cmd>lua vim.lsp.buf.implementation()<CR>";
-        #     mode = "n";
-        #     desc = "Goto implementation";
-        #   }
-        #   {
-        #     key = "gy";
-        #     action = "<cmd>lua vim.lsp.buf.type_definition()<CR>";
-        #     mode = "n";
-        #     desc = "Goto type definition";
-        #   }
-        #   {
-        #     key = "gD";
-        #     action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
-        #     mode = "n";
-        #     desc = "Goto declaration";
-        #   }
+        # ── Goto mode (Helix: g prefix) ────────────────────────
+        {
+          key = "gd";
+          action = "<cmd>lua vim.lsp.buf.definition()<CR>";
+          mode = "n";
+          desc = "Goto definition";
+        }
+        {
+          key = "gr";
+          action = "<cmd>lua vim.lsp.buf.references()<CR>";
+          mode = "n";
+          desc = "Goto references";
+        }
+        {
+          key = "gi";
+          action = "<cmd>lua vim.lsp.buf.implementation()<CR>";
+          mode = "n";
+          desc = "Goto implementation";
+        }
+        # {
+        #   key = "gy";
+        #   action = "<cmd>lua vim.lsp.buf.type_definition()<CR>";
+        #   mode = "n";
+        #   desc = "Goto type definition";
+        # }
+        # {
+        #   key = "gD";
+        #   action = "<cmd>lua vim.lsp.buf.declaration()<CR>";
+        #   mode = "n";
+        #   desc = "Goto declaration";
+        # }
+        {
+          key = "gl";
+          action = "$";
+          mode = "n";
+          desc = "Go to end of line";
+        }
+        {
+          key = "gh";
+          action = "0";
+          mode = "n";
+          desc = "Go to beginning of line";
+        }
+        {
+          key = "gs";
+          action = "^";
+          mode = "n";
+          desc = "Go to first char of line";
+        }
+        {
+          key = "gg";
+          action = "gg";
+          mode = "n";
+          desc = "Go to beginning of file";
+        }
+        {
+          key = "ge";
+          action = "G";
+          mode = "n";
+          desc = "Go to end of file";
+        }
 
         #   # ── Match mode (Helix: m prefix) ───────────────────────
         #   # mm → match bracket (like Helix mm)
