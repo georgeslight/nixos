@@ -11,7 +11,7 @@
     ./modules/zsh.nix
     ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
-    ./modules/nvim.nix
+    #./modules/nvim.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
     ./modules/ghostty.nix
@@ -41,7 +41,9 @@
     exercism
   ];
 
+  # Create a symlink from a Windows to WSL home directory 
   home.file = {
+    "Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/d/Benutzer/georges/Projects";
   };
 
   home.sessionVariables = {

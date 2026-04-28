@@ -11,8 +11,11 @@
 
   # nixpkgs.config.allowUnfree = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   wsl = {
     enable = true;
     defaultUser = "ligero";
@@ -27,7 +30,7 @@
 
     # SL automatically appends your Windows PATH environment variable to your Linux PATH
     wslConf.interop.appendWindowsPath = true;
-    
+
     # Enable integration with Docker Desktop (needs to be installed)
     docker-desktop.enable = false;
 
@@ -49,9 +52,9 @@
     autoPrune.enable = true;
   };
 
-  # patch the script 
+  # patch the script
   systemd.services.docker-desktop-proxy.script = lib.mkForce ''${config.wsl.wslConf.automount.root}/wsl/docker-desktop/docker-desktop-user-distro proxy --docker-desktop-root ${config.wsl.wslConf.automount.root}/wsl/docker-desktop "C:\Program Files\Docker\Docker\resources"'';
-  
+
   # System packages for WSL
   environment.systemPackages = with pkgs; [
     curl
@@ -61,7 +64,6 @@
     neofetch
     file
     unzip
-    pkgs-unstable.crush
     pkgs-unstable.claude-code
     bun
   ];
@@ -82,7 +84,6 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
   ];
-
 
   programs.zsh.enable = true;
   time.timeZone = "Europe/Berlin";

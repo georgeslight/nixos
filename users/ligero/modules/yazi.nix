@@ -10,7 +10,7 @@ let
     owner = "mingo99";
     repo = "tokyonight.yazi";
     rev = "main";
-    hash = "sha256-aTB4hh/aRb06wzD9C4rD9tahZo9kjkHwR25e8XcZixo=";
+    hash = "sha256-LbCVhePTIF4cGhbwQWVEbcG3h2bi8VTY/sRk3CPPgps=";
   };
   # Fetch the restore plugin
   restorePlugin = pkgs.fetchFromGitHub {
@@ -25,7 +25,7 @@ let
       owner = "yazi-rs";
       repo = "plugins";
       rev = "main";
-      hash = "sha256-pAkBlodci4Yf+CTjhGuNtgLOTMNquty7xP0/HSeoLzE=";
+      hash = "sha256-svc7I2E+tVMEUWUvIS6i3oTGfLq13eaI61T0c1MQ8qQ=";
     })
     + "/mount.yazi";
 in
