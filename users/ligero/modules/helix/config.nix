@@ -65,20 +65,9 @@
         "C-y" = [
           ":sh rm -f /tmp/unique-file"
           ":insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file"
-          '':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty''
           ":open %sh{cat /tmp/unique-file}"
           ":redraw"
-          ":set mouse false"
-          ":set mouse true"
         ];
-        # # Tmux
-        # ## Shell
-        # "C-p" = [
-        #   ":sh session_name=\"popup_$(echo '#{pane_current_path}' | md5sum | cut -c1-8)\"; if tmux has-session -t \"$session_name\" 2>/dev/null; then tmux popup -d \"#{pane_current_path}\" -xC -yC -w80%% -h80%% \"tmux attach -t $session_name\"; else tmux popup -d \"#{pane_current_path}\" -xC -yC -w80%% -h80%% \"tmux new-session -s $session_name -c '#{pane_current_path}'\"; fi"
-        # ];
-        # # Tig blame (via zellij pane)
-        # "C-b" = ":sh zellij run -d down -- tig blame %{buffer_name}";
-
         space = {
           o = "file_picker_in_current_buffer_directory";
         };
