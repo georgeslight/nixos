@@ -4,7 +4,8 @@
   programs.tmux = {
     enable = true;
     package = pkgs.tmux;
-    mouse = true;
+    mouse = false;
+    aggressiveResize = true;
     # shell = "${pkgs.zsh}/bin/zsh";
 
     plugins = with pkgs; [
@@ -15,6 +16,7 @@
       # === Terminal settings === #
       set -g default-terminal "tmux-256color"
       set -as terminal-features ",xterm-256color:RGB"
+      set -g window-size latest
       
       # === Refresh === #
       bind r source-file ~/.config/tmux/tmux.conf \; display "Config reloaded!"
