@@ -11,13 +11,14 @@
     ./modules/zsh.nix
     ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
-    #./modules/nvim.nix
+    ./modules/nvim.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
     ./modules/ghostty.nix
     ./modules/tmux.nix
     ./modules/lazygit.nix
     # ./modules/zellij.nix
+    ./modules/k9s.nix
   ];
 
   home.username = "ligero";
@@ -28,20 +29,20 @@
   home.packages = with pkgs; [
     # lazygit    # Simple terminal UI for git commands
     lazydocker # Simple terminal UI for both docker and docker-compose
-    fd         # Simple, fast and user-friendly alternative to find
-    k9s        # Kubernetes CLI To Manage Your Clusters In Style
-    qemu       # Generic and open source machine emulator and virtualizer
-    kubectl    # Kubernetes CLI
-    lsof       # Tool to list open files
+    fd # Simple, fast and user-friendly alternative to find
+    # k9s # Kubernetes CLI To Manage Your Clusters In Style
+    qemu # Generic and open source machine emulator and virtualizer
+    kubectl # Kubernetes CLI
+    lsof # Tool to list open files
     # tmux       # Terminal multiplexer
-    glow       # Render markdown on the CLI, with pizzazz
-    glab       # GitLab CLI tool bringing GitLab to your command line
+    glow # Render markdown on the CLI, with pizzazz
+    glab # GitLab CLI tool bringing GitLab to your command line
     zellij
     go
     exercism
   ];
 
-  # Create a symlink from a Windows to WSL home directory 
+  # Create a symlink from a Windows to WSL home directory
   home.file = {
     "Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/d/Benutzer/georges/Projects";
   };
