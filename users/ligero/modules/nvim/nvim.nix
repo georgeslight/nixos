@@ -56,8 +56,8 @@
         surround.enable = true;
         # General workflow
         basics.enable = false;
-        bracketed.enable = false;
         bufremove.enable = false;
+        bracketed.enable = true;
         clue.enable = true;
         # cmdline.enable = false;
         # deps.enable = false;

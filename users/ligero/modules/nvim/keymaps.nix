@@ -11,6 +11,9 @@
         # g prefix (align, comment, splitjoin, basics, diff)
         { mode = "n"; keys = "g"; }
         { mode = "x"; keys = "g"; }
+        # mini.bracketed
+        { mode = "n"; keys = "["; }
+        { mode = "n"; keys = "]"; }
         # Built-ins
         { mode = "n"; keys = "'"; }
         { mode = "n"; keys = "`"; }
@@ -35,6 +38,43 @@
         { mode = "x"; keys = "<Leader>l"; desc = "+Language"; }
         # ── mini.jump2d ────────────────────────────────────────────
         { mode = "n"; keys = "gw"; desc = "Jump to word"; }
+        # ── mini.bracketed [ ] ─────────────────────────────────────
+        { mode = "n"; keys = "[b"; desc = "Prev buffer"; }
+        { mode = "n"; keys = "]b"; desc = "Next buffer"; }
+        { mode = "n"; keys = "[B"; desc = "First buffer"; }
+        { mode = "n"; keys = "]B"; desc = "Last buffer"; }
+        { mode = "n"; keys = "[c"; desc = "Prev comment block"; }
+        { mode = "n"; keys = "]c"; desc = "Next comment block"; }
+        { mode = "n"; keys = "[C"; desc = "First comment block"; }
+        { mode = "n"; keys = "]C"; desc = "Last comment block"; }
+        { mode = "n"; keys = "[d"; desc = "Prev diagnostic"; }
+        { mode = "n"; keys = "]d"; desc = "Next diagnostic"; }
+        { mode = "n"; keys = "[D"; desc = "First diagnostic"; }
+        { mode = "n"; keys = "]D"; desc = "Last diagnostic"; }
+        { mode = "n"; keys = "[f"; desc = "Prev file"; }
+        { mode = "n"; keys = "]f"; desc = "Next file"; }
+        { mode = "n"; keys = "[i"; desc = "Prev indent change"; }
+        { mode = "n"; keys = "]i"; desc = "Next indent change"; }
+        { mode = "n"; keys = "[j"; desc = "Prev jumplist"; }
+        { mode = "n"; keys = "]j"; desc = "Next jumplist"; }
+        { mode = "n"; keys = "[l"; desc = "Prev location"; }
+        { mode = "n"; keys = "]l"; desc = "Next location"; }
+        { mode = "n"; keys = "[L"; desc = "First location"; }
+        { mode = "n"; keys = "]L"; desc = "Last location"; }
+        { mode = "n"; keys = "[q"; desc = "Prev quickfix"; }
+        { mode = "n"; keys = "]q"; desc = "Next quickfix"; }
+        { mode = "n"; keys = "[Q"; desc = "First quickfix"; }
+        { mode = "n"; keys = "]Q"; desc = "Last quickfix"; }
+        { mode = "n"; keys = "[t"; desc = "Prev treesitter node"; }
+        { mode = "n"; keys = "]t"; desc = "Next treesitter node"; }
+        { mode = "n"; keys = "[u"; desc = "Prev undo state"; }
+        { mode = "n"; keys = "]u"; desc = "Next undo state"; }
+        { mode = "n"; keys = "[w"; desc = "Prev window"; }
+        { mode = "n"; keys = "]w"; desc = "Next window"; }
+        { mode = "n"; keys = "[x"; desc = "Prev conflict marker"; }
+        { mode = "n"; keys = "]x"; desc = "Next conflict marker"; }
+        { mode = "n"; keys = "[y"; desc = "Prev yank"; }
+        { mode = "n"; keys = "]y"; desc = "Next yank"; }
         # ── Built-in clue sets ─────────────────────────────────────
         { __raw = "require('mini.clue').gen_clues.g()"; }
         { __raw = "require('mini.clue').gen_clues.marks()"; }
