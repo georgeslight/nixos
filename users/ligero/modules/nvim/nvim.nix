@@ -68,7 +68,10 @@
         jump.enable = true;
         jump2d = {
           enable = true;
-          setupOpts.view.n_steps_ahead = 1;
+          setupOpts = {
+            view.n_steps_ahead = 1;
+            mappings.start_jumping = "";
+          };
         };
         misc.enable = false;
         pick.enable = true;
