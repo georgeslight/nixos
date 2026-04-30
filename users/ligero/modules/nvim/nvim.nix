@@ -3,10 +3,10 @@
 {
 
   imports = [
-    ./keymaps.nix  
+    ./keymaps.nix
     ./options.nix
   ];
-  
+
   programs.nvf = {
     enable = true;
     settings.vim = {
@@ -66,7 +66,10 @@
         files.enable = false;
         git.enable = false;
         jump.enable = false;
-        jump2d.enable = false;
+        jump2d = {
+          enable = true;
+          setupOpts.view.n_steps_ahead = 1;
+        };
         misc.enable = false;
         pick.enable = true;
         sessions.enable = false;
@@ -91,6 +94,9 @@
         fuzzy.enable = false;
         test.enable = false;
       };
+
+      highlight."MiniJump2dSpotAhead".link = "MiniJump2dSpot";
+      highlight."MiniJump2dSpotUnique".link = "MiniJump2dSpot";
     };
   };
 }

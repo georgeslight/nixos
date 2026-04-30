@@ -2,10 +2,10 @@
 
 {
   programs.nvf.settings.vim.mini.clue = {
-    enable = true;
     setupOpts = {
       window.delay = 0;
       triggers = [
+        # Leader
         { mode = "n"; keys = "<Leader>"; }
         { mode = "x"; keys = "<Leader>"; }
         { mode = "n"; keys = "g"; }
@@ -18,7 +18,7 @@
         { mode = "x"; keys = "z"; }
       ];
       clues = [
-        # Leader group descriptions
+        # ── Leader groups ──────────────────────────────────────────
         { mode = "n"; keys = "<Leader>b"; desc = "+Buffer"; }
         { mode = "n"; keys = "<Leader>e"; desc = "+Explore/Edit"; }
         { mode = "n"; keys = "<Leader>f"; desc = "+Find"; }
@@ -62,6 +62,13 @@
       action = "<cmd>LazyGit<cr>";
       mode = "n";
       desc = "lazygit";
+    }
+    # ────────── jump2d ──────────
+    {
+      key = "gw";
+      action = "<Cmd>lua MiniJump2d.start(MiniJump2d.builtin_opts.word_start)<CR>";
+      mode = "n";
+      desc = "Jump to word";
     }
     # ──────────────────────────────────────────────────────────────
     # General mappings
