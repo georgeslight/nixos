@@ -80,7 +80,7 @@
 
       mini = {
         # Text editing
-        ai.enable = false;
+        ai.enable = true;
         align.enable = true;
         comment.enable = true;
         # keymap.enable = true;
@@ -92,8 +92,8 @@
         surround.enable = true;
         # General workflow
         basics.enable = true;
-        bufremove.enable = false;
         bracketed.enable = true;
+        bufremove.enable = true;
         clue.enable = true;
         # cmdline.enable = false;
         # deps.enable = false;
@@ -125,7 +125,7 @@
         # map.enable = false;
         notify.enable = true;
         starter.enable = false;
-        statusline.enable = false;
+        statusline.enable = true;
         tabline.enable = true;
         trailspace.enable = false;
         # Other

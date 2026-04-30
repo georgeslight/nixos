@@ -1,5 +1,4 @@
 { lib, pkgs, ... }:
-
 {
   programs.nvf.settings.vim.luaConfigRC.userCommands = ''
     vim.api.nvim_create_user_command('Fmt', function() require('conform').format() end, {})
@@ -16,6 +15,9 @@
         # g prefix (align, comment, splitjoin, basics, diff)
         { mode = "n"; keys = "g"; }
         { mode = "x"; keys = "g"; }
+        # mini.surround
+        { mode = "n"; keys = "s"; }
+        { mode = "x"; keys = "s"; }
         # mini.bracketed
         { mode = "n"; keys = "["; }
         { mode = "n"; keys = "]"; }
@@ -43,6 +45,16 @@
         { mode = "n"; keys = "<Leader>v"; desc = "+Visits"; }
         { mode = "x"; keys = "<Leader>g"; desc = "+Git"; }
         { mode = "x"; keys = "<Leader>l"; desc = "+Language"; }
+        { mode = "n"; keys = "<Leader>y"; desc = "Yank to clipboard"; }
+        { mode = "x"; keys = "<Leader>y"; desc = "Yank to clipboard"; }
+        # ── mini.surround ──────────────────────────────────────────
+        { mode = "n"; keys = "sa"; desc = "Add surrounding"; }
+        { mode = "n"; keys = "sd"; desc = "Delete surrounding"; }
+        { mode = "n"; keys = "sr"; desc = "Replace surrounding"; }
+        { mode = "n"; keys = "sf"; desc = "Find surrounding (right)"; }
+        { mode = "n"; keys = "sF"; desc = "Find surrounding (left)"; }
+        { mode = "n"; keys = "sh"; desc = "Highlight surrounding"; }
+        { mode = "n"; keys = "sn"; desc = "Update surrounding count"; }
         # ── mini.jump2d ────────────────────────────────────────────
         { mode = "n"; keys = "gw"; desc = "Jump to word"; }
         # ── mini.basics (g prefix) ─────────────────────────────────
@@ -66,6 +78,13 @@
         { mode = "n"; keys = "\\r"; desc = "Toggle relative numbers"; }
         { mode = "n"; keys = "\\s"; desc = "Toggle spell check"; }
         { mode = "n"; keys = "\\w"; desc = "Toggle wrap"; }
+        # ── mini.align ─────────────────────────────────────────────
+        { mode = "n"; keys = "ga"; desc = "Align"; }
+        { mode = "x"; keys = "ga"; desc = "Align"; }
+        { mode = "n"; keys = "gA"; desc = "Align with preview"; }
+        { mode = "x"; keys = "gA"; desc = "Align with preview"; }
+        # ── mini.splitjoin ─────────────────────────────────────────
+        { mode = "n"; keys = "gS"; desc = "Toggle split/join"; }
         # ── Helix-style line motions ───────────────────────────────
         { mode = "n"; keys = "gh"; desc = "Go to line start"; }
         { mode = "x"; keys = "gh"; desc = "Go to line start"; }
