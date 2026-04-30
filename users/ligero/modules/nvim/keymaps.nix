@@ -66,6 +66,15 @@
         { mode = "n"; keys = "\\r"; desc = "Toggle relative numbers"; }
         { mode = "n"; keys = "\\s"; desc = "Toggle spell check"; }
         { mode = "n"; keys = "\\w"; desc = "Toggle wrap"; }
+        # ── Helix-style line motions ───────────────────────────────
+        { mode = "n"; keys = "gh"; desc = "Go to line start"; }
+        { mode = "x"; keys = "gh"; desc = "Go to line start"; }
+        { mode = "n"; keys = "gl"; desc = "Go to line end"; }
+        { mode = "x"; keys = "gl"; desc = "Go to line end"; }
+        { mode = "n"; keys = "gs"; desc = "Go to first non-whitespace"; }
+        { mode = "x"; keys = "gs"; desc = "Go to first non-whitespace"; }
+        { mode = "n"; keys = "ge"; desc = "Go to last line"; }
+        { mode = "x"; keys = "ge"; desc = "Go to last line"; }
         # ── mini.bracketed [ ] ─────────────────────────────────────
         { mode = "n"; keys = "[b"; desc = "Prev buffer"; }
         { mode = "n"; keys = "]b"; desc = "Next buffer"; }
@@ -136,6 +145,15 @@
   };
 
   programs.nvf.settings.vim.keymaps = [
+    # ────────── Helix-style line motions ──────────
+    { key = "gh"; action = "0"; mode = "n"; desc = "Go to line start"; }
+    { key = "gh"; action = "0"; mode = "x"; desc = "Go to line start"; }
+    { key = "gl"; action = "$"; mode = "n"; desc = "Go to line end"; }
+    { key = "gl"; action = "$"; mode = "x"; desc = "Go to line end"; }
+    { key = "gs"; action = "^"; mode = "n"; desc = "Go to first non-whitespace"; }
+    { key = "gs"; action = "^"; mode = "x"; desc = "Go to first non-whitespace"; }
+    { key = "ge"; action = "G"; mode = "n"; desc = "Go to last line"; }
+    { key = "ge"; action = "G"; mode = "x"; desc = "Go to last line"; }
     # ────────── General ──────────
     {
       key = "jk";
