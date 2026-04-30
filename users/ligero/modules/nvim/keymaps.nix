@@ -1,6 +1,11 @@
 { lib, pkgs, ... }:
 
 {
+  programs.nvf.settings.vim.luaConfigRC.userCommands = ''
+    vim.api.nvim_create_user_command('Fmt', function() require('conform').format() end, {})
+    vim.cmd('cabbrev fmt Fmt')
+  '';
+
   programs.nvf.settings.vim.mini.clue = {
     setupOpts = {
       window.delay = 0;

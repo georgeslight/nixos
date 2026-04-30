@@ -28,12 +28,48 @@
         trouble.enable = true;
         lspsaga.enable = false;
         lightbulb.enable = false;
+        mappings.format = "<Nop>";
       };
 
       languages = {
-        nix.enable = true;
-        go.enable = true;
+        nix = {
+          enable = true;
+          format = {
+            enable = true;
+            type = "nixfmt";
+          };
+          lsp = {
+            enable = true;
+            servers = [ "nil" ];
+          };
+          treesitter = {
+            enable = true;
+            package = pkgs.vimPlugins.nvim-treesitter.grammarPlugins.nix;
+          };
+        };
+        go = {
+          enable = true;
+          format = {
+            enable = true;
+            type = "gofmt";
+          };
+        };
         java.enable = true;
+        markdown = {
+          enable = true;
+          format = {
+            enable = true;
+            type = [ "deno_fmt" ];
+          };
+          lsp = {
+            enable = true;
+            servers = [ "marksman" ];
+          };
+          treesitter = {
+            enable = true;
+            mdPackage = pkgs.vimPlugins.nvim-treesitter.grammarPlugins.markdown;
+          };
+        };
       };
 
       # ────────── LazyGit ──────────
