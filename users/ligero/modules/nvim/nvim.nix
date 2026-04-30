@@ -98,7 +98,7 @@
         # cmdline.enable = false;
         # deps.enable = false;
         diff.enable = false;
-        extra.enable = false;
+        extra.enable = true;
         files.enable = false;
         git.enable = false;
         jump.enable = true;

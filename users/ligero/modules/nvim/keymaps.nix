@@ -96,6 +96,7 @@
         { mode = "x"; keys = "ge"; desc = "Go to last line"; }
         { mode = "n"; keys = "gd"; desc = "Go to definition"; }
         { mode = "n"; keys = "gi"; desc = "Go to implementation"; }
+        { mode = "n"; keys = "gr"; desc = "Go to references"; }
         # ── mini.bracketed [ ] ─────────────────────────────────────
         { mode = "n"; keys = "[b"; desc = "Prev buffer"; }
         { mode = "n"; keys = "]b"; desc = "Next buffer"; }
@@ -175,8 +176,9 @@
     { key = "gs"; action = "^"; mode = "x"; desc = "Go to first non-whitespace"; }
     { key = "ge"; action = "G"; mode = "n"; desc = "Go to last line"; }
     { key = "ge"; action = "G"; mode = "x"; desc = "Go to last line"; }
-    { key = "gd"; action = "<Cmd>Pick lsp scope='definition'<CR>"; mode = "n"; desc = "Go to definition"; }
-    { key = "gi"; action = "<Cmd>Pick lsp scope='implementation'<CR>"; mode = "n"; desc = "Go to implementation"; }
+    { key = "gd"; action = "<Cmd>lua MiniExtra.pickers.lsp({ scope = 'definition' })<CR>"; mode = "n"; desc = "Go to definition"; }
+    { key = "gi"; action = "<Cmd>lua MiniExtra.pickers.lsp({ scope = 'implementation' })<CR>"; mode = "n"; desc = "Go to implementation"; }
+    { key = "gr"; action = "<Cmd>lua MiniExtra.pickers.lsp({ scope = 'references' })<CR>"; mode = "n"; desc = "Go to references"; }
     # ────────── Clipboard ──────────
     {
       key = "<leader>y";
@@ -361,37 +363,37 @@
     }
     {
       key = "<leader>fs";
-      action = "<Cmd>Pick lsp scope='workspace_symbol'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.lsp({ scope = 'workspace_symbol' })<CR>";
       mode = "n";
       desc = "Workspace symbols";
     }
     {
       key = "<leader>fS";
-      action = "<Cmd>Pick lsp scope='document_symbol'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.lsp({ scope = 'document_symbol' })<CR>";
       mode = "n";
       desc = "Document symbols";
     }
     {
       key = "<leader>fd";
-      action = "<Cmd>Pick diagnostic scope='all'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.diagnostic({ scope = 'all' })<CR>";
       mode = "n";
       desc = "Workspace diagnostics";
     }
     {
       key = "<leader>fD";
-      action = "<Cmd>Pick diagnostic scope='current'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.diagnostic({ scope = 'current' })<CR>";
       mode = "n";
       desc = "Buffer diagnostics";
     }
     {
       key = "<leader>f/";
-      action = "<Cmd>Pick history scope='/'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.history({ scope = '/' })<CR>";
       mode = "n";
       desc = "Search history";
     }
     {
       key = "<leader>f:";
-      action = "<Cmd>Pick history scope=':'<CR>";
+      action = "<Cmd>lua MiniExtra.pickers.history({ scope = ':' })<CR>";
       mode = "n";
       desc = "Command history";
     }
