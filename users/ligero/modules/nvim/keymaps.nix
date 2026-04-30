@@ -154,6 +154,19 @@
     { key = "gs"; action = "^"; mode = "x"; desc = "Go to first non-whitespace"; }
     { key = "ge"; action = "G"; mode = "n"; desc = "Go to last line"; }
     { key = "ge"; action = "G"; mode = "x"; desc = "Go to last line"; }
+    # ────────── Clipboard ──────────
+    {
+      key = "<leader>y";
+      action = ''"+y'';
+      mode = "n";
+      desc = "Yank to clipboard";
+    }
+    {
+      key = "<leader>y";
+      action = ''"+y'';
+      mode = "x";
+      desc = "Yank to clipboard";
+    }
     # ────────── General ──────────
     {
       key = "jk";
