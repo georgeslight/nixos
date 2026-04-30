@@ -55,7 +55,7 @@
         splitjoin.enable = false;
         surround.enable = true;
         # General workflow
-        basics.enable = false;
+        basics.enable = true;
         bufremove.enable = false;
         bracketed.enable = true;
         clue.enable = true;

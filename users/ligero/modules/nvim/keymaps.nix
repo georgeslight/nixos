@@ -14,6 +14,8 @@
         # mini.bracketed
         { mode = "n"; keys = "["; }
         { mode = "n"; keys = "]"; }
+        # mini.basics toggles
+        { mode = "n"; keys = "\\"; }
         # Built-ins
         { mode = "n"; keys = "'"; }
         { mode = "n"; keys = "`"; }
@@ -38,6 +40,27 @@
         { mode = "x"; keys = "<Leader>l"; desc = "+Language"; }
         # ── mini.jump2d ────────────────────────────────────────────
         { mode = "n"; keys = "gw"; desc = "Jump to word"; }
+        # ── mini.basics (g prefix) ─────────────────────────────────
+        { mode = "n"; keys = "go"; desc = "Add empty line below"; }
+        { mode = "n"; keys = "gO"; desc = "Add empty line above"; }
+        { mode = "n"; keys = "gy"; desc = "Yank to system clipboard"; }
+        { mode = "x"; keys = "gy"; desc = "Yank to system clipboard"; }
+        { mode = "n"; keys = "gp"; desc = "Paste from system clipboard"; }
+        { mode = "x"; keys = "gp"; desc = "Paste from system clipboard"; }
+        { mode = "n"; keys = "gV"; desc = "Select last changed text"; }
+        { mode = "n"; keys = "g."; desc = "Repeat change on line"; }
+        # ── mini.basics (\ toggles) ────────────────────────────────
+        { mode = "n"; keys = "\\b"; desc = "Toggle background"; }
+        { mode = "n"; keys = "\\c"; desc = "Toggle cursorline"; }
+        { mode = "n"; keys = "\\C"; desc = "Toggle cursorcolumn"; }
+        { mode = "n"; keys = "\\d"; desc = "Toggle diagnostic"; }
+        { mode = "n"; keys = "\\h"; desc = "Toggle hlsearch"; }
+        { mode = "n"; keys = "\\i"; desc = "Toggle ignorecase"; }
+        { mode = "n"; keys = "\\l"; desc = "Toggle list chars"; }
+        { mode = "n"; keys = "\\n"; desc = "Toggle line numbers"; }
+        { mode = "n"; keys = "\\r"; desc = "Toggle relative numbers"; }
+        { mode = "n"; keys = "\\s"; desc = "Toggle spell check"; }
+        { mode = "n"; keys = "\\w"; desc = "Toggle wrap"; }
         # ── mini.bracketed [ ] ─────────────────────────────────────
         { mode = "n"; keys = "[b"; desc = "Prev buffer"; }
         { mode = "n"; keys = "]b"; desc = "Next buffer"; }
