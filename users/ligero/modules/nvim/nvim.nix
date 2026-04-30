@@ -58,7 +58,7 @@
         basics.enable = false;
         bracketed.enable = false;
         bufremove.enable = false;
-        clue.enable = false;
+        clue.enable = true;
         # cmdline.enable = false;
         # deps.enable = false;
         diff.enable = false;
@@ -90,14 +90,6 @@
         doc.enable = false;
         fuzzy.enable = false;
         test.enable = false;
-      };
-
-      # Keybinds Window
-      binds.whichKey = {
-        enable = true;
-        setupOpts = {
-          preset = "helix";
-        };
       };
     };
   };

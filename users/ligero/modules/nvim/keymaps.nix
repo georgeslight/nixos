@@ -1,6 +1,46 @@
 { lib, pkgs, ... }:
 
 {
+  programs.nvf.settings.vim.mini.clue = {
+    enable = true;
+    setupOpts = {
+      window.delay = 0;
+      triggers = [
+        { mode = "n"; keys = "<Leader>"; }
+        { mode = "x"; keys = "<Leader>"; }
+        { mode = "n"; keys = "g"; }
+        { mode = "x"; keys = "g"; }
+        { mode = "n"; keys = "'"; }
+        { mode = "n"; keys = "`"; }
+        { mode = "n"; keys = "\""; }
+        { mode = "n"; keys = "<C-w>"; }
+        { mode = "n"; keys = "z"; }
+        { mode = "x"; keys = "z"; }
+      ];
+      clues = [
+        # Leader group descriptions
+        { mode = "n"; keys = "<Leader>b"; desc = "+Buffer"; }
+        { mode = "n"; keys = "<Leader>e"; desc = "+Explore/Edit"; }
+        { mode = "n"; keys = "<Leader>f"; desc = "+Find"; }
+        { mode = "n"; keys = "<Leader>g"; desc = "+Git"; }
+        { mode = "n"; keys = "<Leader>l"; desc = "+Language"; }
+        { mode = "n"; keys = "<Leader>m"; desc = "+Map"; }
+        { mode = "n"; keys = "<Leader>o"; desc = "+Other"; }
+        { mode = "n"; keys = "<Leader>s"; desc = "+Session"; }
+        { mode = "n"; keys = "<Leader>t"; desc = "+Terminal"; }
+        { mode = "n"; keys = "<Leader>v"; desc = "+Visits"; }
+        { mode = "x"; keys = "<Leader>g"; desc = "+Git"; }
+        { mode = "x"; keys = "<Leader>l"; desc = "+Language"; }
+        # Built-in clue sets
+        { __raw = "require('mini.clue').gen_clues.g()"; }
+        { __raw = "require('mini.clue').gen_clues.marks()"; }
+        { __raw = "require('mini.clue').gen_clues.registers()"; }
+        { __raw = "require('mini.clue').gen_clues.windows()"; }
+        { __raw = "require('mini.clue').gen_clues.z()"; }
+      ];
+    };
+  };
+
   programs.nvf.settings.vim.keymaps = [
     # ────────── General ──────────
     {

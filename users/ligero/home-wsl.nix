@@ -11,14 +11,13 @@
     ./modules/zsh.nix
     ./modules/zsh-wsl.nix
     ./modules/helix/helix.nix
-    ./modules/nvim.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
     ./modules/ghostty.nix
     ./modules/tmux.nix
     ./modules/lazygit.nix
-    # ./modules/zellij.nix
     ./modules/k9s.nix
+    ./modules/nvim/nvim.nix
   ];
 
   home.username = "ligero";
