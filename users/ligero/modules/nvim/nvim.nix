@@ -65,7 +65,7 @@
         extra.enable = false;
         files.enable = false;
         git.enable = false;
-        jump.enable = false;
+        jump.enable = true;
         jump2d = {
           enable = true;
           setupOpts.view.n_steps_ahead = 1;
@@ -95,6 +95,7 @@
         test.enable = false;
       };
 
+      # Highlight color for jump2d (gw)
       highlight."MiniJump2dSpotAhead".link = "MiniJump2dSpot";
       highlight."MiniJump2dSpotUnique".link = "MiniJump2dSpot";
     };

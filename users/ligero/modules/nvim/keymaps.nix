@@ -8,8 +8,10 @@
         # Leader
         { mode = "n"; keys = "<Leader>"; }
         { mode = "x"; keys = "<Leader>"; }
+        # g prefix (align, comment, splitjoin, basics, diff)
         { mode = "n"; keys = "g"; }
         { mode = "x"; keys = "g"; }
+        # Built-ins
         { mode = "n"; keys = "'"; }
         { mode = "n"; keys = "`"; }
         { mode = "n"; keys = "\""; }
@@ -31,7 +33,9 @@
         { mode = "n"; keys = "<Leader>v"; desc = "+Visits"; }
         { mode = "x"; keys = "<Leader>g"; desc = "+Git"; }
         { mode = "x"; keys = "<Leader>l"; desc = "+Language"; }
-        # Built-in clue sets
+        # ── mini.jump2d ────────────────────────────────────────────
+        { mode = "n"; keys = "gw"; desc = "Jump to word"; }
+        # ── Built-in clue sets ─────────────────────────────────────
         { __raw = "require('mini.clue').gen_clues.g()"; }
         { __raw = "require('mini.clue').gen_clues.marks()"; }
         { __raw = "require('mini.clue').gen_clues.registers()"; }
