@@ -1,0 +1,104 @@
+{ lib, pkgs, ... }:
+
+{
+
+  imports = [
+    ./keymaps.nix  
+    ./options.nix
+  ];
+  
+  programs.nvf = {
+    enable = true;
+    settings.vim = {
+      theme = {
+        enable = true;
+        name = "tokyonight";
+        style = "night";
+      };
+
+      treesitter = {
+        enable = true;
+        context.enable = true;
+        highlight.enable = true;
+        indent.enable = true;
+      };
+
+      lsp = {
+        enable = true;
+        trouble.enable = true;
+        lspsaga.enable = false;
+        lightbulb.enable = false;
+      };
+
+      languages = {
+        nix.enable = true;
+        go.enable = true;
+        java.enable = true;
+      };
+
+      # ────────── LazyGit ──────────
+      extraPlugins.lazygit-nvim.package = pkgs.vimPlugins.lazygit-nvim;
+
+      # ────────── Yazi ──────────
+      utility.yazi-nvim.enable = true;
+
+      mini = {
+        # Text editing
+        ai.enable = false;
+        align.enable = true;
+        comment.enable = true;
+        # keymap.enable = true;
+        move.enable = true;
+        operators.enable = false;
+        pairs.enable = true;
+        snippets.enable = true;
+        splitjoin.enable = false;
+        surround.enable = true;
+        # General workflow
+        basics.enable = false;
+        bracketed.enable = false;
+        bufremove.enable = false;
+        clue.enable = false;
+        # cmdline.enable = false;
+        # deps.enable = false;
+        diff.enable = false;
+        extra.enable = false;
+        files.enable = false;
+        git.enable = false;
+        jump.enable = false;
+        jump2d.enable = false;
+        misc.enable = false;
+        pick.enable = true;
+        sessions.enable = false;
+        visits.enable = false;
+        # Appearance
+        animate.enable = true;
+        # base16.enable = false;
+        colors.enable = true;
+        cursorword.enable = false;
+        hipatterns.enable = true;
+        hues.enable = false;
+        icons.enable = true;
+        indentscope.enable = true;
+        # map.enable = false;
+        notify.enable = true;
+        starter.enable = false;
+        statusline.enable = false;
+        tabline.enable = true;
+        trailspace.enable = false;
+        # Other
+        doc.enable = false;
+        fuzzy.enable = false;
+        test.enable = false;
+      };
+
+      # Keybinds Window
+      binds.whichKey = {
+        enable = true;
+        setupOpts = {
+          preset = "helix";
+        };
+      };
+    };
+  };
+}

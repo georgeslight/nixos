@@ -37,6 +37,8 @@ in
     ./modules/zed.nix
     ./modules/tmux.nix
     ./modules/nvim.nix
+    # ./modules/lazyvim.nix
+    # ./modules/minimax.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
   ];
