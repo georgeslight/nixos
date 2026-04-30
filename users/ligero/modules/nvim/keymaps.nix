@@ -94,6 +94,8 @@
         { mode = "x"; keys = "gs"; desc = "Go to first non-whitespace"; }
         { mode = "n"; keys = "ge"; desc = "Go to last line"; }
         { mode = "x"; keys = "ge"; desc = "Go to last line"; }
+        { mode = "n"; keys = "gd"; desc = "Go to definition"; }
+        { mode = "n"; keys = "gi"; desc = "Go to implementation"; }
         # ── mini.bracketed [ ] ─────────────────────────────────────
         { mode = "n"; keys = "[b"; desc = "Prev buffer"; }
         { mode = "n"; keys = "]b"; desc = "Next buffer"; }
@@ -173,6 +175,8 @@
     { key = "gs"; action = "^"; mode = "x"; desc = "Go to first non-whitespace"; }
     { key = "ge"; action = "G"; mode = "n"; desc = "Go to last line"; }
     { key = "ge"; action = "G"; mode = "x"; desc = "Go to last line"; }
+    { key = "gd"; action = "<Cmd>Pick lsp scope='definition'<CR>"; mode = "n"; desc = "Go to definition"; }
+    { key = "gi"; action = "<Cmd>Pick lsp scope='implementation'<CR>"; mode = "n"; desc = "Go to implementation"; }
     # ────────── Clipboard ──────────
     {
       key = "<leader>y";
