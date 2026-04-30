@@ -98,12 +98,34 @@
         { mode = "n"; keys = "]x"; desc = "Next conflict marker"; }
         { mode = "n"; keys = "[y"; desc = "Prev yank"; }
         { mode = "n"; keys = "]y"; desc = "Next yank"; }
-        # ── Built-in clue sets ─────────────────────────────────────
-        { __raw = "require('mini.clue').gen_clues.g()"; }
-        { __raw = "require('mini.clue').gen_clues.marks()"; }
-        { __raw = "require('mini.clue').gen_clues.registers()"; }
-        { __raw = "require('mini.clue').gen_clues.windows()"; }
-        { __raw = "require('mini.clue').gen_clues.z()"; }
+        # ── <C-w> window management ────────────────────────────────
+        { mode = "n"; keys = "<C-w>h"; desc = "Focus left"; }
+        { mode = "n"; keys = "<C-w>j"; desc = "Focus down"; }
+        { mode = "n"; keys = "<C-w>k"; desc = "Focus up"; }
+        { mode = "n"; keys = "<C-w>l"; desc = "Focus right"; }
+        { mode = "n"; keys = "<C-w>v"; desc = "Vertical split"; }
+        { mode = "n"; keys = "<C-w>s"; desc = "Horizontal split"; }
+        { mode = "n"; keys = "<C-w>c"; desc = "Close window"; }
+        { mode = "n"; keys = "<C-w>o"; desc = "Close others"; }
+        { mode = "n"; keys = "<C-w>w"; desc = "Next window"; }
+        { mode = "n"; keys = "<C-w>p"; desc = "Prev window"; }
+        { mode = "n"; keys = "<C-w>="; desc = "Equalize size"; }
+        { mode = "n"; keys = "<C-w>H"; desc = "Move far left"; }
+        { mode = "n"; keys = "<C-w>J"; desc = "Move far down"; }
+        { mode = "n"; keys = "<C-w>K"; desc = "Move far up"; }
+        { mode = "n"; keys = "<C-w>L"; desc = "Move far right"; }
+        { mode = "n"; keys = "<C-w>T"; desc = "Move to new tab"; }
+        { mode = "n"; keys = "<C-w>x"; desc = "Swap with next"; }
+        { mode = "n"; keys = "<C-w>r"; desc = "Rotate down/right"; }
+        { mode = "n"; keys = "<C-w>R"; desc = "Rotate up/left"; }
+        { mode = "n"; keys = "<C-w>+"; desc = "Increase height"; }
+        { mode = "n"; keys = "<C-w>-"; desc = "Decrease height"; }
+        { mode = "n"; keys = "<C-w>>"; desc = "Increase width"; }
+        { mode = "n"; keys = "<C-w><"; desc = "Decrease width"; }
+        { mode = "n"; keys = "<C-w>n"; desc = "New window"; }
+        { mode = "n"; keys = "<C-w>q"; desc = "Quit window"; }
+        { mode = "n"; keys = "<C-w>_"; desc = "Max height"; }
+        { mode = "n"; keys = "<C-w>|"; desc = "Max width"; }
       ];
     };
   };
