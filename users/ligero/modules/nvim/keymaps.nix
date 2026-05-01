@@ -5,21 +5,55 @@
     vim.cmd('cabbrev fmt Fmt')
   '';
 
+  programs.nvf.settings.vim.luaConfigRC.dapSessionKeys = ''
+    local dap = require('dap')
+
+    local function attach()
+      vim.keymap.set('n', '1', dap.continue,  { desc = 'DAP continue' })
+      vim.keymap.set('n', '2', dap.step_into, { desc = 'DAP step into' })
+      vim.keymap.set('n', '3', dap.step_over, { desc = 'DAP step over' })
+      vim.keymap.set('n', '4', dap.step_out,  { desc = 'DAP step out' })
+      vim.keymap.set('n', '5', dap.step_back,  { desc = 'DAP step back' })
+      vim.keymap.set('n', '6', dap.restart, { desc = 'DAP restart' })
+      vim.keymap.set('n', '7', dap.terminate, { desc = 'DAP terminate' })
+      vim.keymap.set('n', '8', dap.disconnect, { desc = 'DAP disconnect' })
+    end
+
+    local function detach()
+      for _, k in ipairs({ '1', '2', '3', '4', '5','6', '7', '8' }) do
+        pcall(vim.keymap.del, 'n', k)
+      end
+    end
+
+    dap.listeners.after.event_initialized['session_keymaps']  = attach
+    dap.listeners.before.event_terminated['session_keymaps'] = detach
+    dap.listeners.before.event_exited['session_keymaps']     = detach
+  '';
+
   programs.nvf.settings.vim.mini.clue = {
     setupOpts = {
       window.delay = 0;
       triggers = [
         {
-          mode = [ "n" "x" ];
+          mode = [
+            "n"
+            "x"
+          ];
           keys = "<Leader>";
         }
         {
-          mode = [ "n" "x" ];
+          mode = [
+            "n"
+            "x"
+          ];
           keys = "g";
         }
         # mini.surround
         {
-          mode = [ "n" "x" ];
+          mode = [
+            "n"
+            "x"
+          ];
           keys = "s";
         }
         # mini.bracketed
@@ -46,8 +80,13 @@
           keys = "<C-w>";
         }
       ];
-      # clues = [
-      # ];
+      clues = [
+        {
+          mode = "n";
+          keys = "<Leader>G";
+          desc = "Debugger";
+        }
+      ];
     };
   };
 
@@ -94,8 +133,62 @@
     {
       key = "<leader>y";
       action = "\"+y";
-      mode = "n";
+      mode = [
+        "n"
+        "x"
+      ];
       desc = "Yank to clipboard";
+    }
+    # ──────────────────────────
+    # ────────── DAP ───────────
+    # ──────────────────────────
+    {
+      key = "<leader>Gb";
+      action = "<Cmd>DapToggleBreakpoint<CR>";
+      mode = "n";
+      desc = "Toggle breakpoint";
+    }
+    {
+      key = "<leader>Gc";
+      action = "<Cmd>DapContinue<CR>";
+      mode = "n";
+      desc = "Continue / start";
+    }
+    {
+      key = "<leader>Go";
+      action = "<Cmd>DapStepOver<CR>";
+      mode = "n";
+      desc = "Step over";
+    }
+    {
+      key = "<leader>Gi";
+      action = "<Cmd>DapStepInto<CR>";
+      mode = "n";
+      desc = "Step into";
+    }
+    {
+      key = "<leader>Gu";
+      action = "<Cmd>DapStepOut<CR>";
+      mode = "n";
+      desc = "Step out";
+    }
+    {
+      key = "<leader>Gt";
+      action = "<Cmd>DapTerminate<CR>";
+      mode = "n";
+      desc = "Terminate";
+    }
+    {
+      key = "<leader>Gr";
+      action = "<Cmd>lua require('dap').repl.toggle()<CR>";
+      mode = "n";
+      desc = "Toggle REPL";
+    }
+    {
+      key = "<leader>GT";
+      action = "<Cmd>lua require('dap-go').debug_test()<CR>";
+      mode = "n";
+      desc = "Debug nearest test (Go)";
     }
     # ──────────────────────────
     # ────────── Goto ──────────
@@ -103,25 +196,37 @@
     {
       key = "gh";
       action = "0";
-      mode = [ "n" "x" ];
+      mode = [
+        "n"
+        "x"
+      ];
       desc = "Go to line start";
     }
     {
       key = "gl";
       action = "$";
-      mode = [ "n" "x" ];
+      mode = [
+        "n"
+        "x"
+      ];
       desc = "Go to line end";
     }
     {
       key = "gs";
       action = "^";
-      mode = [ "n" "x" ];
+      mode = [
+        "n"
+        "x"
+      ];
       desc = "Go to first non-whitespace";
     }
     {
       key = "ge";
       action = "G";
-      mode = [ "n" "x" ];
+      mode = [
+        "n"
+        "x"
+      ];
       desc = "Go to last line";
     }
     {

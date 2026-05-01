@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
 {
 
@@ -36,7 +41,7 @@
           enable = true;
           format = {
             enable = true;
-            type = "nixfmt";
+            type = [ "nixfmt" ];
           };
           lsp = {
             enable = true;
@@ -51,7 +56,12 @@
           enable = true;
           format = {
             enable = true;
-            type = "gofmt";
+            type = [ "gofmt" ];
+          };
+          dap = {
+            enable = true;
+            debugger = "delve";
+            package = pkgs-unstable.delve;
           };
         };
         java.enable = true;
@@ -69,6 +79,16 @@
             enable = true;
             mdPackage = pkgs.vimPlugins.nvim-treesitter.grammarPlugins.markdown;
           };
+        };
+      };
+
+      # Debuger
+      debugger.nvim-dap = {
+        enable = true;
+        ui = {
+          enable = true;
+          autoStart = true; # Automatically Opens and Closes DAP-UI upon starting/closing a debugging session
+          setupOpts = { };
         };
       };
 
