@@ -68,9 +68,6 @@
           ":open %sh{cat /tmp/unique-file}"
           ":redraw"
         ];
-        space = {
-          o = "file_picker_in_current_buffer_directory";
-        };
         x = "select_line_below";
         X = "select_line_above";
 
