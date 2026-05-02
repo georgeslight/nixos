@@ -38,8 +38,8 @@
       autoindent = true;
       smartindent = true;
       expandtab = true; # Convert tabs to spaces
-      shiftwidth = 4; # Indent width
-      softtabstop = 4; # Soft tab width
+      shiftwidth = 2; # Indent width
+      softtabstop = 2; # Soft tab width
       ignorecase = true; # Ignore case in search
       smartcase = true; # Override ignorecase if pattern has uppercase
       incsearch = true; # Show search matches while typing
