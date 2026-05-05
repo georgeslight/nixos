@@ -122,7 +122,7 @@ in
             end = "*/";
           };
           indent = {
-            tab-width = 4;
+            tab-width = 2;
             unit = "\t";
           };
           language-servers = [
