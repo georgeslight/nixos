@@ -64,9 +64,7 @@
     neofetch
     file
     unzip
-    pkgs-unstable.claude-code
     bun
-    nodejs_20
   ];
 
   # User configuration
