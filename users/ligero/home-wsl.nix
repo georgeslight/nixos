@@ -18,6 +18,7 @@
     ./modules/lazygit.nix
     ./modules/k9s.nix
     ./modules/nvim/nvim.nix
+    ./modules/claude.nix
   ];
 
   home.username = "ligero";
