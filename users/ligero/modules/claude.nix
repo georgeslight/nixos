@@ -1,6 +1,11 @@
-{ pkgs-unstable, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
+
+  home.packges = [
+    pkgs.nodejs_20
+  ];
+
   programs.claude-code = {
     enable = true;
     package = pkgs-unstable.claude-code;
