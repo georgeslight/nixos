@@ -103,6 +103,7 @@
         ai.enable = true;
         align.enable = true;
         comment.enable = true;
+        completion.enable = true;
         # keymap.enable = true;
         move.enable = true;
         operators.enable = false;
