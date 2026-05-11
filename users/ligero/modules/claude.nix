@@ -2,7 +2,7 @@
 
 {
 
-  home.packges = [
+  home.packages = [
     pkgs.nodejs_20
   ];
 
