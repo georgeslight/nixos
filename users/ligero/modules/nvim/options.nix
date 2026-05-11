@@ -40,6 +40,7 @@
       expandtab = true; # Convert tabs to spaces
       shiftwidth = 2; # Indent width
       softtabstop = 2; # Soft tab width
+      tabstop = 4;
       ignorecase = true; # Ignore case in search
       smartcase = true; # Override ignorecase if pattern has uppercase
       incsearch = true; # Show search matches while typing
