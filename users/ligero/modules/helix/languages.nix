@@ -184,6 +184,54 @@ in
           };
           auto-format = true;
         }
+        {
+          name = "javascript";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "js"
+            ];
+          };
+        }
+        {
+          name = "typescript";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "ts"
+            ];
+          };
+        }
+        {
+          name = "jsx";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "jsx"
+            ];
+          };
+        }
+        {
+          name = "tsx";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "tsx"
+            ];
+          };
+        }
       ];
     };
   };
