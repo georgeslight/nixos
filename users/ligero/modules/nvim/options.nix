@@ -40,7 +40,7 @@
       expandtab = true; # Convert tabs to spaces
       shiftwidth = 2; # Indent width
       softtabstop = 2; # Soft tab width
-      tabstop = 4;
+      tabstop = 2;
       ignorecase = true; # Ignore case in search
       smartcase = true; # Override ignorecase if pattern has uppercase
       incsearch = true; # Show search matches while typing
@@ -78,6 +78,17 @@
     '';
 
     luaConfigPost = ''
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "markdown",
+        callback = function()
+          vim.opt_local.tabstop = 2
+          vim.opt_local.shiftwidth = 2
+          vim.opt_local.softtabstop = 2
+        end,
+      })
+
+
+
       -- Diagnostic configuration (important for LSP)
       local diagnostic_opts = {
         signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
