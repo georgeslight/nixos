@@ -54,7 +54,7 @@
             "n"
             "x"
           ];
-          keys = "s";
+          keys = "m";
         }
         # mini.bracketed
         {
@@ -86,6 +86,18 @@
           keys = "<Leader>G";
           desc = "Debugger";
         }
+        # mini.surround 
+        { mode = "n"; keys = "m"; desc = "+surround/match"; }
+        { mode = "n"; keys = "mm"; desc = "Jump to matching bracket"; }
+        { mode = "x"; keys = "mm"; desc = "Jump to matching bracket"; }
+        { mode = "n"; keys = "ma"; desc = "Surround add"; }
+        { mode = "n"; keys = "md"; desc = "Surround delete"; }
+        { mode = "n"; keys = "mf"; desc = "Surround find right"; }
+        { mode = "n"; keys = "mF"; desc = "Surround find left"; }
+        { mode = "n"; keys = "mh"; desc = "Surround highlight"; }
+        { mode = "n"; keys = "mr"; desc = "Surround replace"; }
+        { mode = "n"; keys = "mn"; desc = "Surround update n_lines"; }
+        { mode = "x"; keys = "ma"; desc = "Surround add"; }
       ];
     };
   };
@@ -270,6 +282,13 @@
       action = "<cmd>Yazi<cr>";
       mode = "n";
       desc = "yazi";
+    }
+    # ────────── match ──────────
+    {
+      key = "mm";
+      action = "%";
+      mode = [ "n" "x" ];
+      desc = "Jump to matching bracket";
     }
     # ────────── lazygit ──────────
     {

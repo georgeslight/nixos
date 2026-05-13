@@ -110,7 +110,22 @@
         pairs.enable = true;
         snippets.enable = true;
         splitjoin.enable = false;
-        surround.enable = true;
+        surround = {
+          enable = true;
+          setupOpts = {
+            mappings = {
+              add = "ma";
+              delete = "md";
+              find = "mf";
+              find_left = "mF";
+              highlight = "mh";
+              replace = "mr";
+              update_n_lines = "mn";
+              suffix_last = "l";
+              suffix_next = "n";
+            };
+          };
+        };
         # General workflow
         basics.enable = true;
         bracketed.enable = true;
