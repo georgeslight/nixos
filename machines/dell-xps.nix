@@ -6,7 +6,8 @@
 {
   imports = [
     ./hardware/hardware-configuration.nix
-    ../modules/hyprland.nix
+    ./modules/hyprland.nix
+    # ./modules/forgejo-runner.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
