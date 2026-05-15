@@ -19,4 +19,18 @@
   };
 
   programs.dconf.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    gnome-tweaks
+  ];
+
+  environment.gnome.excludePackages = with pkgs; [
+    gnome-tour
+    gnome-user-docs
+    yelp
+    seahorse
+    gnome-text-editor
+    geary
+    gnome-music
+  ];
 }
