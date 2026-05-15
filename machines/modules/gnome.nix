@@ -32,5 +32,6 @@
     gnome-text-editor
     geary
     gnome-music
+    epiphany
   ];
 }
