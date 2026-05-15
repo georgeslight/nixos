@@ -6,13 +6,14 @@
 {
   imports = [
     ./hardware/hardware-configuration.nix
-    ./modules/hyprland.nix
-   # ./modules/gnome.nix
+    # ./modules/hyprland.nix
+    ./modules/gnome.nix
     ./modules/forgejo-runner.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest; # use the latest available Linux kernel
 
   networking.hostName = "ligero";
 
@@ -38,7 +39,7 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
-  services.getty.autologinUser = "ligero";
+  # services.getty.autologinUser = "ligero";
 
   users.users.ligero = {
     isNormalUser = true;

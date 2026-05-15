@@ -4,18 +4,16 @@
   # Enable NetworkManager
   networking.networkmanager.enable = true;
 
-  # Enable proprietery firmware
-  hardware.enableRedistributableFirmware = true;
+  # Enable X11 window system
+  services.xserver.enable = true;
 
-  environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+  # Enable the GNOME Desktop Environment
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
 
-  environment.systemPackages = with pkgs; [
-    gnome-tweaks
-  ];
-
-  # services.gnome = {
-  #   glib-networking.enable = true;
-  #   gnome-settings-daemon.enable = true;
-  #   gnome-keyring.enable = true;
-  # };
+  # Configure keymap on X11
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
 }

@@ -1,8 +1,10 @@
 {
   config,
+  lib,
   pkgs,
   pkgs-unstable,
   inputs,
+  osConfig,
   ...
 }:
 let
@@ -22,12 +24,6 @@ in
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
     ./modules/waybar.nix
-    ./modules/hyprland.nix
-    ./modules/hyprpaper.nix
-    ./modules/hyprsunset.nix
-    ./modules/hyprlock.nix
-    ./modules/hypridle.nix
-    ./modules/pyprland.nix
     ./modules/wmmenu/wmmenu.nix
     ./modules/librewolf.nix
     ./modules/btop.nix
@@ -41,7 +37,14 @@ in
     # ./modules/minimax.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
-  ];
+  ] ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
+    ./modules/hyprland.nix
+    ./modules/hyprpaper.nix
+    ./modules/hyprsunset.nix
+    ./modules/hyprlock.nix
+    ./modules/hypridle.nix
+    ./modules/pyprland.nix
+  ]);
 
   home.packages = with pkgs; [
     monitui
