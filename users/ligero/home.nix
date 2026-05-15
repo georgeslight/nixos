@@ -47,6 +47,8 @@ in
     monitui
     chronos
 
+    pciutils
+    
     # Terminals
     # ghostty
     # kitty is managed by modules/kitty.nix

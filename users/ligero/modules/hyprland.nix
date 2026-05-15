@@ -1,11 +1,5 @@
 { config, pkgs, ... }:
 {
-  # Cursor Theme
-  home.pointerCursor = {
-    name = "catppuccin-mocha-dark-cursors";
-    package = pkgs.catppuccin-cursors.mochaDark;
-  };
-
   wayland.windowManager.hyprland = {
     enable = true;
 

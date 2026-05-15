@@ -7,6 +7,7 @@
   imports = [
     ./hardware/hardware-configuration.nix
     ./modules/hyprland.nix
+   # ./modules/gnome.nix
     ./modules/forgejo-runner.nix
   ];
 
@@ -97,7 +98,9 @@
   virtualisation.podman = {
     enable = true;
     dockerCompat = true;
+    # dockerSocket.enable = true;  # starts root podman socket
   };
+  # users.users.gitea-runner.extraGroups = [ "podman" ];
 
   services.udisks2.enable = true; # DBus service that allows applictions to query nd mnipulate storge devices
 
