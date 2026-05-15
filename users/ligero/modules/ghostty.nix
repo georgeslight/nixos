@@ -45,8 +45,8 @@
       ];
 
       window-theme = "ghostty";
-      window-decoration = true;
-      gtk-titlebar = true;
+      window-decoration = false;
+      gtk-titlebar = false;
       gtk-tabs-location = "bottom";
       gtk-wide-tabs = false;
       gtk-toolbar-style = "flat";
