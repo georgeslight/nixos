@@ -37,7 +37,9 @@ in
     # ./modules/minimax.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
-  ] ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
+  ] ++ (lib.optionals (osConfig.services.xserver.desktopManager.gnome.enable or false) [
+    ./modules/gnome.nix
+  ]) ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
     ./modules/hyprland.nix
     ./modules/hyprpaper.nix
     ./modules/hyprsunset.nix

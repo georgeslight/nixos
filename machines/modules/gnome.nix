@@ -17,4 +17,6 @@
     layout = "us";
     variant = "";
   };
+
+  programs.dconf.enable = true;
 }
