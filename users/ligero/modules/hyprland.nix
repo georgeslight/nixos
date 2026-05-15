@@ -169,7 +169,7 @@
         sensitivity = 0; # -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-          natural_scroll = false;
+          natural_scroll = true;
         };
       };
       # See https://wiki.hypr.land/Configuring/Gestures
