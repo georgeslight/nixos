@@ -10,11 +10,14 @@
     xwayland.enable = true;
   };
 
+  networking.wireless.iwd.enable = true;
+
   environment.systemPackages = with pkgs; [
     pkgs-unstable.elephant
     hyprland-workspaces
     hyprsome
     hyprshot
+    iwd
   ];
 
   programs.zsh = {

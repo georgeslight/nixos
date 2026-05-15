@@ -15,7 +15,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "ligero";
-  networking.wireless.iwd.enable = true;
 
   time.timeZone = "Europe/Berlin";
 
@@ -60,7 +59,6 @@
     git
     wget
     # zsh
-    iwd
 
     # Hardware access
     bluez # bluetooth stack
