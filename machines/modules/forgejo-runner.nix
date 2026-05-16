@@ -30,9 +30,12 @@
     };
   };
 
-  systemd.services."gitea-runner-codeberg".serviceConfig.ExecStartPre = lib.mkForce (
-    pkgs.writeShellScript "noop" "exit 0"
-  );
+  systemd.services."gitea-runner-codeberg".serviceConfig = {
+    ExecStartPre = lib.mkForce (pkgs.writeShellScript "noop" "exit 0");
+    NoNewPrivileges = lib.mkForce false;
+    RuntimeDirectory = "gitea-runner-podman";
+    Environment = "XDG_RUNTIME_DIR=/run/gitea-runner-podman";
+  };
 
   networking.firewall.trustedInterfaces = [ "br-+" ];
 }
