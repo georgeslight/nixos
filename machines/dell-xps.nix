@@ -99,29 +99,6 @@
     dockerCompat = true;
   };
 
-  # Rootless podman needs UID/GID ranges to map container users to host UIDs.
-  # Without these, podman can't unpack image layers that chown files (e.g. debian's /etc/gshadow).
-  # subUidRanges: container UIDs 0-65535 map to host UIDs 100000-165535
-  # subGidRanges: same for GIDs
-  # isSystemUser + group: required by NixOS when extending a module-managed user
-  users.users.gitea-runner = {
-    isSystemUser = true;
-    subUidRanges = [
-      {
-        startUid = 100000;
-        count = 65536;
-      }
-    ];
-    subGidRanges = [
-      {
-        startGid = 100000;
-        count = 65536;
-      }
-    ];
-  };
-  users.users.gitea-runner.group = "gitea-runner";
-  users.groups.gitea-runner = { };
-
   services.udisks2.enable = true; # DBus service that allows applictions to query nd mnipulate storge devices
 
   # Enable the OpenSSH daemon.

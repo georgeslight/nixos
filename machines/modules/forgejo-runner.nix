@@ -1,8 +1,6 @@
 { pkgs, lib, ... }:
 
 {
-  virtualisation.podman.enable = true;
-
   services.gitea-actions-runner = {
     package = pkgs.forgejo-runner;
     instances.codeberg = {
@@ -28,13 +26,6 @@
         ];
       };
     };
-  };
-
-  systemd.services."gitea-runner-codeberg".serviceConfig = {
-    ExecStartPre = lib.mkForce (pkgs.writeShellScript "noop" "exit 0");
-    NoNewPrivileges = lib.mkForce false;
-    RuntimeDirectory = "gitea-runner-podman";
-    Environment = "XDG_RUNTIME_DIR=/run/gitea-runner-podman";
   };
 
   networking.firewall.trustedInterfaces = [ "br-+" ];
