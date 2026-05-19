@@ -64,7 +64,9 @@
             package = pkgs-unstable.delve;
           };
         };
-        java.enable = true;
+        java = {
+          enable = true;
+        };
         markdown = {
           enable = true;
           format = {
