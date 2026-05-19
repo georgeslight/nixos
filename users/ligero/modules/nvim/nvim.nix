@@ -74,7 +74,9 @@
             enable = true;
             package = pkgs.vimPlugins.nvim-treesitter.grammarPlugins.java;
           };
-
+          extensions.gradle-nvim = {
+            enable = true;
+          };
         };
         markdown = {
           enable = true;
