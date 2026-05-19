@@ -70,6 +70,11 @@
             enable = true;
             servers = [ "jdt-language-server" ];
           };
+          treesitter = {
+            enable = true;
+            package = pkgs.vimPlugins.nvim-treesitter.grammarPlugins.java;
+          };
+
         };
         markdown = {
           enable = true;
