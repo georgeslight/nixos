@@ -66,6 +66,10 @@
         };
         java = {
           enable = true;
+          lsp = {
+            enable = true;
+            servers = [ "jdt-language-server" ];
+          };
         };
         markdown = {
           enable = true;
