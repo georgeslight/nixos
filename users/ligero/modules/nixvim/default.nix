@@ -4,6 +4,7 @@
   imports = [
     ./options.nix
     ./keymaps.nix
+    ./plugins.nix
   ];
 
   programs.nixvim = {

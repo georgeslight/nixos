@@ -6,9 +6,9 @@
       enable = true;
       package = pkgs.vimPlugins.lazy-nvim;
       autoLoad = true;
-      callSetup = {
+      # callSetup = {
         
-      };
+      # };
     };
   };
 }

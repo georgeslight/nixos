@@ -81,7 +81,7 @@
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
                   nvf.homeManagerModules.default
-                  nixvim.homeManagerModules.default
+                  nixvim.homeModules.default
                 ];
                 users.ligero = import ./users/ligero/home.nix; # Home Manager config
               };
@@ -103,7 +103,7 @@
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
                   nvf.homeManagerModules.default
-                  nixvim.homeManagerModules.default
+                  nixvim.homeModules.default
                 ];
                 users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
               };
