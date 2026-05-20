@@ -32,7 +32,7 @@ in
     ./modules/claude.nix
     ./modules/zed.nix
     ./modules/tmux.nix
-    ./modules/nvim/nvim.nix
+    ./modules/nvf/default.nix
     # ./modules/lazyvim.nix
     # ./modules/minimax.nix
     # ./modules/yazelix.nix

@@ -17,7 +17,7 @@
     ./modules/tmux.nix
     ./modules/lazygit.nix
     ./modules/k9s.nix
-    ./modules/nvim/nvim.nix
+    # ./modules/nvf/default.nix
     ./modules/claude.nix
   ];
 
