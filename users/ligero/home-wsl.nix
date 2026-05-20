@@ -18,6 +18,7 @@
     ./modules/lazygit.nix
     ./modules/k9s.nix
     # ./modules/nvf/default.nix
+    ./modules/nixvim/default.nix
     ./modules/claude.nix
   ];
 
