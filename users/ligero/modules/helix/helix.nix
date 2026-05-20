@@ -5,6 +5,20 @@
   inputs,
   ...
 }:
+let
+  java_lsp = pkgs.rustPlatform.buildRustPackage {
+    pname = "java_lsp";
+    version = "unstable";
+    src = pkgs.fetchFromGitHub {
+      owner = "emilycares";
+      repo = "java_lsp";
+      rev = "main";
+      hash = "sha256-AY4Ed5rUdiIjqV7EP3ePSgHTM+OhBndCXAooqZMkYjo=";
+    };
+    cargoHash = "sha256-S1HwBNtoiZGKHfrLM6CfCtOta4nk9vN4WP/PRE1jxzo=";
+    doCheck = false;
+  };
+in
 
 {
   imports = [
@@ -17,7 +31,7 @@
     package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
     # package = pkgs-unstable.helix;
   };
-  
+
   home.packages = [
     # Go
     pkgs.gopls # Language Server
@@ -61,9 +75,10 @@
     # Java
     pkgs.jdt-language-server
     pkgs.google-java-format
-    pkgs.temurin-bin-17
+    pkgs.temurin-bin-21
+    java_lsp
     # TODO georges check scooter for project wide search
-    
+
     # LSP AI
     # pkgs-unstable.lsp-ai
     # LSP tool providing custom code snippets and Code Actions for Helix Editor

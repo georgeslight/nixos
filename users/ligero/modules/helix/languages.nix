@@ -61,6 +61,9 @@ in
             "/home/ligero/.cache/jdtls/workspace"
           ];
         };
+        java_lsp = {
+          command = "java_lsp";
+        };
         # lsp-ai = {
         #   command = "lsp-ai";
         #   args = [ ];
@@ -169,6 +172,7 @@ in
           };
           language-servers = [
             "jdtls"
+            "java_lsp"
           ];
         }
         {
