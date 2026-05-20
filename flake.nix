@@ -19,6 +19,7 @@
     };
     hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
     nvf.url = "github:notashelf/nvf";
+    nixvim.url = "github:nix-community/nixvim";
     # devenv.url = "github:cachix/devenv/latest";
   };
 
@@ -30,6 +31,7 @@
       nixos-wsl,
       hyprdynamicmonitors,
       nvf,
+      nixvim,
       ...
     }:
     let
@@ -77,7 +79,10 @@
                 useGlobalPkgs = true; # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
-                sharedModules = [ nvf.homeManagerModules.default ];
+                sharedModules = [
+                  nvf.homeManagerModules.default
+                  nixvim.homeManagerModules.default
+                ];
                 users.ligero = import ./users/ligero/home.nix; # Home Manager config
               };
             }
@@ -96,7 +101,10 @@
                 useGlobalPkgs = true; # Makes Home Manager use the system-wide Nix packages (from environment.systemPackages) instead of managing its own separate package set.
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
-                sharedModules = [ nvf.homeManagerModules.default ];
+                sharedModules = [
+                  nvf.homeManagerModules.default
+                  nixvim.homeManagerModules.default
+                ];
                 users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
               };
             }
