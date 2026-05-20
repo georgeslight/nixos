@@ -1,48 +1,111 @@
-{ self, pkgs, ... }:
-
+{ ... }:
 {
   programs.nixvim.opts = {
-    # Left column and similar settings
-    number = true; # display line numbers
-    relativenumber = true; # display relative line number
-    numberwidth = 2; # set width of line number column
-    signcolumn = "yes"; # always show sign column
-    wrap = false; # display line as single line
-    scrolloff = 100; # number of lines to keep above/below cursor
-    sidescrolloff = 8; # number of columns to keep to the left/right of cursor
+    # Line numbers
+    number = true;
+    relativenumber = true;
+    numberwidth = 2;
+    signcolumn = "yes";
+    colorcolumn = "+1";
 
-    # Tab spacin/behaviour
-    expandtab = true; # converts tabs to spaces
-    shiftwidth = 4; # number of spaces inserted for each indentation level
-    tabstop = 4; # number of spaces inserted for tab character
-    softtabstop = 4; # number of spaces inserted for <Tab> key
-    smartindent = true; # enable smart indentation
-    breakindent = true; # enable line breaking indentation
+    # Wrapping
+    wrap = false;
+    linebreak = true;
+    breakindent = true;
 
-    # General Behaviors
-    backup = false; # disable backup file creation
-    clipboard = "unnamedplus"; # enable system clipboard access
-    conceallevel = 0; # show convealed characters in markdown files
-    fileencoding = "utf-8"; # set file encoding to UTF-8
-    mouse = "a"; # enable mouse support
-    showmode = false; # hide mode display
-    splitbelow = true; # force horizontal splits below current window
-    splitright = true; # force vertical splits right of current window
-    termguicolors = true; # enable term GUI colors
-    timeoutlen = 1000; # enable persistent undo
-    undofile = true; # enable persistent undo
-    updatetime = 100; # set faster completion
-    writebackup = false; # prevent editing of files being edited elsewhere
-    cursorline = true; # highlight current line
+    # Scroll
+    scrolloff = 100;
+    sidescrolloff = 8;
 
-    # Searching Behaviors
-    hlsearch = true; # highlight all matches in search
-    ignorecase = true; # ignore case in search
-    smartcase = true; # match case if explicitly stated
+    # Tabs / indent
+    expandtab = true;
+    shiftwidth = 2;
+    tabstop = 2;
+    softtabstop = 2;
+    smartindent = true;
+    autoindent = true;
+
+    # Files
+    undofile = true;
+    swapfile = false;
+    backup = false;
+    writebackup = false;
+
+    # UI
+    cursorline = true;
+    showmode = false;
+    ruler = false;
+    termguicolors = true;
+    winborder = "single";
+    list = true;
+    listchars = "extends:…,nbsp:␣,precedes:…,tab:> ";
+    fillchars = "eob: ,fold:╌";
+
+    # Folding
+    foldmethod = "indent";
+    foldlevel = 10;
+    foldnestmax = 10;
+    foldtext = "";
+
+    # Search
+    hlsearch = true;
+    ignorecase = true;
+    smartcase = true;
+    incsearch = true;
+
+    # Completion
+    completeopt = "menuone,noselect,fuzzy,nosort";
+    pumheight = 10;
+
+    # Splits
+    splitbelow = true;
+    splitright = true;
+    splitkeep = "screen";
+
+    # Misc
+    mouse = "";
+    clipboard = "unnamedplus";
+    fileencoding = "utf-8";
+    timeoutlen = 1000;
+    updatetime = 100;
+    conceallevel = 0;
+    virtualedit = "block";
+    switchbuf = "usetab";
+    shortmess = "CFOSWaco";
+    iskeyword = "@,48-57,_,192-255,-";
+    spelloptions = "camel";
   };
 
   programs.nixvim.globals = {
+    mapleader = " ";
     loaded_netrw = 1;
     loaded_netrwPlugin = 1;
   };
+
+  programs.nixvim.extraConfigLua = ''
+    vim.o.mousescroll = 'ver:25,hor:6'
+    vim.o.shada = "'100,<50,s10,:1000,/100,@100,h"
+    vim.o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]
+    vim.o.formatoptions = 'rqnl1j'
+
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "markdown",
+      callback = function()
+        vim.opt_local.tabstop = 2
+        vim.opt_local.shiftwidth = 2
+        vim.opt_local.softtabstop = 2
+      end,
+    })
+
+    vim.diagnostic.config({
+      signs = { priority = 9999, severity = { min = 'WARN', max = 'ERROR' } },
+      underline = { severity = { min = 'HINT', max = 'ERROR' } },
+      virtual_lines = false,
+      virtual_text = {
+        current_line = true,
+        severity = { min = 'ERROR', max = 'ERROR' },
+      },
+      update_in_insert = false,
+    })
+  '';
 }
