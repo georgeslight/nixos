@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-
+{ ... }:
 {
   imports = [
     ./options.nix
@@ -7,12 +6,5 @@
     ./plugins.nix
   ];
 
-  programs.nixvim = {
-    enable = true;
-    colorschemes.tokyonight = {
-      enable = true;
-      package = pkgs.vimPlugins.tokyonight-nvim;
-      settings.style = "night";
-    };
-  };
+  programs.nixvim.enable = true;
 }
