@@ -39,13 +39,13 @@
         window.delay = 0;
         triggers = [
           { mode = [ "n" "x" ]; keys = "<Leader>"; }
-          { mode = [ "n" "x" ]; keys = "g"; }
           { mode = [ "n" "x" ]; keys = "m"; }
           { mode = "n"; keys = "["; }
           { mode = "n"; keys = "]"; }
           { mode = "n"; keys = "\\"; }
           { mode = "n"; keys = "\""; }
           { mode = "n"; keys = "<C-w>"; }
+          { mode = "n"; keys = "g"; }
         ];
         clues = [
           { mode = "n"; keys = "<Leader>G"; desc = "Debugger"; }

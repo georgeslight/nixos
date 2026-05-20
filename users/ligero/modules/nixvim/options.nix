@@ -83,6 +83,10 @@
   };
 
   programs.nixvim.extraConfigLua = ''
+    for _, k in ipairs({ 'grr', 'gri', 'grt', 'grx', 'gra', 'grn' }) do
+      pcall(vim.keymap.del, 'n', k)
+    end
+
     vim.o.mousescroll = 'ver:25,hor:6'
     vim.o.shada = "'100,<50,s10,:1000,/100,@100,h"
     vim.o.formatlistpat = [[^\s*[0-9\-\+\*]\+[\.\)]*\s\+]]

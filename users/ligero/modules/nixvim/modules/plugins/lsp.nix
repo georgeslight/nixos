@@ -16,7 +16,7 @@ in
         marksman.enable = true;
         jdtls.enable = true;
         lua_ls.enable = true;
-        tsserver.enable = true;
+        ts_ls.enable = true;
       };
     };
     nvim-jdtls = {
@@ -34,14 +34,15 @@ in
           local map = function(key, cmd, desc)
             vim.keymap.set('n', key, cmd, { buffer = buf, desc = desc, nowait = true })
           end
-          map('K',   '<cmd>lua vim.lsp.buf.hover()<cr>',          'Documentation')
-          map('gd',  '<cmd>Telescope lsp_definitions<cr>',      'Go to definition')
-          map('gi',  '<cmd>Telescope lsp_implementations<cr>', 'Go to implementation')
-          map('gr',  '<cmd>Telescope lsp_references<cr>',      'Go to references')
-          map('grr', '<cmd>Telescope lsp_references<cr>',      'Go to references')
-          map('gri', '<cmd>Telescope lsp_implementations<cr>', 'Go to implementation')
-          map('grt', '<cmd>Telescope lsp_type_definitions<cr>','Go to type definition')
-          map('gD',  '<cmd>Telescope lsp_type_definitions<cr>','Go to type definition')
+          for _, k in ipairs({ 'grr', 'gri', 'grt', 'grx', 'gra', 'grn' }) do
+            pcall(vim.keymap.del, 'n', k, { buffer = buf })
+          end
+          map('<leader>k',  '<cmd>lua vim.lsp.buf.hover()<cr>',  'Documentation')
+          map('<leader>ca', '<cmd>lua vim.lsp.buf.code_action()<cr>',         'Code actions')
+          map('gd',  '<cmd>Telescope lsp_definitions<cr>',                    'Go to definition')
+          map('gr',  '<cmd>Telescope lsp_references<cr>',                     'Go to references')
+          map('gi',  '<cmd>Telescope lsp_implementations<cr>',                'Go to implementation')
+          map('gD',  '<cmd>Telescope lsp_type_definitions<cr>',               'Go to type definition')
         end)
       end,
     })
