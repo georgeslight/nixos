@@ -34,6 +34,7 @@ in
           local map = function(key, cmd, desc)
             vim.keymap.set('n', key, cmd, { buffer = buf, desc = desc, nowait = true })
           end
+          map('K',   '<cmd>lua vim.lsp.buf.hover()<cr>',          'Documentation')
           map('gd',  '<cmd>Telescope lsp_definitions<cr>',      'Go to definition')
           map('gi',  '<cmd>Telescope lsp_implementations<cr>', 'Go to implementation')
           map('gr',  '<cmd>Telescope lsp_references<cr>',      'Go to references')
