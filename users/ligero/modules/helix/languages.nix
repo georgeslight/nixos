@@ -151,6 +151,14 @@ in
         }
         {
           name = "java";
+          scope = "source.java";
+          injection-regex = "java";
+          file-types = [ "java" ];
+          roots = [
+            "pom.xml"
+            "build.gradle"
+            ".git"
+          ];
           formatter = {
             command = "google-java-format";
             args = [ "-" ];
@@ -160,7 +168,6 @@ in
             unit = "    ";
           };
           language-servers = [
-            "blame-lsp"
             "jdtls"
           ];
         }
