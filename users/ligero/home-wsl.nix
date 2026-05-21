@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   pkgs-unstable,
   inputs,
@@ -41,6 +42,7 @@
     zellij
     go
     exercism
+    (lib.lowPrio jdk17)
   ];
 
   # Create a symlink from a Windows to WSL home directory
@@ -50,6 +52,7 @@
 
   home.sessionVariables = {
     EDITOR = "hx";
+    JAVA_HOME = "${pkgs.temurin-bin-21}/lib/openjdk";
   };
 
   programs.home-manager.enable = true;
