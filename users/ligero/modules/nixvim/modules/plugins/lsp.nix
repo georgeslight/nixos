@@ -1,10 +1,8 @@
 { pkgs, lib, ... }:
 let
   javaBundles =
-    (lib.filesystem.listFilesRecursive
-      "${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server")
-    ++ (lib.filesystem.listFilesRecursive
-      "${pkgs.vscode-extensions.vscjava.vscode-java-test}/share/vscode/extensions/vscjava.vscode-java-test/server");
+    (lib.filesystem.listFilesRecursive "${pkgs.vscode-extensions.vscjava.vscode-java-debug}/share/vscode/extensions/vscjava.vscode-java-debug/server")
+    ++ (lib.filesystem.listFilesRecursive "${pkgs.vscode-extensions.vscjava.vscode-java-test}/share/vscode/extensions/vscjava.vscode-java-test/server");
 in
 {
   programs.nixvim.plugins = {
@@ -23,6 +21,21 @@ in
       enable = true;
       settings.init_options.bundles = javaBundles;
     };
+    spring-boot = {
+      enable = true;
+      autoLoad = true;
+      settings = {
+        autocmd = true;
+        java_cmd = "/run/current-system/sw/bin/java";
+        log_file = "/tmp/spring-boot-ls.log";
+        server = {
+          root_dir = {
+            __raw = "vim.fs.root(0, { '.git', 'mvnw', 'gradlew' })";
+          };
+        };
+      };
+    };
+
     trouble.enable = true;
   };
 
