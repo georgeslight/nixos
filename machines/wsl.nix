@@ -88,5 +88,6 @@
   ];
 
   programs.zsh.enable = true;
+  programs.nix-ld.enable = true; # NixOS has no /lib/ld-linux.so — all binaries need it to start. nix-ld creates fake one. Without it, any binary not built for NixOS crashes immediately
   time.timeZone = "Europe/Berlin";
 }
