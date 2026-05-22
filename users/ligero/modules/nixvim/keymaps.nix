@@ -5,12 +5,12 @@
 
     keymaps = [
       # ────────── telescope ──────────
-      { key = "<leader>ff"; action = "<cmd>Telescope find_files<cr>"; mode = "n"; options.desc = "Find files"; }
-      { key = "<leader>fg"; action = "<cmd>Telescope live_grep<cr>";  mode = "n"; options.desc = "Live grep"; }
-      { key = "<leader>fb"; action = "<cmd>Telescope buffers<cr>";    mode = "n"; options.desc = "Find buffers"; }
-      { key = "<leader>fh"; action = "<cmd>Telescope help_tags<cr>";  mode = "n"; options.desc = "Help tags"; }
+      { key = "<leader>f"; action = "<cmd>Telescope find_files<cr>"; mode = "n"; options.desc = "Find files"; }
+      # { key = "<leader>fg"; action = "<cmd>Telescope live_grep<cr>";  mode = "n"; options.desc = "Live grep"; }
+      { key = "<leader>b"; action = "<cmd>Telescope buffers<cr>";    mode = "n"; options.desc = "Find buffers"; }
+      { key = "<leader>h"; action = "<cmd>Telescope help_tags<cr>";  mode = "n"; options.desc = "Help tags"; }
       { key = "<leader>/";  action = "<cmd>Telescope live_grep<cr>";  mode = "n"; options.desc = "Global search"; }
-      { key = "<leader>b";  action = "<cmd>Telescope buffers<cr>";    mode = "n"; options.desc = "Buffer picker"; }
+      # { key = "<leader>b";  action = "<cmd>Telescope buffers<cr>";    mode = "n"; options.desc = "Buffer picker"; }
       { key = "<leader>j";  action = "<cmd>Telescope jumplist<cr>";   mode = "n"; options.desc = "Jumplist picker"; }
       { key = "<leader>D";  action = "<cmd>Telescope diagnostics<cr>";         mode = "n"; options.desc = "Workspace diagnostics"; }
       { key = "<leader>d";  action = "<cmd>Telescope diagnostics bufnr=0<cr>"; mode = "n"; options.desc = "Buffer diagnostics"; }
