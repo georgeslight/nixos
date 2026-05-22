@@ -2,10 +2,7 @@
 {
   programs.nixvim.plugins = {
     dap.enable = true;
-    dap-ui = {
-      enable = true;
-      autoStart = true;
-    };
+    dap-ui.enable = true;
     dap-go = {
       enable = true;
       delve.package = pkgs-unstable.delve;
@@ -31,6 +28,11 @@
         pcall(vim.keymap.del, 'n', k)
       end
     end
+
+    local dapui = require('dapui')
+    dap.listeners.after.event_initialized['dapui_open']       = function() dapui.open() end
+    dap.listeners.before.event_terminated['dapui_close']      = function() dapui.close() end
+    dap.listeners.before.event_exited['dapui_close']          = function() dapui.close() end
 
     dap.listeners.after.event_initialized['session_keymaps']  = attach
     dap.listeners.before.event_terminated['session_keymaps'] = detach
