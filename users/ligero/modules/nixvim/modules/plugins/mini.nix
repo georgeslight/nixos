@@ -54,6 +54,7 @@
         clues = [
           { mode = "n"; keys = "<Leader>G"; desc = "Debugger"; }
           { mode = "n"; keys = "<Leader>f"; desc = "+find"; }
+          { mode = "n"; keys = "<Leader>."; desc = "Find files (buffer dir)"; }
           { mode = "n"; keys = "m"; desc = "+surround/match"; }
           { mode = "n"; keys = "mm"; desc = "Jump to matching bracket"; }
           { mode = "x"; keys = "mm"; desc = "Jump to matching bracket"; }

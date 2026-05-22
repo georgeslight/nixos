@@ -6,6 +6,7 @@
     keymaps = [
       # ────────── telescope ──────────
       { key = "<leader>f"; action = "<cmd>Telescope find_files<cr>"; mode = "n"; options.desc = "Find files"; }
+      { key = "<leader>."; action = "<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.expand('%:p:h') })<cr>"; mode = "n"; options.desc = "Find files (buffer dir)"; }
       # { key = "<leader>fg"; action = "<cmd>Telescope live_grep<cr>";  mode = "n"; options.desc = "Live grep"; }
       { key = "<leader>b"; action = "<cmd>Telescope buffers<cr>";    mode = "n"; options.desc = "Find buffers"; }
       { key = "<leader>h"; action = "<cmd>Telescope help_tags<cr>";  mode = "n"; options.desc = "Help tags"; }
