@@ -112,4 +112,13 @@
       update_in_insert = false,
     })
   '';
+
+  programs.nixvim.extraConfigLuaPost = ''
+    vim.api.nvim_create_autocmd("VimEnter", {
+      once = true,
+      callback = function()
+        vim.keymap.set('n', '%', 'ggVG', { noremap = true, desc = "Select all" })
+      end,
+    })
+  '';
 }
