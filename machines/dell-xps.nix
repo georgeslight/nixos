@@ -8,7 +8,7 @@
     ./hardware/hardware-configuration.nix
     ./modules/hyprland.nix
     # ./modules/gnome.nix
-    ./modules/forgejo-runner.nix
+    # ./modules/forgejo-runner.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
