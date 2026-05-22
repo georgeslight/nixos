@@ -40,6 +40,10 @@
         triggers = [
           { mode = [ "n" "x" ]; keys = "<Leader>"; }
           { mode = [ "n" "x" ]; keys = "m"; }
+          { mode = [ "n" "x" ]; keys = "c"; }
+          { mode = [ "n" "x" ]; keys = "d"; }
+          { mode = [ "n" "x" ]; keys = "y"; }
+          { mode = [ "n" "x" ]; keys = "v"; }
           { mode = "n"; keys = "["; }
           { mode = "n"; keys = "]"; }
           { mode = "n"; keys = "\\"; }
@@ -61,6 +65,38 @@
           { mode = "n"; keys = "mr"; desc = "Surround replace"; }
           { mode = "n"; keys = "mn"; desc = "Surround update n_lines"; }
           { mode = "x"; keys = "ma"; desc = "Surround add"; }
+          # Text objects — inner
+          { mode = "n"; keys = "ciw"; desc = "Change inner word"; }
+          { mode = "n"; keys = "diw"; desc = "Delete inner word"; }
+          { mode = "n"; keys = "yiw"; desc = "Yank inner word"; }
+          { mode = "n"; keys = "viw"; desc = "Select inner word"; }
+          { mode = "n"; keys = "ci\""; desc = "Change inside \"\""; }
+          { mode = "n"; keys = "di\""; desc = "Delete inside \"\""; }
+          { mode = "n"; keys = "yi\""; desc = "Yank inside \"\""; }
+          { mode = "n"; keys = "vi\""; desc = "Select inside \"\""; }
+          { mode = "n"; keys = "ci'"; desc = "Change inside ''"; }
+          { mode = "n"; keys = "di'"; desc = "Delete inside ''"; }
+          { mode = "n"; keys = "yi'"; desc = "Yank inside ''"; }
+          { mode = "n"; keys = "vi'"; desc = "Select inside ''"; }
+          { mode = "n"; keys = "ci("; desc = "Change inside ()"; }
+          { mode = "n"; keys = "di("; desc = "Delete inside ()"; }
+          { mode = "n"; keys = "yi("; desc = "Yank inside ()"; }
+          { mode = "n"; keys = "vi("; desc = "Select inside ()"; }
+          { mode = "n"; keys = "ci{"; desc = "Change inside {}"; }
+          { mode = "n"; keys = "di{"; desc = "Delete inside {}"; }
+          { mode = "n"; keys = "yi{"; desc = "Yank inside {}"; }
+          { mode = "n"; keys = "vi{"; desc = "Select inside {}"; }
+          { mode = "n"; keys = "ci["; desc = "Change inside []"; }
+          { mode = "n"; keys = "di["; desc = "Delete inside []"; }
+          { mode = "n"; keys = "yi["; desc = "Yank inside []"; }
+          { mode = "n"; keys = "vi["; desc = "Select inside []"; }
+          { mode = "n"; keys = "cit"; desc = "Change inside tag"; }
+          { mode = "n"; keys = "dit"; desc = "Delete inside tag"; }
+          { mode = "n"; keys = "yit"; desc = "Yank inside tag"; }
+          { mode = "n"; keys = "vit"; desc = "Select inside tag"; }
+          { mode = "n"; keys = "cis"; desc = "Change inner sentence"; }
+          { mode = "n"; keys = "cip"; desc = "Change inner paragraph"; }
+          { mode = "n"; keys = "vip"; desc = "Select inner paragraph"; }
         ];
       };
       # Appearance
