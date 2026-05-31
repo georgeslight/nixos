@@ -5,20 +5,20 @@
   inputs,
   ...
 }:
-let
-  java_lsp = pkgs.rustPlatform.buildRustPackage {
-    pname = "java_lsp";
-    version = "unstable";
-    src = pkgs.fetchFromGitHub {
-      owner = "emilycares";
-      repo = "java_lsp";
-      rev = "main";
-      hash = "sha256-AY4Ed5rUdiIjqV7EP3ePSgHTM+OhBndCXAooqZMkYjo=";
-    };
-    cargoHash = "sha256-S1HwBNtoiZGKHfrLM6CfCtOta4nk9vN4WP/PRE1jxzo=";
-    doCheck = false;
-  };
-in
+# let
+#   java_lsp = pkgs.rustPlatform.buildRustPackage {
+#     pname = "java_lsp";
+#     version = "unstable";
+#     src = pkgs.fetchFromGitHub {
+#       owner = "emilycares";
+#       repo = "java_lsp";
+#       rev = "main";
+#       hash = "sha256-AY4Ed5rUdiIjqV7EP3ePSgHTM+OhBndCXAooqZMkYjo=";
+#     };
+#     cargoHash = "sha256-S1HwBNtoiZGKHfrLM6CfCtOta4nk9vN4WP/PRE1jxzo=";
+#     doCheck = false;
+#   };
+# in
 
 {
   imports = [
@@ -45,7 +45,7 @@ in
     # Nix
     pkgs.nil
     pkgs.alejandra
-    pkgs.nixfmt-rfc-style
+    pkgs.nixfmt
 
     # Bash
     pkgs.bash-language-server
@@ -76,7 +76,7 @@ in
     pkgs.jdt-language-server
     pkgs.google-java-format
     pkgs.temurin-bin-21
-    java_lsp
+    # java_lsp
     # TODO georges check scooter for project wide search
 
     # LSP AI

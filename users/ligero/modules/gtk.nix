@@ -42,6 +42,7 @@
       name = "Tokyonight-Dark";
     };
 
+    gtk4.theme = config.gtk.theme;
     gtk4.extraConfig = {
       gtk-application-prefer-dark-theme = true;
       gtk-cursor-blink = true;

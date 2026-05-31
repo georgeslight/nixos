@@ -3,14 +3,14 @@
 {
 
   home.packages = [
-    pkgs.nodejs_20
+    pkgs.nodejs_22
   ];
 
   programs.claude-code = {
     enable = true;
     package = pkgs-unstable.claude-code;
 
-    memory.text = ''
+    context = ''
       ---
       name: educational-mode
       descriptin: Focuses on theory first to build deeper understanding

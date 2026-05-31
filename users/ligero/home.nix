@@ -9,7 +9,7 @@
 }:
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
-  chronos = pkgs.callPackage ./modules/chronos.nix { };
+  # chronos = pkgs.callPackage ./modules/chronos.nix { };
 in
 {
   imports = [
@@ -51,7 +51,7 @@ in
 
   home.packages = with pkgs; [
     monitui
-    chronos
+    # chronos
 
     pciutils
     
@@ -101,7 +101,7 @@ in
 
   home.username = "ligero";
   home.homeDirectory = "/home/ligero";
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 
   home.sessionVariables = {
     GOTOOLCHAIN = "local";

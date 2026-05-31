@@ -2,6 +2,7 @@
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "hyprlang";
 
     settings = {
       "$mod" = "SUPER";
@@ -135,7 +136,7 @@
 
       # See https://wiki.hypr.land/Configuring/Dwindle-Layout/ for more
       dwindle = {
-        pseudotile = true; # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
+        # pseudotile = true; # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
         preserve_split = true; # You probably want this
       };
       # See https://wiki.hypr.land/Configuring/Master-Layout/ for more
@@ -211,7 +212,7 @@
         "$mod, V, togglefloating"
         # "$mod, R, exec, $menu"
         "$mod, P, pseudo"
-        "$mod, SEMICOLON, togglesplit"
+        "$mod, SEMICOLON, layoutmsg, togglesplit"
 
         # Move focus
         "$mod, left, movefocus, l"
@@ -381,9 +382,9 @@
       # See https://wiki.hypr.land/Configuring/Workspace-Rules/ for workspace rules
       windowrule = [
         # Ignore maximize requests from apps. You'll probably like this.
-        "suppressevent maximize, class:.*"
+        "match:class .*, suppress_event maximize"
         # Fix some dragging issues with XWayland
-        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0"
+        "match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false, no_focus on"
       ];
 
     };

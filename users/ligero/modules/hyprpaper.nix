@@ -7,13 +7,15 @@ let
   };
 in
 {
- services.hyprpaper = {
-   enable = true;
-   package = pkgs.hyprpaper;
+  services.hyprpaper = {
+    enable = true;
+    package = pkgs.hyprpaper;
 
-   settings = {
-     preload = [ "${wallpaper}" ];
-     wallpaper = [ ", ${wallpaper}" ];
-   };
- };
+    settings = {
+      preload = [ "${wallpaper}" ];
+      wallpaper = [
+        { monitor = ""; path = "${wallpaper}"; fit_mode = "cover"; }
+      ];
+    };
+  };
 }
