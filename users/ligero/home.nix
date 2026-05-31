@@ -71,6 +71,7 @@ in
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
+    brave
     # yazi # installed in modules
     thunderbird
     proton-pass
