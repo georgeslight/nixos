@@ -60,14 +60,15 @@ in
     # kitty is managed by modules/kitty.nix
 
     # Waybar TUIs
-    # btop       # memory stats
-    impala     # network
-    wiremix    # audio
-    bluetui    # bluetooth
-    pulseaudio # sound server
-    bc         # software calculator
-    htop       # process viewer
-    calcure    # calendar
+    # btop                   # memory stats
+    impala                   # network
+    wiremix                  # audio
+    bluetui                  # bluetooth
+    pulseaudio               # sound server
+    bc                       # software calculator
+    htop                     # process viewer
+    calcure                  # calendar
+    pkgs-unstable.logseq     # note-taking app
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
