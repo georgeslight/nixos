@@ -37,7 +37,7 @@
           query=$(rofi -dmenu -p "Search query for NixOS packages:")
           if [ -n "$query" ]; then
             encoded=$(jq -sRr @uri <<< "$query")
-            librewolf "https://search.nixos.org/packages?channel=25.11&include_modular_service_options=1&include_nixos_options=1&query=$encoded"
+            librewolf "https://search.nixos.org/packages?channel=26.05&include_modular_service_options=1&include_nixos_options=1&query=$encoded"
           fi
           exit 0
           ;;
