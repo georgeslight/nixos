@@ -5,7 +5,7 @@
 
     settings = {
       "$mod" = "SUPER";
-      "$terminal" = "ghostty";
+      "$terminal" = "kitty";
       "$menu" = "rofi -show drun";
       "$files" = "rofi -show recursivebrowser";
       "$fileManager" = "yazi";
