@@ -29,6 +29,11 @@
   home.stateVersion = "25.05";
 
   home.packages = with pkgs; [
+    # Clipboard bridge: wrap Windows tools as wl-copy/wl-paste so neovim's
+    # unnamedplus register works identically to Hyprland without wl-clipboard
+    (writeShellScriptBin "wl-copy" ''exec clip.exe'')
+    (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
+
     # lazygit    # Simple terminal UI for git commands
     lazydocker # Simple terminal UI for both docker and docker-compose
     fd # Simple, fast and user-friendly alternative to find
