@@ -18,6 +18,7 @@
       package = pkgs.vimPlugins.yazi-nvim;
     };
     lazygit.enable = true;
+    markview.enable = true; # markdown previewer
   };
 
   programs.nixvim.colorschemes.tokyonight = {

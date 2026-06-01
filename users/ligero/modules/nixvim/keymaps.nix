@@ -55,6 +55,8 @@
       # ────────── indent ──────────
       { key = "<"; action = "<gv"; mode = "v"; options.desc = "Indent left"; }
       { key = ">"; action = ">gv"; mode = "v"; options.desc = "Indent right"; }
+      # ────────── markdown preview ──────────
+      { key = "<C-w>p"; action = "<cmd>Markview splitToggle<CR>"; mode = "n"; options.desc = "Split vertical a markdown preview of current buffer"; }
     ];
   };
 }
