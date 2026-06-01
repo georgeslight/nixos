@@ -9,6 +9,7 @@
     ./modules/plugins/dap.nix
     ./modules/plugins/formatting.nix
     ./modules/plugins/mini.nix
+    ./modules/plugins/multicursors.nix
   ];
 
   programs.nixvim.plugins = {
