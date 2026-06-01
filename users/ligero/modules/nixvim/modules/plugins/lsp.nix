@@ -21,20 +21,20 @@ in
       enable = true;
       settings.init_options.bundles = javaBundles;
     };
-    spring-boot = {
-      enable = true;
-      autoLoad = true;
-      settings = {
-        autocmd = true;
-        java_cmd = "/run/current-system/sw/bin/java";
-        log_file = "/tmp/spring-boot-ls.log";
-        server = {
-          root_dir = {
-            __raw = "vim.fs.root(0, { '.git', 'mvnw', 'gradlew' })";
-          };
-        };
-      };
-    };
+    # spring-boot = {
+    #   enable = true;
+    #   autoLoad = true;
+    #   settings = {
+    #     autocmd = true;
+    #     java_cmd = "/run/current-system/sw/bin/java";
+    #     log_file = "/tmp/spring-boot-ls.log";
+    #     server = {
+    #       root_dir = {
+    #         __raw = "vim.fs.root(0, { '.git', 'mvnw', 'gradlew' })";
+    #       };
+    #     };
+    #   };
+    # };
 
     trouble.enable = true;
   };
