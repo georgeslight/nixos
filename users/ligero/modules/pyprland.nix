@@ -14,7 +14,7 @@ in
   home.packages = with pkgs; [ pyprland ];
 
   # Manually create the config file
-  home.file.".config/pyprland/pyprland.toml".text = ''
+  home.file.".config/pypr/config.toml".text = ''
     [pyprland]
     plugins = [
       "scratchpads"
@@ -26,7 +26,7 @@ in
     position = "10% 10%"
     class = "kitty-dropterm"
     size = "80% 80%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -36,7 +36,7 @@ in
     class = "kitty-bluetui"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -46,7 +46,7 @@ in
     class = "kitty-impala"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -56,7 +56,7 @@ in
     class = "kitty-wiremix"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -66,7 +66,7 @@ in
     class = "kitty-hyprdynamicmonitors"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -76,7 +76,7 @@ in
     class = "kitty-yazi"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -86,7 +86,7 @@ in
     class = "FFPWA-${deepseekSiteUlid}"
     position = "10% 10%"
     size = "80% 80%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -96,7 +96,7 @@ in
     class = "kitty-calcure"
     position = "20% 4%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     unfocus = "hide"
     lazy = true
@@ -107,7 +107,7 @@ in
     class = "kitty-ns"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -117,7 +117,7 @@ in
     class = "kitty-monitui"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -127,7 +127,7 @@ in
     class = "kitty-btop"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -137,7 +137,7 @@ in
     class = "kitty-htop"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
 
@@ -147,7 +147,7 @@ in
     class = "kitty-rebuild"
     position = "20% 20%"
     size = "60% 60%"
-    max-size = "1920px 100%"
+    max_size = "1920px 100%"
     margin = 50
     lazy = true
   '';
