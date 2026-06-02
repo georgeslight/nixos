@@ -69,6 +69,7 @@ in
     htop                     # process viewer
     calcure                  # calendar
     pkgs-unstable.logseq     # note-taking app
+    glow # render markdown on the CLI, with pizzazz
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
