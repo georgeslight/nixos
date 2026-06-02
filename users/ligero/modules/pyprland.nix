@@ -14,7 +14,7 @@ in
   home.packages = with pkgs; [ pyprland ];
 
   # Manually create the config file
-  home.file.".config/hypr/pyprland.toml".text = ''
+  home.file.".config/pyprland/pyprland.toml".text = ''
     [pyprland]
     plugins = [
       "scratchpads"

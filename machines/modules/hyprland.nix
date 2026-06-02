@@ -24,7 +24,7 @@
     enable = true;
     shellInit = ''
       if [ "$(tty)" = "/dev/tty1" ]; then
-        exec hyprland
+        exec start-hyprland
       fi
     '';
   };
