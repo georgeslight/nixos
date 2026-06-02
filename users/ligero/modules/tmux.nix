@@ -4,7 +4,7 @@
   programs.tmux = {
     enable = true;
     package = pkgs.tmux;
-    mouse = false;
+    mouse = true;
     aggressiveResize = true;
     # shell = "${pkgs.zsh}/bin/zsh";
 
