@@ -243,6 +243,18 @@ in
             ];
           };
         }
+        {
+          name = "json";
+          formatter = {
+            command = "deno";
+            args = [
+              "fmt"
+              "-"
+              "--ext"
+              "json"
+            ];
+          };
+        }
       ];
     };
   };
