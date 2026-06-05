@@ -6,8 +6,8 @@
   dconf.settings = {
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
-      # gtk-theme = "Tokyonight-Dark";
-      gtk-theme = "adw-gtk3-dark";
+      gtk-theme = "Tokyonight-Dark";
+      # gtk-theme = "adw-gtk3-dark";
     };
   };
 
@@ -27,10 +27,10 @@
       size = 10;
     };
     theme = {
-      # package = pkgs.tokyonight-gtk-theme;
-      # name = "Tokyonight-Dark";
-      package = pkgs.adw-gtk3;
-      name = "adw-gtk3-dark";
+      package = pkgs.tokyonight-gtk-theme;
+      name = "Tokyonight-Dark";
+      # package = pkgs.adw-gtk3;
+      # name = "adw-gtk3-dark";
     };
     cursorTheme = {
       package = pkgs.catppuccin-cursors;
@@ -69,6 +69,6 @@
       gtk-toolbar-style = 3;
     };
   };
-  # home.sessionVariables.GTK_THEME = "Tokyonight-Dark";
-  home.sessionVariables.GTK_THEME = "adw-gtk3-dark";
+  home.sessionVariables.GTK_THEME = "Tokyonight-Dark";
+  # home.sessionVariables.GTK_THEME = "adw-gtk3-dark";
 }
