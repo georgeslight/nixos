@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  gomodoro = pkgs.callPackage ./gomodoro.nix { };
+in
 {
   programs.waybar = {
     package = pkgs.waybar;
@@ -14,6 +17,7 @@
         modules-left = [
           "custom/rofi"
           "hyprland/workspaces"
+          # "custom/gomodoro"
         ];
         modules-center = [
           "clock"
@@ -29,6 +33,12 @@
           "group/power"
         ];
 
+        "custom/gomodoro" = {
+          exec = "gomodoro -persist";
+          return-type = "json";
+          on-click = "gomodoro toggle";
+          on-click-right = "gomodoro-wmmenu";
+        };
         "custom/rofi" = {
           format = "";
           on-click = "wmmenu";
@@ -327,6 +337,26 @@
        #clock:hover {
          background: rgb(41, 42, 53);
        }
+
+       /* --- Gomodoro --- */
+       /* #custom-gomodoro {
+         background-color: #1a1b26;
+         padding: 0.3rem 0.7rem;
+         margin: 5px 7px 5px 0px;
+         border-radius: 6px;
+         min-width: 0;
+         border: none;
+         transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+       }
+
+       #custom-gomodoro.work { color: #a6e3a1; }
+       #custom-gomodoro.break { color: #89dceb; }
+       #custom-gomodoro.long-break { color: #cba6f7; }
+       #custom-gomodoro.paused { color: #6c7086; }
+
+       #custom-gomodoro:hover {
+         background: rgb(41, 42, 53);
+       } */
 
        /* --- Right Modules --- */
        #cpu,
