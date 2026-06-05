@@ -14,6 +14,7 @@
       theme = "tokyonight-night";
       font-size = 12;
       background-opacity = "0.9";
+      unfocused-split-opacity = "0.9";
       mouse-hide-while-typing = true;
       scrollback-limit = 1000000;
       window-save-state = "always";
@@ -54,17 +55,13 @@
         tabbar {
           margin: 0;
           padding: 0;
-          background-color: #15161e;
         }
         tabbar tabbox {
-          background-color: #15161e;
           padding: 0;
           margin: 0;
         }
         /* Inactive tabs */
         tabbar tab {
-          background-color: #15161e;
-          color: #565f89;
           border: none;
           border-radius: 0;
           padding: 2px 8px;
@@ -76,8 +73,6 @@
         }
         /* Active tab */
         tabbar tab:checked {
-          background-color: #1a1b26;
-          color: #c0caf5;
           border: none;
           border-bottom: 2px solid #7aa2f7;
           border-radius: 0;
@@ -90,7 +85,6 @@
           min-width: 16px;
           padding: 0;
           margin: 0;
-          background: transparent;
           border: none;
           border-radius: 0;
         }
