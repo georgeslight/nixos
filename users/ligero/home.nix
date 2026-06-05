@@ -9,6 +9,7 @@
 }:
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
+  gomodoro = pkgs.callPackage ./modules/gomodoro.nix { };
   # chronos = pkgs.callPackage ./modules/chronos.nix { };
 in
 {
@@ -38,9 +39,11 @@ in
     # ./modules/minimax.nix
     # ./modules/yazelix.nix
     # ./modules/zellij.nix
-  ] ++ (lib.optionals (osConfig.services.desktopManager.gnome.enable or false) [
+  ]
+  ++ (lib.optionals (osConfig.services.desktopManager.gnome.enable or false) [
     ./modules/gnome.nix
-  ]) ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
+  ])
+  ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
     ./modules/hyprland.nix
     ./modules/hyprpaper.nix
     ./modules/hyprsunset.nix
@@ -51,24 +54,25 @@ in
 
   home.packages = with pkgs; [
     monitui
+    # gomodoro // still have to fix some things
     # chronos
 
     pciutils
-    
+
     # Terminals
     # ghostty
     # kitty is managed by modules/kitty.nix
 
     # Waybar TUIs
     # btop                   # memory stats
-    impala                   # network
-    wiremix                  # audio
-    bluetui                  # bluetooth
-    pulseaudio               # sound server
-    bc                       # software calculator
-    htop                     # process viewer
-    calcure                  # calendar
-    pkgs-unstable.logseq     # note-taking app
+    impala # network
+    wiremix # audio
+    bluetui # bluetooth
+    pulseaudio # sound server
+    bc # software calculator
+    htop # process viewer
+    calcure # calendar
+    pkgs-unstable.logseq # note-taking app
     glow # render markdown on the CLI, with pizzazz
 
     # Apps
