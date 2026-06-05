@@ -4,6 +4,7 @@
   imports = [
     ./system-wmmenu.nix
     ./power-wmmenu.nix
+    ./gomodoro-wmmenu.nix
   ];
 
   home.packages = [
@@ -24,9 +25,10 @@
          nix_search="🌐 Search Nix"
          emojis="🤨 Emojis"
          system="🔧 System"
+         gomodoro="󰔟 Gomodoro"
          power="⚡ Power"
 
-         chosen=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s' "$apps"  "$packages" "$home_search" "$nix_search" "$emojis" "$system" "$power" | rofi -dmenu -i -no-fixed-num-lines -lines 3 -theme-str 'window {width: 500;} inputbar {enabled: false;} listview {scrollbar: false;} element {padding: 10px 10px 10px 30px; children: [element-text];}')
+         chosen=$(printf '%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s' "$apps" "$packages" "$home_search" "$nix_search" "$emojis" "$system" "$gomodoro" "$power" | rofi -dmenu -i -no-fixed-num-lines -lines 3 -theme-str 'window {width: 500;} inputbar {enabled: false;} listview {scrollbar: false;} element {padding: 10px 10px 10px 30px; children: [element-text];}')
 
          case "$chosen" in
          "$apps")
@@ -59,6 +61,10 @@
           ;;
         "$system")
           system-wmmenu
+          exit 0
+          ;;
+        "$gomodoro")
+          gomodoro-wmmenu
           exit 0
           ;;
         "$power")
