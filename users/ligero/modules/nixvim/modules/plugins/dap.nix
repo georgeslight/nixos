@@ -38,15 +38,5 @@
     dap.listeners.before.event_terminated['session_keymaps'] = detach
     dap.listeners.before.event_exited['session_keymaps']     = detach
 
-    -- Java DAP: delegate to jdtls
-    dap.configurations.java = {
-      {
-        type = 'java',
-        request = 'attach',
-        name = 'Debug (attach)',
-        hostName = '127.0.0.1',
-        port = 5005,
-      },
-    }
   '';
 }

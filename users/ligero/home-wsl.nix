@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   pkgs-unstable,
   inputs,
@@ -47,7 +46,6 @@
     zellij
     go
     exercism
-    (lib.lowPrio jdk17)
   ];
 
   # Create a symlink from a Windows to WSL home directory
