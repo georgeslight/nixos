@@ -154,6 +154,7 @@ in
           scope = "source.java";
           injection-regex = "java";
           file-types = [ "java" ];
+          grammar = "java";
           roots = [
             "pom.xml"
             "build.gradle"
