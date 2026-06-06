@@ -54,7 +54,7 @@ in
 
   home.packages = with pkgs; [
     monitui
-    # gomodoro // still have to fix some things
+    gomodoro
     # chronos
 
     pciutils

@@ -1,6 +1,7 @@
 {
   buildGoModule,
   fetchFromGitea,
+  lib,
   ...
 }:
 
@@ -13,7 +14,7 @@ buildGoModule rec {
     owner = "ligeros";
     repo = "gomodoro";
     rev = "main";
-    hash = "sha256-5VstKtBciD+3yhjoJXFORsGRihz9dhVHM9Zyp2LM64Q=";
+    hash = "sha256-Foj6f5GEnk9Lb3XE62lRfmMjl72HQts1er7LAhJPjEM=";
   };
   vendorHash = null;
 }

@@ -27,12 +27,29 @@ in
           | rofi -dmenu -i -no-fixed-num-lines -lines 7 \
             -theme-str 'window {width: 500;} inputbar {enabled: false;} listview {scrollbar: false;} element {padding: 10px 10px 10px 30px; children: [element-text];}')
 
+        pick_rounds() {
+          printf '1\n2\n3\n4\n5\n6\n7\n8' \
+            | rofi -dmenu -i -no-fixed-num-lines -p "Rounds" \
+              -theme-str 'window {width: 300;} listview {scrollbar: false;}'
+        }
+
+        apply_preset() {
+          rounds=$(pick_rounds)
+          [ -z "$rounds" ] && exit 0
+          gomodoro set-work "$1"
+          gomodoro set-break "$2"
+          gomodoro set-long-break "$3"
+          gomodoro set-rounds "$rounds"
+          gomodoro stop
+          gomodoro start
+        }
+
         case "$chosen" in
         "$preset_25")
-          gomodoro -work 25 -break 5 start 
+          apply_preset 25 5 15
           ;;
         "$preset_50")
-          gomodoro -work 50 -break 10 start 
+          apply_preset 50 10 30
           ;;
         "$cmd_toggle")
           gomodoro toggle

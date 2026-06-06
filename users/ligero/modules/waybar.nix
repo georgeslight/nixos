@@ -17,7 +17,7 @@ in
         modules-left = [
           "custom/rofi"
           "hyprland/workspaces"
-          # "custom/gomodoro"
+          "custom/gomodoro"
         ];
         modules-center = [
           "clock"
@@ -34,7 +34,7 @@ in
         ];
 
         "custom/gomodoro" = {
-          exec = "gomodoro -persist";
+          exec = "gomodoro";
           return-type = "json";
           on-click = "gomodoro toggle";
           on-click-right = "gomodoro-wmmenu";
@@ -339,7 +339,7 @@ in
        }
 
        /* --- Gomodoro --- */
-       /* #custom-gomodoro {
+       #custom-gomodoro {
          background-color: #1a1b26;
          padding: 0.3rem 0.7rem;
          margin: 5px 7px 5px 0px;
@@ -356,7 +356,7 @@ in
 
        #custom-gomodoro:hover {
          background: rgb(41, 42, 53);
-       } */
+       }
 
        /* --- Right Modules --- */
        #cpu,
