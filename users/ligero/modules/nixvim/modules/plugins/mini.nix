@@ -103,7 +103,7 @@
         ];
       };
       # Appearance
-      animate = { };
+      # animate = { };
       colors = { };
       hipatterns = { };
       icons = { };
