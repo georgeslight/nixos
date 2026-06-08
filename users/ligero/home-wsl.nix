@@ -13,12 +13,12 @@
     ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
-    ./modules/ghostty.nix
+    # ./modules/ghostty.nix
     ./modules/tmux.nix
     ./modules/lazygit.nix
     ./modules/k9s.nix
     # ./modules/nvf/default.nix
-    ./modules/nixvim/default.nix
+    # ./modules/nixvim/default.nix
     ./modules/claude.nix
   ];
 
