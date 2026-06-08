@@ -72,13 +72,14 @@ in
     bc # software calculator
     htop # process viewer
     calcure # calendar
-    pkgs-unstable.logseq # note-taking app
+    # pkgs-unstable.logseq # note-taking app
     glow # render markdown on the CLI, with pizzazz
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
-    brave
+    # brave
     # yazi # installed in modules
+    # protonmail-desktop # only with subscription
     thunderbird
     proton-pass
     signal-desktop
