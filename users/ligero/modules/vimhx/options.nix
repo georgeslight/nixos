@@ -11,17 +11,17 @@
     number = true;
     relativenumber = true;
     # numberwidth = 2;
-    # signcolumn = "yes";
-    # colorcolumn = "0";
+    signcolumn = "yes";
+    colorcolumn = "0";
 
     # Wrapping
-    # wrap = false;
+    wrap = false;
     # linebreak = true;
     # breakindent = true;
 
     # Scroll
-    # scrolloff = 25;
-    # sidescrolloff = 8;
+    scrolloff = 25;
+    sidescrolloff = 8;
 
     # Tabs / indent
     expandtab = true;
@@ -32,9 +32,9 @@
     autoindent = true;
 
     # Files
-    # undofile = true;
-    # swapfile = false;
-    # backup = false;
+    undofile = true;
+    swapfile = false;
+    backup = false;
     # writebackup = false;
 
     # UI
@@ -55,8 +55,8 @@
 
     # Search
     # hlsearch = true;
-    # ignorecase = true;
-    # smartcase = true;
+    ignorecase = true;
+    smartcase = true;
     # incsearch = true;
 
     # Completion
@@ -64,13 +64,13 @@
     # pumheight = 10;
 
     # Splits
-    # splitbelow = true;
-    # splitright = true;
+    splitbelow = true;
+    splitright = true;
     # splitkeep = "screen";
 
     # Misc
-    # mouse = "";
-    # clipboard = "unnamedplus";
+    mouse = "";
+    clipboard = "unnamedplus";
     # fileencoding = "utf-8";
     # timeoutlen = 1000;
     # updatetime = 100;

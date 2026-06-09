@@ -12,18 +12,18 @@
     # ./modules/plugins/multicursors.nix
   ];
 
-  # programs.nixvim.plugins = {
-  #   lazy.enable = false;
-  #   yazi = {
-  #     enable = true;
-  #     package = pkgs.vimPlugins.yazi-nvim;
-  #   };
-  #   lazygit.enable = true;
+  programs.nixvim.plugins = {
+    lazy.enable = false;
+    yazi = {
+      enable = true;
+      package = pkgs.vimPlugins.yazi-nvim;
+    };
+    lazygit.enable = true;
     # markview = {
     #   enable = true;
     #   settings.preview.enable = false;
     # };
-  # };
+  };
 
   programs.nixvim.colorschemes.tokyonight = {
     enable = true;

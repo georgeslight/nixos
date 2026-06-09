@@ -2,38 +2,38 @@
 {
   programs.nixvim.plugins.mini = {
     enable = true;
-    # mockDevIcons = true; # Whether to tell mini.icons to emulate nvim-web-devicons for plugins that don’t natively support it.
+    mockDevIcons = true; # Whether to tell mini.icons to emulate nvim-web-devicons for plugins that don’t natively support it.
     modules = {
       # Text editing
       # ai = { };
-      # align = { };
-      # comment = { };
-      # move = { };
-      # pairs = { };
+      align = { };
+      comment = { };
+      move = { };
+      pairs = { };
       # snippets = { };
-      # surround = {
-      # mappings = {
-      #   add = "ma";
-      #   delete = "md";
-      #   find = "mf";
-      #   find_left = "mF";
-      #   highlight = "mh";
-      #   replace = "mr";
-      #   update_n_lines = "mn";
-      #   suffix_last = "l";
-      #   suffix_next = "n";
-      # };
-      # };
+      surround = {
+        # mappings = {
+        #   add = "ma";
+        #   delete = "md";
+        #   find = "mf";
+        #   find_left = "mF";
+        #   highlight = "mh";
+        #   replace = "mr";
+        #   update_n_lines = "mn";
+        #   suffix_last = "l";
+        #   suffix_next = "n";
+        # };
+      };
       # Workflow
-      # basics = { };
-      # bracketed = { };
+      basics = { };
+      bracketed = { };
       # bufremove = { };
-      # extra = { };
-      # jump = { };
-      # jump2d = {
-      # view.n_steps_ahead = 1;
-      # mappings.start_jumping = "";
-      # };
+      jump = { };
+      jump2d = {
+          view.n_steps_ahead = 1;
+          mappings.start_jumping = "";
+      };
+      completion = { };
       extra = { };
       pick = {
         mappings = {
@@ -51,18 +51,21 @@
             ];
             keys = "<Leader>";
           }
+          {
+            mode = "n";
+            keys = "s";
+          }
+              { mode = "n"; keys = "<C-w>"; }
+              { mode = "n"; keys = "g"; }
+              { mode = "n"; keys = "["; }
+              { mode = "n"; keys = "]"; }
           #     { mode = [ "n" "x" ]; keys = "m"; }
           #     { mode = [ "n" "x" ]; keys = "c"; }
           #     { mode = [ "n" "x" ]; keys = "d"; }
           #     { mode = [ "n" "x" ]; keys = "y"; }
           #     { mode = [ "n" "x" ]; keys = "v"; }
-          #     { mode = "n"; keys = "["; }
-          #     { mode = "n"; keys = "]"; }
           #     { mode = "n"; keys = "\\"; }
           #     { mode = "n"; keys = "\""; }
-          #     { mode = "n"; keys = "<C-w>"; }
-          #     { mode = "n"; keys = "g"; }
-          #     { mode = "n"; keys = "s"; }
 
         ];
         # clues = [
@@ -116,22 +119,22 @@
       };
       # Appearance
       # animate = { };
-      # colors = { };
-      # hipatterns = { };
-      # icons = { };
-      # indentscope = { };
-      # notify = { };
-      # statusline = { };
-      # tabline = { };
+      colors = { };
+      hipatterns = { };
+      icons = { };
+      indentscope = { };
+      notify = { };
+      statusline = { };
+      tabline = { };
     };
   };
 
-  # programs.nixvim.extraConfigLua = ''
-  #   local function fix_jump2d_hl()
-  #     vim.api.nvim_set_hl(0, "MiniJump2dSpotAhead",  { link = "MiniJump2dSpot" })
-  #     vim.api.nvim_set_hl(0, "MiniJump2dSpotUnique", { link = "MiniJump2dSpot" })
-  #   end
-  #   fix_jump2d_hl()
-  #   vim.api.nvim_create_autocmd("ColorScheme", { callback = fix_jump2d_hl })
-  # '';
+  programs.nixvim.extraConfigLua = ''
+    local function fix_jump2d_hl()
+      vim.api.nvim_set_hl(0, "MiniJump2dSpotAhead",  { link = "MiniJump2dSpot" })
+      vim.api.nvim_set_hl(0, "MiniJump2dSpotUnique", { link = "MiniJump2dSpot" })
+    end
+    fix_jump2d_hl()
+    vim.api.nvim_create_autocmd("ColorScheme", { callback = fix_jump2d_hl })
+  '';
 }
