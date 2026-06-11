@@ -7,7 +7,10 @@
       servers = {
         gopls.enable = true;
         html.enable = true;
-        htmx.enable = true;
+        htmx = {
+          enable = true;
+          filetypes = [ "html" "templ" ];
+        };
         lua_ls.enable = true;
         marksman.enable = true;
         nil_ls = {
@@ -15,7 +18,6 @@
           settings.formatting.command = [ "nixfmt" ];
         };
         pylsp.enable = true;
-        # sqlls.enable = true;
         tailwindcss.enable = true;
         templ.enable = true;
         ts_ls.enable = true;
