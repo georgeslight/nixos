@@ -57,8 +57,6 @@ in
         jdtls = {
           command = "jdtls";
           args = [
-            "--java-executable"
-            "${pkgs.temurin-bin-17}/bin/java"
             "-data"
             "/home/ligero/.cache/jdtls/workspace"
           ];

@@ -14,6 +14,9 @@
         version = '17',
       },
     })
+    vim.lsp.config('jdtls', {
+      root_markers = { 'pom.xml', 'build.gradle', 'build.gradle.kts', 'mvnw', 'gradlew', '.git' }
+    })
     vim.lsp.enable('jdtls')
   '';
 }
