@@ -29,6 +29,7 @@
       { key = "<leader>k"; action = "<cmd>lua vim.lsp.buf.hover()<cr>"; mode = "n"; options.desc = "Show docs for item under cursor"; }
       { key = "<leader>r"; action = "<cmd>lua vim.lsp.buf.rename()<cr>"; mode = "n"; options.desc = "Rename symbol"; }
       { key = "<leader>h"; action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'references' })<cr>"; mode = "n"; options.desc = "Select symbol references"; }
+      { key = "grr"; action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'references' })<cr>"; mode = "n"; options.desc = "Select symbol references"; }
       # { key = "<leader>c"; action = ""; mode = "n"; options.desc = "Comment/uncomment selections"; }
       # { key = "<leader>C"; action = ""; mode = "n"; options.desc = "Block comment/uncomment selections"; }
       # { key = "<leader>A-c"; action = ""; mode = "n"; options.desc = "Line comment/uncomment selections"; }
