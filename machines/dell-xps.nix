@@ -60,6 +60,7 @@
     # System
     git
     wget
+    unzip
     # zsh
 
     # Hardware access
