@@ -71,6 +71,8 @@
     file
     unzip
     bun
+    pv # Tool for monitoring the progress of data through a pipeline
+    liquibase
   ];
 
   # User configuration

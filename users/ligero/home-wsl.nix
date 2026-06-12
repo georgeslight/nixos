@@ -46,6 +46,7 @@
     zellij
     go
     exercism
+    postgresql
   ];
 
   # Create a symlink from a Windows to WSL home directory
