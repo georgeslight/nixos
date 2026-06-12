@@ -50,6 +50,8 @@
       { key = "gs"; action = "^"; mode = [ "n" "x" ]; options.desc = "Go to first non-whitespace"; }
       { key = "ge"; action = "G"; mode = [ "n" "x" ]; options.desc = "Go to last line"; }
       { key = "gw"; action = "<Cmd>lua MiniJump2d.start(MiniJump2d.builtin_opts.word_start)<CR>"; mode = "n"; options.desc = "Jump to word"; }
+      # ────────── pasting/deleting improvements ──────────
+      { key = "p"; action = "\"_dP"; mode = "x"; options.desc = "Paste over selection without losing yanked text"; }
     ];
   };
 }
