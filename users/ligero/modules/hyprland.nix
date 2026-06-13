@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ ... }:
 {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -17,9 +17,9 @@
       # ################
       # Managed by monitui
       monitor = [
-        "eDP-1, preferred, 0x0, 1, transform, 0" # Laptop display
-        "DP-3, preferred, -2560x-840, 1, transform, 0" # Arzopa
-        "DP-4, preferred, -2560x600, 1, transform, 0" # Dell Monitor
+        "eDP-1, 1920x1200@60, 0x0, 1, transform, 0" # Laptop display
+        "DP-3, 2560x1440@60, -2560x600, 1, transform, 0" # Arzopa
+        "DP-4, 2560x1440@60, -2560x-840, 1, transform, 0" # Dell Monitor
       ];
       #################
       # ### AUTOSTART ###
@@ -190,7 +190,7 @@
         "$mod, R, exec, pypr toggle rebuild"
         # Screenshot
         "$mod, PRINT, exec, hyprshot -m region -o ~/Pictures/Screenshots/"
-        
+
         "$mod, RETURN, exec, $terminal"
         "$mod, SPACE, exec, $menu"
         # "$mod ALT, SPACE, exec, $files"
