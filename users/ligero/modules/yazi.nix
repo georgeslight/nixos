@@ -65,6 +65,26 @@ in
           for = "unix";
         }
       ];
+      pdf = [
+        {
+          run = "okular \"$@\"";
+          desc = "Okular";
+          for = "unix";
+        }
+      ];
+    };
+
+    settings.open = {
+      rules = [
+        {
+          mime = "application/pdf";
+          use = [ "pdf" "edit" ];
+        }
+        {
+          mime = "*/*";
+          use = [ "edit" ];
+        }
+      ];
     };
     keymap = {
       mgr.prepend_keymap = [
