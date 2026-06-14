@@ -22,7 +22,7 @@ in
       ];
       # icon-theme = "Papirus-Dark";
       show-icons = true;
-      terminal = "kitty";
+      terminal = "ghostty";
       drun-display-format = "{icon} {name}";
       location = 0;
       disable-history = false;
