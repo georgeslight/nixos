@@ -115,6 +115,8 @@ in
     GOTOOLCHAIN = "local";
     EDITOR = "hx";
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
+    BROWSER = "librewolf";
+    PDFVIEWER = "okular";
   };
 
   # Let Home Manager install and manage itself.
