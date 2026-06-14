@@ -104,6 +104,7 @@ in
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
+    libnotify # notify-send for gomodoro notifications
   ];
 
   home.username = "ligero";

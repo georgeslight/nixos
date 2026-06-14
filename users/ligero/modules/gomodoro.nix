@@ -14,7 +14,7 @@ buildGoModule rec {
     owner = "ligeros";
     repo = "gomodoro";
     rev = "main";
-    hash = "sha256-Jl8QWfmlYYKXOw700clh5stlEhk7AtBdf6laeK7vRFo=";
+    hash = "sha256-u/iq1goJWm3pTDRKM79qPtPjEoal1SiGZuVgFFujNow=";
   };
   vendorHash = null;
 }
