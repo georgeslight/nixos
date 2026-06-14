@@ -64,8 +64,8 @@ in
     animation = "fromTop"
     command = "kitty --class kitty-yazi -e yazi"
     class = "kitty-yazi"
-    position = "20% 20%"
-    size = "60% 60%"
+    position = "10% 10%"
+    size = "80% 80%"
     max_size = "1920px 100%"
     margin = 50
     lazy = true
