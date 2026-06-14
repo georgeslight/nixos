@@ -53,7 +53,13 @@ in
         };
         "clock" = {
           timezone = "Europe/Berlin";
-          tooltip = false;
+          tooltip = true;
+          tooltip-format = "<tt>{calendar}</tt>";
+          calendar = {
+            format = {
+              today = "<span color='#75f1fa'><b>{}</b></span>";
+            };
+          };
           format = "  {:%H:%M - %A, %d}";
           interval = 1;
           on-click = "pypr toggle calcure";
@@ -468,6 +474,11 @@ in
          border: 1px solid rgba(255, 255, 255, 0.1);
          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
          font-size: 12px;
+       }
+
+       tooltip label {
+         font-size: 15px;
+         padding: 8px 12px;
        }
     '';
   };
