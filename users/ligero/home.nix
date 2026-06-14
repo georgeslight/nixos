@@ -35,6 +35,7 @@ in
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
     ./modules/nixvim/default.nix
+    # ./modules/lazysql.nix
     # ./modules/lazyvim.nix
     # ./modules/minimax.nix
     # ./modules/yazelix.nix
