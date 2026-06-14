@@ -1,11 +1,6 @@
 {
   description = "Nix / NixOS configuration of ligero";
 
-  # nixConfig = {
-  #   extra-substituters = [ "https://devenv.cachix.org" ];
-  #   extra-trusted-public-keys = [ "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=" ];
-  # };
-
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -13,11 +8,9 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    helix.url = "github:helix-editor/helix/master"; # helix editor, master branch
-    nixos-wsl = {
-      url = "github:nix-community/NixOS-WSL/release-25.11";
-    };
-    nvf.url = "github:notashelf/nvf";
+    helix.url = "github:helix-editor/helix/master";
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
+    # nvf.url = "github:notashelf/nvf";
     nixvim.url = "github:nix-community/nixvim";
     # devenv.url = "github:cachix/devenv/latest";
   };
@@ -28,7 +21,7 @@
       nixpkgs-unstable,
       home-manager,
       nixos-wsl,
-      nvf,
+      # nvf,
       nixvim,
       ...
     }:
@@ -76,7 +69,7 @@
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
-                  nvf.homeManagerModules.default
+                  # nvf.homeManagerModules.default
                   nixvim.homeModules.default
                 ];
                 users.ligero = import ./users/ligero/home.nix; # Home Manager config
@@ -98,7 +91,7 @@
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
-                  nvf.homeManagerModules.default
+                  # nvf.homeManagerModules.default
                   nixvim.homeModules.default
                 ];
                 users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
