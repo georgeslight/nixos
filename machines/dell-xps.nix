@@ -10,6 +10,7 @@
     # ./modules/gnome.nix
     # ./modules/forgejo-runner.nix
     ./modules/keyd.nix
+    # ./modules/podman.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -94,12 +95,6 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
-
-  # List services that you want to enable:
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-  };
 
   services.udisks2.enable = true; # DBus service that allows applictions to query nd mnipulate storge devices
 
