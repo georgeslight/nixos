@@ -60,16 +60,6 @@ in
     margin = 50
     lazy = true
 
-    [scratchpads.hyprdynamicmonitors]
-    animation = "fromTop"
-    command = "kitty --class kitty-hyprdynamicmonitors -e hyprdynamicmonitors tui"
-    class = "kitty-hyprdynamicmonitors"
-    position = "20% 20%"
-    size = "60% 60%"
-    max_size = "1920px 100%"
-    margin = 50
-    lazy = true
-
     [scratchpads.yazi]
     animation = "fromTop"
     command = "kitty --class kitty-yazi -e yazi"

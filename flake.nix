@@ -17,7 +17,6 @@
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/release-25.11";
     };
-    hyprdynamicmonitors.url = "github:fiffeek/hyprdynamicmonitors";
     nvf.url = "github:notashelf/nvf";
     nixvim.url = "github:nix-community/nixvim";
     # devenv.url = "github:cachix/devenv/latest";
@@ -29,7 +28,6 @@
       nixpkgs-unstable,
       home-manager,
       nixos-wsl,
-      hyprdynamicmonitors,
       nvf,
       nixvim,
       ...
@@ -47,18 +45,16 @@
       # Args to pass to everything
       specialArgs = {
         inherit inputs pkgs-unstable system;
-        # inherit pkgs;
       };
     in
     {
-      # Home Manager for Arch
+      # Home Manager Standalone
       homeConfigurations.ligero = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = specialArgs;
         # Specify your home configuration modules here, for example,
         # the path to your home.nix.
         modules = [
-          inputs.hyprdynamicmonitors.homeManagerModules.default
           ./users/ligero/home.nix
         ];
         # Optionally use extraSpecialArgs
