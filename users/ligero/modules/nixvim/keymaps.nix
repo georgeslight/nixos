@@ -252,6 +252,39 @@
         mode = "n";
         options.desc = "Close the current buffer";
       }
+      # ────────── indentation ──────────
+      {
+        key = "<";
+        action = "<gv";
+        mode = "v";
+        options.desc = "Unindent and keep selection";
+      }
+      {
+        key = ">";
+        action = ">gv";
+        mode = "v";
+        options.desc = "Indent and keep selection";
+      }
+      # ────────── join lines ──────────
+      {
+        key = ";";
+        action = "mzJ`z";
+        mode = [
+          "n"
+          "v"
+        ];
+        options.desc = "Join lines without moving cursor";
+      }
+      # ────────── join lines ──────────
+      {
+        key = "<leader>s";
+        action = ":%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left>";
+        mode = [
+          "n"
+        ];
+        options.desc = "Replace word under cursor globaly";
+      }
+
     ];
   };
 }
