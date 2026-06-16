@@ -18,17 +18,6 @@
         ];
       };
       surround = {
-        # mappings = {
-        #   add = "ma";
-        #   delete = "md";
-        #   find = "mf";
-        #   find_left = "mF";
-        #   highlight = "mh";
-        #   replace = "mr";
-        #   update_n_lines = "mn";
-        #   suffix_last = "l";
-        #   suffix_next = "n";
-        # };
       };
       # Workflow
       basics = { };
@@ -36,8 +25,8 @@
       # bufremove = { };
       jump = { };
       jump2d = {
-          view.n_steps_ahead = 1;
-          mappings.start_jumping = "";
+        view.n_steps_ahead = 1;
+        mappings.start_jumping = "";
       };
       completion = { };
       extra = { };
@@ -61,67 +50,100 @@
             mode = "n";
             keys = "s";
           }
-              { mode = "n"; keys = "<C-w>"; }
-              { mode = "n"; keys = "g"; }
-              { mode = "n"; keys = "["; }
-              { mode = "n"; keys = "]"; }
-          #     { mode = [ "n" "x" ]; keys = "m"; }
-          #     { mode = [ "n" "x" ]; keys = "c"; }
-          #     { mode = [ "n" "x" ]; keys = "d"; }
-          #     { mode = [ "n" "x" ]; keys = "y"; }
-          #     { mode = [ "n" "x" ]; keys = "v"; }
-          #     { mode = "n"; keys = "\\"; }
-          #     { mode = "n"; keys = "\""; }
-
+          {
+            mode = "n";
+            keys = "<C-w>";
+          }
+          {
+            mode = "n";
+            keys = "g";
+          }
+          {
+            mode = "n";
+            keys = "[";
+          }
+          {
+            mode = "n";
+            keys = "]";
+          }
         ];
-        # clues = [
-        # { mode = "n"; keys = "<Leader>G"; desc = "Debugger"; }
-        #     { mode = "n"; keys = "<Leader>f"; desc = "+find"; }
-        #     { mode = "n"; keys = "<Leader>."; desc = "Find files (buffer dir)"; }
-        #     # { mode = "n"; keys = "m"; desc = "+surround/match"; }
-        #     { mode = "n"; keys = "mm"; desc = "Jump to matching bracket"; }
-        #     { mode = "x"; keys = "mm"; desc = "Jump to matching bracket"; }
-        #     # { mode = "n"; keys = "ma"; desc = "Surround add"; }
-        #     # { mode = "n"; keys = "md"; desc = "Surround delete"; }
-        #     # { mode = "n"; keys = "mf"; desc = "Surround find right"; }
-        #     # { mode = "n"; keys = "mF"; desc = "Surround find left"; }
-        #     # { mode = "n"; keys = "mh"; desc = "Surround highlight"; }
-        #     # { mode = "n"; keys = "mr"; desc = "Surround replace"; }
-        #     # { mode = "n"; keys = "mn"; desc = "Surround update n_lines"; }
-        #     # { mode = "x"; keys = "ma"; desc = "Surround add"; }
-        #     # Text objects — inner
-        #     { mode = "n"; keys = "ciw"; desc = "Change inner word"; }
-        #     { mode = "n"; keys = "diw"; desc = "Delete inner word"; }
-        #     { mode = "n"; keys = "yiw"; desc = "Yank inner word"; }
-        #     { mode = "n"; keys = "viw"; desc = "Select inner word"; }
-        #     { mode = "n"; keys = "ci\""; desc = "Change inside \"\""; }
-        #     { mode = "n"; keys = "di\""; desc = "Delete inside \"\""; }
-        #     { mode = "n"; keys = "yi\""; desc = "Yank inside \"\""; }
-        #     { mode = "n"; keys = "vi\""; desc = "Select inside \"\""; }
-        #     { mode = "n"; keys = "ci'"; desc = "Change inside ''"; }
-        #     { mode = "n"; keys = "di'"; desc = "Delete inside ''"; }
-        #     { mode = "n"; keys = "yi'"; desc = "Yank inside ''"; }
-        #     { mode = "n"; keys = "vi'"; desc = "Select inside ''"; }
-        #     { mode = "n"; keys = "ci("; desc = "Change inside ()"; }
-        #     { mode = "n"; keys = "di("; desc = "Delete inside ()"; }
-        #     { mode = "n"; keys = "yi("; desc = "Yank inside ()"; }
-        #     { mode = "n"; keys = "vi("; desc = "Select inside ()"; }
-        #     { mode = "n"; keys = "ci{"; desc = "Change inside {}"; }
-        #     { mode = "n"; keys = "di{"; desc = "Delete inside {}"; }
-        #     { mode = "n"; keys = "yi{"; desc = "Yank inside {}"; }
-        #     { mode = "n"; keys = "vi{"; desc = "Select inside {}"; }
-        #     { mode = "n"; keys = "ci["; desc = "Change inside []"; }
-        #     { mode = "n"; keys = "di["; desc = "Delete inside []"; }
-        #     { mode = "n"; keys = "yi["; desc = "Yank inside []"; }
-        #     { mode = "n"; keys = "vi["; desc = "Select inside []"; }
-        #     { mode = "n"; keys = "cit"; desc = "Change inside tag"; }
-        #     { mode = "n"; keys = "dit"; desc = "Delete inside tag"; }
-        #     { mode = "n"; keys = "yit"; desc = "Yank inside tag"; }
-        #     { mode = "n"; keys = "vit"; desc = "Select inside tag"; }
-        #     { mode = "n"; keys = "cis"; desc = "Change inner sentence"; }
-        #     { mode = "n"; keys = "cip"; desc = "Change inner paragraph"; }
-        #     { mode = "n"; keys = "vip"; desc = "Select inner paragraph"; }
-        # ];
+        clues = [
+          {
+            mode = "n";
+            keys = "<C-w>w";
+            desc = "Goto next window";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>s";
+            desc = "Horizontal bottom split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>v";
+            desc = "Vertical right split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>q";
+            desc = "Close window";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>o";
+            desc = "Close windows except curretn";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>h";
+            desc = "Jump to left split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>j";
+            desc = "Jump to split below";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>k";
+            desc = "Jump to split above";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>l";
+            desc = "Jump to right split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>L";
+            desc = "Swap with right split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>K";
+            desc = "Swap with split above";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>H";
+            desc = "Swap with left split";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>J";
+            desc = "Swap with split below";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>n";
+            desc = "New split scratch buffer";
+          }
+          {
+            mode = "n";
+            keys = "<C-w>c";
+            desc = "Close the current buffer";
+          }
+        ];
       };
       diff = { };
       # Appearance

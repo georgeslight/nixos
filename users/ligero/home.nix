@@ -1,9 +1,7 @@
 {
-  config,
   lib,
   pkgs,
   pkgs-unstable,
-  inputs,
   osConfig,
   ...
 }:

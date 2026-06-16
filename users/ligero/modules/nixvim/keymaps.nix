@@ -245,6 +245,13 @@
           remap = true;
         };
       }
+      # ────────── <C-w> ──────────
+      {
+        key = "<C-w>c";
+        action = ":bd<CR>";
+        mode = "n";
+        options.desc = "Close the current buffer";
+      }
     ];
   };
 }
