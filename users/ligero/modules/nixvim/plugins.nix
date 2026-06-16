@@ -8,9 +8,6 @@
     ./modules/plugins/treesitter.nix
     ./modules/plugins/formatting.nix
     # ./modules/plugins/dap.nix
-    # ./modules/plugins/multicursors.nix
-    # ./modules/plugins/neotree.nix
-    # ./modules/plugins/telescope.nix
 
   ];
 
@@ -21,10 +18,10 @@
       package = pkgs.vimPlugins.yazi-nvim;
     };
     lazygit.enable = true;
-    # markview = {
-    #   enable = true;
-    #   settings.preview.enable = false;
-    # };
+    markview = {
+      enable = true;
+      settings.preview.enable = false;
+    };
   };
 
   programs.nixvim.colorschemes.tokyonight = {
