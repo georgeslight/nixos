@@ -20,7 +20,7 @@
       # { key = "<leader>e"; action = ""; mode = "n"; options.desc = "Open file explorer in workspace root"; }
       {
         key = "<leader>.";
-        action = "<cmd>lua MiniPick.builtin.files({ source = { cwd = vim.fn.expand('%:p:h') } })<cr>";
+        action = "<cmd>lua MiniExtra.pickers.explorer({ cwd = vim.fn.expand('%:p:h') })<cr>";
         mode = "n";
         options.desc = "Open file explorer at current buffer's directory";
       }
@@ -217,15 +217,15 @@
         mode = "x";
         options.desc = "Paste over selection without losing yanked text";
       } # replaces selected text WITHOUT losing what you yanked
-      {
-        key = "<leader>d";
-        action = "\"_d";
-        mode = [
-          "n"
-          "v"
-        ];
-        options.desc = "Delete without yanking";
-      }
+      # {
+      #   key = "<leader>d";
+      #   action = "\"_d";
+      #   mode = [
+      #     "n"
+      #     "v"
+      #   ];
+      #   options.desc = "Delete without yanking";
+      # }
       # ────────── move selection up/down──────────
       {
         key = "J";
