@@ -4,7 +4,6 @@
   imports = [
     ./modules/plugins/mini.nix
     ./modules/plugins/lsp.nix
-    ./modules/plugins/java.nix
     ./modules/plugins/treesitter.nix
     ./modules/plugins/formatting.nix
     # ./modules/plugins/dap.nix
