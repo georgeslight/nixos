@@ -16,7 +16,7 @@
 
     # Wrapping
     wrap = false;
-    # linebreak = true;
+    linebreak = true;
     # breakindent = true; # managed by mini.basics
 
     # Scroll
@@ -54,7 +54,7 @@
     # foldtext = "";
 
     # Search
-    # hlsearch = true;
+    hlsearch = true;
     # ignorecase = true; # managed by mini.basics
     # smartcase = true; # managed by mini.basics
     # incsearch = true; # managed by mini.basics
