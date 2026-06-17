@@ -6,10 +6,13 @@
     ./plugins.nix
   ];
 
-    home.packages = [
-        # lps
-        pkgs.htmx-lsp
-    ];
+  programs.nixvim = {
+    enable = true;
+    vimAlias = true;
+  };
 
-  programs.nixvim.enable = true;
+  home.packages = [
+    # lps
+    pkgs.htmx-lsp
+  ];
 }
