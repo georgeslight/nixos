@@ -5,7 +5,13 @@
     mockDevIcons = true; # Whether to tell mini.icons to emulate nvim-web-devicons for plugins that don’t natively support it.
     modules = {
       # Text editing
-      # ai = { };
+      ai = {
+        n_lines = 500;
+        custom_textobjects = {
+          f.__raw = "require('mini.ai').gen_spec.treesitter({ a = '@function.outer', i = '@function.inner' })";
+          a.__raw = "require('mini.ai').gen_spec.treesitter({ a = '@parameter.outer', i = '@parameter.inner' })";
+        };
+      };
       align = { };
       comment = { };
       move = { };
@@ -21,7 +27,9 @@
       };
       # Workflow
       basics = { };
-      bracketed = { };
+      bracketed = {
+        file.suffix = ""; # disabled — ]f/[f reserved for function navigation
+      };
       # bufremove = { };
       jump = { };
       jump2d = {
@@ -148,7 +156,6 @@
       diff = { };
       # Appearance
       # animate = { };
-      files = { };
       colors = { };
       hipatterns = { };
       icons = { };

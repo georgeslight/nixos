@@ -370,6 +370,31 @@
       action = "<cmd>nohlsearch<CR>";
       mode = "n";
     }
+    # ────────── goto next/prev function / parameter ──────────
+    {
+      key = "]f";
+      action.__raw = "function() MiniAi.move_cursor('left', 'a', 'f', { search_method = 'next' }) end";
+      mode = [ "n" "x" ];
+      options.desc = "Next function";
+    }
+    {
+      key = "[f";
+      action.__raw = "function() MiniAi.move_cursor('left', 'a', 'f', { search_method = 'prev' }) end";
+      mode = [ "n" "x" ];
+      options.desc = "Prev function";
+    }
+    {
+      key = "]a";
+      action.__raw = "function() MiniAi.move_cursor('left', 'i', 'a', { search_method = 'next' }) end";
+      mode = [ "n" "x" ];
+      options.desc = "Next parameter";
+    }
+    {
+      key = "[a";
+      action.__raw = "function() MiniAi.move_cursor('left', 'i', 'a', { search_method = 'prev' }) end";
+      mode = [ "n" "x" ];
+      options.desc = "Prev parameter";
+    }
 
   ];
   #   -- lsp keymaps

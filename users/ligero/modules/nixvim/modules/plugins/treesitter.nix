@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 {
   programs.nixvim.plugins = {
     treesitter = {
@@ -26,6 +26,7 @@
       };
     };
     treesitter-context.enable = true;
+    treesitter-textobjects.enable = true;
     ts-autotag.enable = true;
   };
 }
