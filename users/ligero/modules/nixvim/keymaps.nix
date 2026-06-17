@@ -2,6 +2,13 @@
 {
   programs.nixvim = {
     globals.maplocalleader = "  ";
+    # ────────── minin.files ──────────
+    {
+      key = "<leader>e";
+      action = "<cmd>lua MiniFiles.open()<cr>";
+      mode = "n";
+      options.desc = "yazi";
+    }
 
     keymaps = [
       # ────────── space ──────────

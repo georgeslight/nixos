@@ -148,6 +148,7 @@
       diff = { };
       # Appearance
       # animate = { };
+      files = { };
       colors = { };
       hipatterns = { };
       icons = { };
