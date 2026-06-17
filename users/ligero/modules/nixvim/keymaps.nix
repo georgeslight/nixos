@@ -1,14 +1,12 @@
 { ... }:
 {
   programs.nixvim.keymaps = [
-    # disable space in n/v (leader is space)
+    # normal mode escape
     {
-      key = "<Space>";
-      action = "<Nop>";
-      mode = [
-        "n"
-        "v"
-      ];
+      key = "jk";
+      action = "<Esc>";
+      mode = "i";
+      options.silent = true;
     }
     # ────────── space ──────────
     {
@@ -16,13 +14,6 @@
       action = "<cmd>Pick files<cr>";
       mode = "n";
       options.desc = "Open file picker";
-    }
-    # normal mode escape
-    {
-      key = "jk";
-      action = "<Esc>";
-      mode = "i";
-      options.silent = true;
     }
     #   # mini.pick
     #   { key = "<leader>f"; action.__raw = "function() require('mini.pick').builtin.files() end";     mode = "n"; }
@@ -127,7 +118,7 @@
       options.desc = "Select symbol references";
     }
     {
-      key = "grr";
+      key = "gr";
       action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'references' })<cr>";
       mode = "n";
       options.desc = "Select symbol references";
@@ -349,15 +340,6 @@
       ];
       options.desc = "Join lines without moving cursor";
     }
-    # ────────── join lines ──────────
-    {
-      key = "<leader>s";
-      action = ":%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left>";
-      mode = [
-        "n"
-      ];
-      options.desc = "Replace word under cursor globaly";
-    }
     # comment toggle (mini.comment)
     {
       key = "<C-c>";
@@ -371,7 +353,6 @@
       mode = "v";
       options.remap = true;
     }
-
     # buffer navigation
     {
       key = "gn";
@@ -383,7 +364,6 @@
       action = "<cmd>bprevious<CR>";
       mode = "n";
     }
-
     # clear search highlight
     {
       key = "<Esc>";
@@ -392,38 +372,6 @@
     }
 
   ];
-  # };
-  #   # yazi
-  #   { key = "<leader>y"; action = "<cmd>Yazi<CR>"; mode = [ "n" "v" ]; options.desc = "Yazi"; }
-  # ];
-
-  # programs.nixvim.extraConfigLua = ''
-  #   -- terminal toggle
-  #   local term_buf = nil
-  #   local term_win = nil
-
-  #   vim.keymap.set('n', '<C-w>n', function()
-  #     if term_win and vim.api.nvim_win_is_valid(term_win) then
-  #       vim.api.nvim_win_close(term_win, true)
-  #       term_win = nil
-  #       return
-  #     end
-
-  #     vim.cmd('split')
-  #     vim.cmd('resize 10')
-
-  #     if term_buf and vim.api.nvim_buf_is_valid(term_buf) then
-  #       vim.api.nvim_win_set_buf(0, term_buf)
-  #     else
-  #       vim.cmd('terminal')
-  #       term_buf = vim.api.nvim_get_current_buf()
-  #     end
-
-  #     term_win = vim.api.nvim_get_current_win()
-  #   end)
-
-  #   vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { silent = true })
-
   #   -- lsp keymaps
   #   vim.api.nvim_create_autocmd('LspAttach', {
   #     callback = function(args)
@@ -439,6 +387,4 @@
   #       vim.keymap.set('n', '<leader>k',   vim.lsp.buf.signature_help,  opts)
   #     end,
   #   })
-
-  # '';
 }
