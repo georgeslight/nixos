@@ -21,6 +21,7 @@
       enable = true;
       settings.preview.enable = false;
     };
+    trouble.enable = true;
   };
 
   programs.nixvim.colorschemes.tokyonight = {
