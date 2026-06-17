@@ -154,6 +154,7 @@
         ];
       };
       diff = { };
+      files = { };
       # Appearance
       # animate = { };
       colors = { };

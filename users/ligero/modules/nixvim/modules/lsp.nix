@@ -3,6 +3,13 @@
   programs.nixvim.plugins.lsp = {
       enable = true;
       inlayHints = true;
+      onAttach = ''
+        vim.schedule(function()
+          for _, key in ipairs({ 'grr', 'grn', 'gra', 'gri', 'grt', 'grx' }) do
+            pcall(vim.keymap.del, 'n', key)
+          end
+        end)
+      '';
       servers = {
         gopls.enable = true;
         html.enable = true;
