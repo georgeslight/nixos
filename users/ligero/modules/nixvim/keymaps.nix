@@ -28,7 +28,7 @@
     { key = "gd";         action = "<cmd>lua vim.lsp.buf.definition()<cr>";                                    mode = "n"; options.desc = "Go to definition"; }
     { key = "gD";         action = "<cmd>lua vim.lsp.buf.declaration()<cr>";                                   mode = "n"; options.desc = "Go to declaration"; }
     { key = "gi";         action = "<cmd>lua vim.lsp.buf.implementation()<cr>";                                mode = "n"; options.desc = "Go to implementation"; }
-    { key = "gt";         action = "<cmd>lua vim.lsp.buf.type_definition()<cr>";                               mode = "n"; options.desc = "Go to type definition"; }
+    { key = "gt";         action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'type_definition' })<cr>";       mode = "n"; options.desc = "Go to type definition"; }
     { key = "gr";         action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'references' })<cr>";             mode = "n"; options.desc = "References"; options.nowait = true; }
 
     # ────────── goto (motion) ──────────
