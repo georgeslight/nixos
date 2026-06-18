@@ -21,7 +21,7 @@
     { key = "<leader>.";  action = "<cmd>lua MiniExtra.pickers.explorer({ cwd = vim.fn.expand('%:p:h') })<cr>"; mode = "n"; options.desc = "Explorer (buffer dir)"; }
 
     # ────────── lsp ──────────
-    { key = "K";          action = "<cmd>lua vim.lsp.buf.hover()<cr>";                                         mode = "n"; options.desc = "Hover docs"; }
+    { key = "<leader>k";          action = "<cmd>lua vim.lsp.buf.hover()<cr>";                                         mode = "n"; options.desc = "Hover docs"; }
     { key = "<leader>K";  action = "<cmd>lua vim.lsp.buf.signature_help()<cr>";                                mode = "n"; options.desc = "Signature help"; }
     { key = "<leader>rn"; action = "<cmd>lua vim.lsp.buf.rename()<cr>";                                        mode = "n"; options.desc = "Rename symbol"; }
     { key = "<leader>ca"; action = "<cmd>lua vim.lsp.buf.code_action()<cr>";                                   mode = "n"; options.desc = "Code action"; }
