@@ -6,12 +6,14 @@
       default_format_opts.lsp_format = "fallback";
       formatters_by_ft = {
         markdown = [ "deno_fmt" ];
+        yaml = [ "yamlfmt" ];
       };
     };
   };
 
   programs.nixvim.extraPackages = with pkgs; [
     deno
+    yamlfmt
   ];
 
   programs.nixvim.userCommands.Fmt = {
