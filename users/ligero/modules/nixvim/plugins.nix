@@ -16,12 +16,14 @@
       enable = true;
       package = pkgs.vimPlugins.yazi-nvim;
     };
-    lazygit.enable = true;
     markview = {
       enable = true;
       settings.preview.enable = false;
     };
     trouble.enable = true;
+    # Git
+    lazygit.enable = true;
+    neogit.enable = true;
   };
 
   programs.nixvim.colorschemes.tokyonight = {

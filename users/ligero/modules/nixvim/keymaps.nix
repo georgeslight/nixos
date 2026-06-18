@@ -16,7 +16,7 @@
     { key = "<leader>S";  action = "<cmd>lua MiniExtra.pickers.lsp({ scope = 'workspace_symbol' })<cr>";       mode = "n"; options.desc = "Workspace symbols"; }
     { key = "<leader>d";  action = "<cmd>lua MiniExtra.pickers.diagnostic({ scope = 'current' })<cr>";         mode = "n"; options.desc = "Diagnostics"; }
     { key = "<leader>D";  action = "<cmd>lua MiniExtra.pickers.diagnostic()<cr>";                              mode = "n"; options.desc = "Workspace diagnostics"; }
-    { key = "<leader>g";  action = "<cmd>lua MiniExtra.pickers.git_hunks()<cr>";                               mode = "n"; options.desc = "Git hunks"; }
+    # { key = "<leader>g";  action = "<cmd>lua MiniExtra.pickers.git_hunks()<cr>";                               mode = "n"; options.desc = "Git hunks"; }
     { key = "<leader>?";  action = "<cmd>lua MiniExtra.pickers.commands()<cr>";                                mode = "n"; options.desc = "Commands"; }
     { key = "<leader>.";  action = "<cmd>lua MiniExtra.pickers.explorer({ cwd = vim.fn.expand('%:p:h') })<cr>"; mode = "n"; options.desc = "Explorer (buffer dir)"; }
 
@@ -74,6 +74,7 @@
     { key = "<leader>e"; action = "<cmd>lua MiniFiles.open()<cr>"; mode = "n"; options.desc = "File explorer"; }
     { key = "<leader>y"; action = "<cmd>Yazi<cr>";                 mode = "n"; options.desc = "Yazi"; }
     { key = "<C-g>";     action = "<cmd>LazyGit<cr>";              mode = "n"; options.desc = "Lazygit"; }
+    { key = "<leader>g";     action = "<cmd>Neogit<cr>";               mode = "n"; options.desc = "Neogit"; }
 
   ];
 }
