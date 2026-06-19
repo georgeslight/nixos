@@ -18,15 +18,36 @@
       pairs = { };
       snippets = {
         snippets = [
-          { prefix = "err";      body = "if err != nil {\n\treturn err\n}";                                                 desc = "Error check and return"; }
-          { prefix = "errf";     body = "if err != nil {\n\treturn fmt.Errorf(\"\${1:context}: %w\", err)\n}";              desc = "Error check with formatted wrap"; }
-          { prefix = "errcheck"; body = "if err != nil {\n\treturn nil, err\n}";                                            desc = "Error check for functions with return values"; }
+          {
+            prefix = "err";
+            body = "if err != nil {\n\treturn err\n}";
+            desc = "Error check and return";
+          }
+          {
+            prefix = "errf";
+            body = "if err != nil {\n\treturn fmt.Errorf(\"\${1:context}: %w\", err)\n}";
+            desc = "Error check with formatted wrap";
+          }
+          {
+            prefix = "errcheck";
+            body = "if err != nil {\n\treturn nil, err\n}";
+            desc = "Error check for functions with return values";
+          }
         ];
       };
       surround = {
       };
       # Workflow
-      basics = { };
+      basics = {
+        options = {
+          basic = true;
+          extra_ui = false;
+          win_borders = "default";
+        };
+        mappings.basic = true;
+        mappings.option_toggle_prefix = "\\";
+        autocommands.basic = true;
+      };
       bracketed = {
         file.suffix = ""; # disabled — ]f/[f reserved for function navigation
       };
@@ -36,7 +57,15 @@
         view.n_steps_ahead = 1;
         mappings.start_jumping = "";
       };
-      completion = { };
+      completion = {
+        lsp_completion = {
+          # mini.snippets session_is_valid doesn't check column bounds; when
+          # completion modifies the buffer mid-session end_col goes OOB →
+          # nvim_buf_get_text crashes. Route LSP snippets through vim.snippet
+          # instead. Manual snippets (err/errf/errcheck via <Tab>) are unaffected.
+          snippet_insert.__raw = "function(s) vim.snippet.expand(s) end";
+        };
+      };
       extra = { };
       pick = {
         mappings = {

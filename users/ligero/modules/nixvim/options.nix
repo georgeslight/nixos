@@ -9,7 +9,7 @@
   programs.nixvim.opts = {
     # Line numbers
     # number = true; # managed by mini.basics
-    # relativenumber = true; # managed by mini.basics
+    relativenumber = true;
     # numberwidth = 2;
     # signcolumn = "yes"; # managed by mini.basics
     colorcolumn = "0";
