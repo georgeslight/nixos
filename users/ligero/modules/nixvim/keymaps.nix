@@ -58,6 +58,7 @@
     { key = "<C-Down>";  action = "2<C-w>-"; mode = "n"; options.silent = true; }
     { key = "<C-w>c";    action = ":bd<CR>";  mode = "n"; options.desc = "Close buffer"; }
     { key = "<C-w>p"; action = "<cmd>Markview splitToggle<CR>"; mode = "n"; options.desc = "Split vertical a markdown preview of current buffer"; }
+    { key = "<C-w>d"; action.__raw = "function() MiniDiff.toggle_overlay() end"; mode = "n"; options.desc = "Toggle diff overlay"; }
 
     # ────────── editing ──────────
     { key = "p";    action = "\"_dP";    mode = "x";         options.desc = "Paste without losing yank"; }

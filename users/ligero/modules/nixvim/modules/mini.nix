@@ -180,6 +180,11 @@
             keys = "<C-w>c";
             desc = "Close the current buffer";
           }
+          {
+            mode = "n";
+            keys = "<C-w>d";
+            desc = "Toggle diff overlay";
+          }
         ];
       };
       diff = { };
