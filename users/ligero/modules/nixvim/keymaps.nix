@@ -3,7 +3,8 @@
   programs.nixvim.keymaps = [
 
     # ────────── escape ──────────
-    { key = "jk"; action = "<Esc>"; mode = "i"; options.silent = true; }
+    { key = "jk";    action = "<Esc>";        mode = "i"; options.silent = true; }
+    { key = "<Esc>"; action = "<C-\\><C-n>"; mode = "t"; options.silent = true; }
 
     # ────────── picker ──────────
     { key = "<leader>f";  action = "<cmd>Pick files<cr>";                                                      mode = "n"; options.desc = "Files"; }
@@ -52,6 +53,10 @@
     { key = "<C-l>";     action = "<C-w>l"; mode = "n"; options.silent = true; }
     { key = "<C-j>";     action = "<C-w>j"; mode = "n"; options.silent = true; }
     { key = "<C-k>";     action = "<C-w>k"; mode = "n"; options.silent = true; }
+    { key = "<C-h>"; action = "<C-\\><C-n><C-w>h"; mode = "t"; options.silent = true; }
+    { key = "<C-l>"; action = "<C-\\><C-n><C-w>l"; mode = "t"; options.silent = true; }
+    { key = "<C-j>"; action = "<C-\\><C-n><C-w>j"; mode = "t"; options.silent = true; }
+    { key = "<C-k>"; action = "<C-\\><C-n><C-w>k"; mode = "t"; options.silent = true; }
     { key = "<C-Right>"; action = "5<C-w>>"; mode = "n"; options.silent = true; }
     { key = "<C-Left>";  action = "5<C-w><"; mode = "n"; options.silent = true; }
     { key = "<C-Up>";    action = "2<C-w>+"; mode = "n"; options.silent = true; }
@@ -59,6 +64,7 @@
     { key = "<C-w>c";    action = ":bd<CR>";  mode = "n"; options.desc = "Close buffer"; }
     { key = "<C-w>p"; action = "<cmd>Markview splitToggle<CR>"; mode = "n"; options.desc = "Split vertical a markdown preview of current buffer"; }
     { key = "<C-w>d"; action.__raw = "function() MiniDiff.toggle_overlay() end"; mode = "n"; options.desc = "Toggle diff overlay"; }
+    { key = "<C-w>t"; action.__raw = "function() vim.cmd(math.floor(vim.o.columns / 3) .. 'vsplit | terminal') end"; mode = "n"; options.desc = "Terminal (cwd)"; }
 
     # ────────── editing ──────────
     { key = "p";    action = "\"_dP";    mode = "x";         options.desc = "Paste without losing yank"; }
@@ -76,6 +82,5 @@
     { key = "<leader>y"; action = "<cmd>Yazi<cr>";                 mode = "n"; options.desc = "Yazi"; }
     { key = "<C-g>";     action = "<cmd>LazyGit<cr>";              mode = "n"; options.desc = "Lazygit"; }
     { key = "<leader>g";     action = "<cmd>Neogit<cr>";               mode = "n"; options.desc = "Neogit"; }
-
   ];
 }
