@@ -19,6 +19,7 @@
         gitignore
         nix
         go
+        templ
       ];
       settings = {
         highlight.enable = true;
