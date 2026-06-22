@@ -48,7 +48,7 @@
       ls = "eza --long --color=always --icons=always";
       cat = "bat --paging=never";
       cd = "z";
-      ld = "lazydocker";
+      # ld = "lazydocker";
       lg = "lazygit";
       TODO = "rg -p TODO | bat";
       ihx = "hx $(fzf --preview='bat --color=always {}')";

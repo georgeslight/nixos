@@ -33,6 +33,7 @@
         yamlls.enable = true;
         bashls.enable = true;
         jsonls.enable = true;
+        jdtls.enable = true;
       };
   };
 }

@@ -82,7 +82,9 @@
     extraGroups = [
       "wheel"
       "docker"
-    ]; # sudo + docker permissions
+      "podman"
+    ]; # sudo + docker/podman permissions
+    linger = true;
     shell = pkgs.zsh;
   };
 

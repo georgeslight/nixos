@@ -92,7 +92,7 @@ in
     # Dev
     yaak
     # lazygit
-    lazydocker
+    # lazydocker
     tig
     pkgs-unstable.go
     # pkgs-unstable.claude-code

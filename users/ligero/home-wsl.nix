@@ -6,6 +6,10 @@
   ...
 }:
 
+let
+  d4s = pkgs.callPackage ./modules/d4s.nix {};
+in
+
 {
   imports = [
     ./modules/zsh.nix
@@ -29,13 +33,15 @@
   home.stateVersion = "25.05";
 
   home.packages = with pkgs; [
+    d4s
+
     # Clipboard bridge: wrap Windows tools as wl-copy/wl-paste so neovim's
     # unnamedplus register works identically to Hyprland without wl-clipboard
-    (writeShellScriptBin "wl-copy" ''exec clip.exe'')
+    (writeShellScriptBin "wl-copy" "exec clip.exe")
     (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
 
     # lazygit    # Simple terminal UI for git commands
-    lazydocker # Simple terminal UI for both docker and docker-compose
+    # lazydocker # Simple terminal UI for both docker and docker-compose
     fd # Simple, fast and user-friendly alternative to find
     # k9s # Kubernetes CLI To Manage Your Clusters In Style
     qemu # Generic and open source machine emulator and virtualizer
@@ -58,6 +64,7 @@
   home.sessionVariables = {
     EDITOR = "hx";
     JAVA_HOME = "${pkgs.temurin-bin-21}/lib/openjdk";
+    DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
   };
 
   programs.home-manager.enable = true;

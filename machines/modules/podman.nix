@@ -13,7 +13,7 @@
   environment.systemPackages = with pkgs; [
     dive
     podman-tui
-    lazydocker
+    # lazydocker
     docker-compose
     podman-compose
   ];
