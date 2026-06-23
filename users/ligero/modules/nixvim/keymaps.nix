@@ -66,6 +66,10 @@
     { key = "<C-w>d"; action.__raw = "function() MiniDiff.toggle_overlay() end"; mode = "n"; options.desc = "Toggle diff overlay"; }
     { key = "<C-w>t"; action.__raw = "function() vim.cmd(math.floor(vim.o.columns / 3) .. 'vsplit | terminal') end"; mode = "n"; options.desc = "Terminal (cwd)"; }
 
+    # ────────── undo/redo (helix-style) ──────────
+    { key = "u"; action = "<cmd>undo<cr>"; mode = "n"; options = { desc = "Undo"; noremap = true; silent = true; }; }
+    { key = "U"; action = "<cmd>redo<cr>"; mode = "n"; options = { desc = "Redo"; noremap = true; silent = true; }; }
+
     # ────────── editing ──────────
     { key = "p";         action = "\"_dP";         mode = "x"; options.desc = "Paste without losing yank"; }
     { key = "<leader>p"; action = "\"_diw\"0P";    mode = "n"; options.desc = "Paste replace word"; }
