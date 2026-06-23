@@ -67,7 +67,8 @@
     { key = "<C-w>t"; action.__raw = "function() vim.cmd(math.floor(vim.o.columns / 3) .. 'vsplit | terminal') end"; mode = "n"; options.desc = "Terminal (cwd)"; }
 
     # ────────── editing ──────────
-    { key = "p";    action = "\"_dP";    mode = "x";         options.desc = "Paste without losing yank"; }
+    { key = "p";         action = "\"_dP";         mode = "x"; options.desc = "Paste without losing yank"; }
+    { key = "<leader>p"; action = "\"_diw\"0P";    mode = "n"; options.desc = "Paste replace word"; }
     { key = "J";    action = ":m '>+1<CR>gv=gv"; mode = "v"; options = { desc = "Move selection down"; remap = true; }; }
     { key = "K";    action = ":m '<-2<CR>gv=gv"; mode = "v"; options = { desc = "Move selection up";   remap = true; }; }
     { key = "<";    action = "<gv"; mode = "v"; options.desc = "Unindent"; }
