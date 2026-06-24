@@ -10,7 +10,7 @@
       "$menu" = "rofi -show drun";
       "$files" = "rofi -show recursivebrowser";
       "$fileManager" = "yazi";
-      "$browser" = "librewolf";
+      "$browser" = "firefox";
 
       ################
       # ### MONITORS ###

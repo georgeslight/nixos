@@ -13,7 +13,7 @@
       runtimeInputs = [
         pkgs.rofi
         pkgs.pyprland
-        pkgs.librewolf
+        pkgs.firefox
         pkgs.jq
         pkgs.rofimoji
       ];
@@ -39,7 +39,7 @@
           query=$(rofi -dmenu -p "Search query for NixOS packages:")
           if [ -n "$query" ]; then
             encoded=$(jq -sRr @uri <<< "$query")
-            librewolf "https://search.nixos.org/packages?channel=26.05&include_modular_service_options=1&include_nixos_options=1&query=$encoded"
+            firefox "https://search.nixos.org/packages?channel=26.05&include_modular_service_options=1&include_nixos_options=1&query=$encoded"
           fi
           exit 0
           ;;
@@ -47,7 +47,7 @@
           query=$(rofi -dmenu -p "Search query for MyNixOS:")
           if [ -n "$query" ]; then
             encoded=$(jq -sRr @uri <<< "$query")
-            librewolf "https://mynixos.com/search?q=$encoded"
+            firefox "https://mynixos.com/search?q=$encoded"
           fi
           exit 0
           ;;
