@@ -72,13 +72,14 @@ in
 
     [scratchpads.deepseek]
     animation = "fromTop"
-    command = "${pkgs.firefoxpwa}/share/firefoxpwa/runtime/firefox --class FFPWA-${deepseekSiteUlid} --name FFPWA-${deepseekSiteUlid} --profile ${config.home.homeDirectory}/.local/share/firefoxpwa/profiles/${deepseekProfileUlid} --pwa ${deepseekSiteUlid}"
+    command = "${pkgs-unstable.firefoxpwa}/bin/firefoxpwa site launch ${deepseekSiteUlid}"
     class = "FFPWA-${deepseekSiteUlid}"
     position = "10% 10%"
     size = "80% 80%"
     max_size = "1920px 100%"
     margin = 50
     lazy = true
+    process_tracking = false
 
     [scratchpads.calcure]
     animation = "fromTop"

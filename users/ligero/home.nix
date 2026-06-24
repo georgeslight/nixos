@@ -114,7 +114,7 @@ in
     GOTOOLCHAIN = "local";
     EDITOR = "hx";
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
-    BROWSER = "firefox";
+    BROWSER = "librewolf";
     PDFVIEWER = "okular";
   };
 

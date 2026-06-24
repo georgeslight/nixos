@@ -7,7 +7,7 @@
   imports = [
     ./hardware/hardware-configuration.nix
     ./modules/hyprland.nix
-    ./modules/firefox.nix
+    # ./modules/firefox.nix
     # ./modules/gnome.nix
     # ./modules/forgejo-runner.nix
     ./modules/keyd.nix
