@@ -24,6 +24,7 @@
     # Git
     lazygit.enable = true;
     neogit.enable = true;
+    diffview.enable = true;
   };
 
   programs.nixvim.colorschemes.tokyonight = {

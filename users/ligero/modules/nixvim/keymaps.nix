@@ -87,5 +87,13 @@
     { key = "<leader>y"; action = "<cmd>Yazi<cr>";                 mode = "n"; options.desc = "Yazi"; }
     { key = "<C-g>";     action = "<cmd>LazyGit<cr>";              mode = "n"; options.desc = "Lazygit"; }
     { key = "<leader>g";     action = "<cmd>Neogit<cr>";               mode = "n"; options.desc = "Neogit"; }
+
+    # ────────── diffview ──────────
+    { key = "<leader>Go"; action = "<cmd>DiffviewOpen<cr>";          mode = "n"; options.desc = "Diffview open"; }
+    { key = "<leader>Gq"; action = "<cmd>DiffviewClose<cr>";         mode = "n"; options.desc = "Diffview close"; }
+    { key = "<leader>Gh"; action = "<cmd>DiffviewFileHistory %<cr>"; mode = "n"; options.desc = "File history (current)"; }
+    { key = "<leader>GH"; action = "<cmd>DiffviewFileHistory<cr>";   mode = "n"; options.desc = "File history (all)"; }
+    { key = "<leader>Gt"; action = "<cmd>DiffviewToggleFiles<cr>";   mode = "n"; options.desc = "Toggle file panel"; }
+    { key = "<leader>Gr"; action = "<cmd>DiffviewRefresh<cr>";       mode = "n"; options.desc = "Diffview refresh"; }
   ];
 }
