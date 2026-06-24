@@ -133,6 +133,6 @@
       "sidebar.visibility" = "always-show";
       "sidebar.main.tools" = "history,bookmarks";
     };
-    nativeMessagingHosts.packages = [ pkgs-unstable.firefoxpwa ];
+    nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
   };
 }

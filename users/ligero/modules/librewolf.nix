@@ -4,7 +4,7 @@
   programs.librewolf = {
     enable = true;
     package = pkgs.librewolf;
-    nativeMessagingHosts = [ pkgs-unstable.firefoxpwa ];
+    # nativeMessagingHosts = [ pkgs-unstable.firefoxpwa ];
     settings = {
       "privacy.resistFingerprinting" = false;
       "identity.fxaccounts.enabled" = true;
@@ -12,5 +12,5 @@
     };
   };
 
-  home.packages = [ pkgs-unstable.firefoxpwa ];
+  # home.packages = [ pkgs-unstable.firefoxpwa ];
 }

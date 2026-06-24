@@ -72,7 +72,7 @@ in
 
     [scratchpads.deepseek]
     animation = "fromTop"
-    command = "${pkgs-unstable.firefoxpwa}/share/firefoxpwa/runtime/firefox --class FFPWA-${deepseekSiteUlid} --name FFPWA-${deepseekSiteUlid} --profile ${config.home.homeDirectory}/.local/share/firefoxpwa/profiles/${deepseekProfileUlid} --pwa ${deepseekSiteUlid}"
+    command = "${pkgs.firefoxpwa}/share/firefoxpwa/runtime/firefox --class FFPWA-${deepseekSiteUlid} --name FFPWA-${deepseekSiteUlid} --profile ${config.home.homeDirectory}/.local/share/firefoxpwa/profiles/${deepseekProfileUlid} --pwa ${deepseekSiteUlid}"
     class = "FFPWA-${deepseekSiteUlid}"
     position = "10% 10%"
     size = "80% 80%"
