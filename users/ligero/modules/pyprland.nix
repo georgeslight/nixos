@@ -8,7 +8,6 @@ let
     builtins.filter (p: p.name == "DeepSeek") (builtins.attrValues ffpwaConfig.profiles)
   );
   deepseekSiteUlid = builtins.head deepseekProfile.sites;
-  deepseekProfileUlid = deepseekProfile.ulid;
 in
 {
   home.packages = with pkgs; [ pyprland ];
