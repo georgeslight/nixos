@@ -7,6 +7,7 @@
       formatters_by_ft = {
         markdown = [ "deno_fmt" ];
         yaml = [ "yamlfmt" ];
+        go = [ "goimports" "gofmt" ];
       };
     };
   };
