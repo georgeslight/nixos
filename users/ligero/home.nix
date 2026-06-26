@@ -18,7 +18,6 @@ in
     ./modules/rofi.nix
     ./modules/dunst.nix
     ./modules/gtk.nix
-    # ./modules/crush.nix
     ./modules/ghostty.nix
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
@@ -29,6 +28,7 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
+    ./modules/crush.nix
     ./modules/zed.nix
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
@@ -73,6 +73,9 @@ in
     calcure # calendar
     # pkgs-unstable.logseq # note-taking app
     glow # render markdown on the CLI, with pizzazz
+
+    # TUIs
+    pi-coding-agent
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
