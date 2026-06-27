@@ -11,7 +11,7 @@
     helix.url = "github:helix-editor/helix/master";
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
     # nvf.url = "github:notashelf/nvf";
-    nixvim.url = "github:nix-community/nixvim";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     # devenv.url = "github:cachix/devenv/latest";
   };
 
