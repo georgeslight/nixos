@@ -33,6 +33,7 @@ in
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
     ./modules/nixvim/default.nix
+    # ./modules/emacs.nix
     # ./modules/lazysql.nix
     # ./modules/lazyvim.nix
     # ./modules/minimax.nix
