@@ -6,7 +6,7 @@
     ./modules/lsp.nix
     ./modules/treesitter.nix
     ./modules/formatting.nix
-    # ./modules/plugins/dap.nix
+    ./modules/dap.nix
 
   ];
 

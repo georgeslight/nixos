@@ -5,7 +5,7 @@
     dap-ui.enable = true;
     dap-go = {
       enable = true;
-      delve.package = pkgs-unstable.delve;
+      settings.delve.path = "${pkgs-unstable.delve}/bin/dlv";
     };
   };
 
@@ -13,21 +13,21 @@
     local dap = require('dap')
 
     local function attach()
-      vim.keymap.set('n', '1', dap.continue,   { desc = 'DAP continue' })
-      vim.keymap.set('n', '2', dap.step_into,  { desc = 'DAP step into' })
-      vim.keymap.set('n', '3', dap.step_over,  { desc = 'DAP step over' })
-      vim.keymap.set('n', '4', dap.step_out,   { desc = 'DAP step out' })
-      vim.keymap.set('n', '5', dap.step_back,  { desc = 'DAP step back' })
-      vim.keymap.set('n', '6', dap.restart,    { desc = 'DAP restart' })
-      vim.keymap.set('n', '7', dap.terminate,  { desc = 'DAP terminate' })
-      vim.keymap.set('n', '8', dap.disconnect, { desc = 'DAP disconnect' })
+      vim.keymap.set('n', 'c', dap.continue,   { desc = 'DAP continue' })
+      vim.keymap.set('n', 'i', dap.step_into,  { desc = 'DAP step into' })
+      vim.keymap.set('n', 'o', dap.step_over,  { desc = 'DAP step over' })
+      vim.keymap.set('n', 'u', dap.step_out,   { desc = 'DAP step out' })
+      vim.keymap.set('n', 'b', dap.step_back,  { desc = 'DAP step back' })
+      vim.keymap.set('n', 'r', dap.restart,    { desc = 'DAP restart' })
+      vim.keymap.set('n', 't', dap.terminate,  { desc = 'DAP terminate' })
+      vim.keymap.set('n', 'd', dap.disconnect, { desc = 'DAP disconnect' })
     end
 
-    local function detach()
-      for _, k in ipairs({ '1', '2', '3', '4', '5', '6', '7', '8' }) do
-        pcall(vim.keymap.del, 'n', k)
-      end
-    end
+    -- local function detach()
+    --   for _, k in ipairs({ '1', '2', '3', '4', '5', '6', '7', '8' }) do
+    --     pcall(vim.keymap.del, 'n', k)
+    --   end
+    -- end
 
     local dapui = require('dapui')
     dap.listeners.after.event_initialized['dapui_open']       = function() dapui.open() end

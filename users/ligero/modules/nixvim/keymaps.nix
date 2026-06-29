@@ -95,5 +95,19 @@
     { key = "<leader>GH"; action = "<cmd>DiffviewFileHistory<cr>";   mode = "n"; options.desc = "File history (all)"; }
     { key = "<leader>Gt"; action = "<cmd>DiffviewToggleFiles<cr>";   mode = "n"; options.desc = "Toggle file panel"; }
     { key = "<leader>Gr"; action = "<cmd>DiffviewRefresh<cr>";       mode = "n"; options.desc = "Diffview refresh"; }
+
+    # ────────── dap ──────────
+    { key = "<leader>@c"; action.__raw = "function() require('dap').continue() end";                                                          mode = "n"; options.desc = "DAP continue/start"; }
+    { key = "<leader>@b"; action.__raw = "function() require('dap').toggle_breakpoint() end";                                                mode = "n"; options.desc = "DAP toggle breakpoint"; }
+    { key = "<leader>@B"; action.__raw = "function() require('dap').set_breakpoint(vim.fn.input('Breakpoint condition: ')) end";             mode = "n"; options.desc = "DAP conditional breakpoint"; }
+    { key = "<leader>@o"; action.__raw = "function() require('dap').step_over() end";                                                        mode = "n"; options.desc = "DAP step over"; }
+    { key = "<leader>@i"; action.__raw = "function() require('dap').step_into() end";                                                        mode = "n"; options.desc = "DAP step into"; }
+    { key = "<leader>@O"; action.__raw = "function() require('dap').step_out() end";                                                         mode = "n"; options.desc = "DAP step out"; }
+    { key = "<leader>@r"; action.__raw = "function() require('dap').restart() end";                                                          mode = "n"; options.desc = "DAP restart"; }
+    { key = "<leader>@t"; action.__raw = "function() require('dap').terminate() end";                                                        mode = "n"; options.desc = "DAP terminate"; }
+    { key = "<leader>@u"; action.__raw = "function() require('dapui').toggle() end";                                                         mode = "n"; options.desc = "DAP UI toggle"; }
+    { key = "<leader>@h"; action.__raw = "function() require('dap.ui.widgets').hover() end";                                                 mode = "n"; options.desc = "DAP hover"; }
+    { key = "<leader>@x"; action.__raw = "function() require('dap').clear_breakpoints() end";                                                mode = "n"; options.desc = "DAP clear breakpoints"; }
+    { key = "<leader>@l"; action.__raw = "function() require('dap').run_last() end";                                                         mode = "n"; options.desc = "DAP run last"; }
   ];
 }
