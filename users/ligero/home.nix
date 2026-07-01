@@ -97,12 +97,9 @@ in
     # lazygit
     # lazydocker
     tig
-    pkgs-unstable.go
     # pkgs-unstable.claude-code
 
     # Learn
-    exercism
-    pkgs-unstable.bootdev-cli
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
