@@ -75,6 +75,7 @@
     "nix-command"
     "flakes"
   ];
+  nix.settings.accept-flake-config = true;
 
   programs.zsh.enable = true;
 
