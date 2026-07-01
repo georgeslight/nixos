@@ -5,7 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
-    helix.url = "github:helix-editor/helix/master";
+    helix-config = {
+      url = "path:./users/ligero/modules/helix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
     # nvf.url = "github:notashelf/nvf";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
@@ -22,6 +25,7 @@
       # nvf,
       nixvim,
       doom-emacs,
+      helix-config,
       ...
     }:
     let
@@ -48,6 +52,7 @@
         # the path to your home.nix.
         modules = [
           doom-emacs.homeModule
+          helix-config.homeManagerModules.default
           ./users/ligero/home.nix
         ];
         # Optionally use extraSpecialArgs
@@ -72,6 +77,7 @@
                   # nvf.homeManagerModules.default
                   nixvim.homeModules.default
                   doom-emacs.homeModule
+                  helix-config.homeManagerModules.default
                 ];
                 users.ligero = import ./users/ligero/home.nix; # Home Manager config
               };
@@ -95,6 +101,7 @@
                   # nvf.homeManagerModules.default
                   nixvim.homeModules.default
                   doom-emacs.homeModule
+                  helix-config.homeManagerModules.default
                 ];
                 users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
               };

@@ -13,7 +13,6 @@ in
 {
   imports = [
     ./modules/zsh.nix
-    ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/rofi.nix
     ./modules/dunst.nix
