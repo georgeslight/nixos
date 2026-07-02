@@ -53,10 +53,19 @@
       };
 
       keys.normal = {
+        # Git
+        # "C-g" = [
+        #   ":write-all"
+        #   ":new"
+        #   ":insert-output lazygit"
+        #   ":buffer-close!"
+        #   ":redraw"
+        #   ":reload-all"
+        # ];
         "C-g" = [
           ":write-all"
           ":new"
-          ":insert-output lazygit"
+          ":insert-output gitu >/dev/tty"
           ":buffer-close!"
           ":redraw"
           ":reload-all"

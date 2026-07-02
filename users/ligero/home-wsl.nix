@@ -54,6 +54,7 @@ in
     go
     exercism
     postgresql
+    gitu
   ];
 
   # Create a symlink from a Windows to WSL home directory

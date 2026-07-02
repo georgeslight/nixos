@@ -76,6 +76,7 @@ in
 
     # TUIs
     pi-coding-agent
+    gitu
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
