@@ -8,6 +8,7 @@
         markdown = [ "deno_fmt" ];
         yaml = [ "yamlfmt" ];
         go = [ "goimports" "gofmt" ];
+        nix = [ "nixfmt" ];
       };
     };
   };
@@ -15,6 +16,7 @@
   programs.nixvim.extraPackages = with pkgs; [
     deno
     yamlfmt
+    nixfmt
   ];
 
   programs.nixvim.userCommands.Fmt = {
