@@ -12,6 +12,7 @@ let
 
   lspPackages = [
     # Go
+    pkgs-unstable.go
     pkgs-unstable.gopls
     pkgs-unstable.delve
     pkgs.gotools
