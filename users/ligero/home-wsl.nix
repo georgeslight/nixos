@@ -14,7 +14,7 @@ in
   imports = [
     ./modules/zsh.nix
     ./modules/zsh-wsl.nix
-    ./modules/helix/helix.nix
+    # ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/lazysql.nix
     # ./modules/ghostty.nix
@@ -54,6 +54,7 @@ in
     go
     exercism
     postgresql
+    gitu
   ];
 
   # Create a symlink from a Windows to WSL home directory

@@ -53,10 +53,19 @@
       };
 
       keys.normal = {
+        # Git
+        # "C-g" = [
+        #   ":write-all"
+        #   ":new"
+        #   ":insert-output lazygit"
+        #   ":buffer-close!"
+        #   ":redraw"
+        #   ":reload-all"
+        # ];
         "C-g" = [
           ":write-all"
           ":new"
-          ":insert-output lazygit"
+          ":insert-output gitu >/dev/tty"
           ":buffer-close!"
           ":redraw"
           ":reload-all"
@@ -70,10 +79,13 @@
         ];
         x = "select_line_below";
         X = "select_line_above";
-
         C-w = {
           c = ":buffer-close";
         };
+        C-l = "jump_view_right";
+        C-h = "jump_view_left";
+        C-j = "jump_view_left";
+        C-k = "jump_view_up";
       };
 
       keys.insert = {
