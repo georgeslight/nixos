@@ -10,7 +10,7 @@
       "$menu" = "rofi -show drun";
       "$files" = "rofi -show recursivebrowser";
       "$fileManager" = "yazi";
-      "$browser" = "firefox";
+      "$browser" = "librewolf";
 
       ################
       # ### MONITORS ###
@@ -385,6 +385,8 @@
         "match:class .*, suppress_event maximize"
         # Fix some dragging issues with XWayland
         "match:class ^$, match:title ^$, match:xwayland true, match:float true, match:fullscreen false, match:pin false, no_focus on"
+        # DeepSeek PWA scratchpad
+        "match:class ^(FFPWA-.*)$, float on"
       ];
 
     };

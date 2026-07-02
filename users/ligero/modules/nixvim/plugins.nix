@@ -6,7 +6,7 @@
     ./modules/lsp.nix
     ./modules/treesitter.nix
     ./modules/formatting.nix
-    # ./modules/plugins/dap.nix
+    ./modules/dap.nix
 
   ];
 
@@ -24,6 +24,7 @@
     # Git
     lazygit.enable = true;
     neogit.enable = true;
+    diffview.enable = true;
   };
 
   programs.nixvim.colorschemes.tokyonight = {

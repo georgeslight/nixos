@@ -13,12 +13,10 @@ in
 {
   imports = [
     ./modules/zsh.nix
-    ./modules/helix/helix.nix
     ./modules/yazi.nix
     ./modules/rofi.nix
     ./modules/dunst.nix
     ./modules/gtk.nix
-    # ./modules/crush.nix
     ./modules/ghostty.nix
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
@@ -29,10 +27,12 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
+    ./modules/crush.nix
     ./modules/zed.nix
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
     ./modules/nixvim/default.nix
+    # ./modules/emacs.nix
     # ./modules/lazysql.nix
     # ./modules/lazyvim.nix
     # ./modules/minimax.nix
@@ -74,6 +74,9 @@ in
     # pkgs-unstable.logseq # note-taking app
     glow # render markdown on the CLI, with pizzazz
 
+    # TUIs
+    pi-coding-agent
+
     # Apps
     # librewolf is managed by modules/librewolf.nix
     # brave
@@ -94,12 +97,9 @@ in
     # lazygit
     # lazydocker
     tig
-    pkgs-unstable.go
     # pkgs-unstable.claude-code
 
     # Learn
-    exercism
-    pkgs-unstable.bootdev-cli
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
@@ -114,7 +114,7 @@ in
     GOTOOLCHAIN = "local";
     EDITOR = "hx";
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
-    BROWSER = "firefox";
+    BROWSER = "librewolf";
     PDFVIEWER = "okular";
   };
 

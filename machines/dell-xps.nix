@@ -7,7 +7,7 @@
   imports = [
     ./hardware/hardware-configuration.nix
     ./modules/hyprland.nix
-    ./modules/firefox.nix
+    # ./modules/firefox.nix
     # ./modules/gnome.nix
     # ./modules/forgejo-runner.nix
     ./modules/keyd.nix
@@ -16,6 +16,7 @@
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.systemd-boot.configurationLimit = 25; # limits clutter in the boot menu and space used by boot entries
   boot.kernelPackages = pkgs.linuxPackages_latest; # use the latest available Linux kernel
 
   networking.hostName = "ligero";
@@ -74,6 +75,7 @@
     "nix-command"
     "flakes"
   ];
+  nix.settings.accept-flake-config = true;
 
   programs.zsh.enable = true;
 
@@ -88,6 +90,13 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
   ];
+
+  # Automatically run the garbage collector weekly and delete all files that are older than 30 days
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

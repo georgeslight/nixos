@@ -1,37 +1,27 @@
 {
-  config,
   pkgs,
   pkgs-unstable,
-  inputs,
+  lib,
+  helix,
   ...
 }:
-{
-  imports = [
-    ./config.nix
-    ./languages.nix
-  ];
+let
+  system = pkgs.stdenv.hostPlatform.system;
 
-  programs.helix = {
-    enable = true;
-    package = inputs.helix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    # package = pkgs-unstable.helix;
-  };
+  helixPkg = helix.packages.${system}.default;
 
-  home.packages = [
+  lspPackages = [
     # Go
-    pkgs.gopls # Language Server
-    pkgs-unstable.delve # Debugger
-    pkgs.gotools # Go development tools (Formatter)
-    pkgs.golangci-lint # Linter (for CLI)
-    # Go Templ
+    pkgs-unstable.gopls
+    pkgs-unstable.delve
+    pkgs.gotools
+    pkgs.golangci-lint
     pkgs.templ
     pkgs.gcc
-
     # Nix
     pkgs.nil
     pkgs.alejandra
     pkgs.nixfmt
-
     # Bash
     pkgs.bash-language-server
     # CSS ESLint HTML JSON MD
@@ -49,40 +39,38 @@
     pkgs.taplo
     # YAML
     pkgs.yaml-language-server
-    # Prettierd
     pkgs.prettierd
     # Docker
     pkgs.docker-compose-language-service
     pkgs.dockerfile-language-server
     # SQL
     pkgs.python313Packages.sqlparse
-
     # Java
     pkgs.jdt-language-server
     pkgs.google-java-format
     pkgs.temurin-bin-21
-    # TODO georges check scooter for project wide search
-
-    # LSP AI
-    # pkgs-unstable.lsp-ai
-    # LSP tool providing custom code snippets and Code Actions for Helix Editor
+    # Helix extras
     pkgs.hx-lsp
   ];
 
-  # # For Remap Caps-Lock to Esc
-  # services.keyd = {
-  #   enable = true;
-  #   package = pkgs.keyd;
-  #   keyboards.default = {
-  #     ids = [ "*" ];
-  #     settings = {
-  #       main = {
-  #         # Maps capslock to escape when pressed and control when held.
-  #         capslock = "overload(control, esc)";
-  #         # Remaps the escape key to capslock
-  #         esc = "capslock";
-  #       };
-  #     };
-  #   };
-  # };
+  wrappedHelix = pkgs.symlinkJoin {
+    name = "helix-wrapped";
+    paths = [ helixPkg ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/hx \
+        --prefix PATH : ${lib.makeBinPath lspPackages}
+    '';
+  };
+in
+{
+  imports = [
+    ./config.nix
+    ./languages.nix
+  ];
+
+  programs.helix = {
+    enable = true;
+    package = wrappedHelix;
+  };
 }
