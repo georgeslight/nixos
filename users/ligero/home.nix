@@ -94,6 +94,8 @@ in
     kdePackages.okular
 
     # Dev
+    pkgs-unstable.go
+    gcc
     yaak
     # lazygit
     # lazydocker
