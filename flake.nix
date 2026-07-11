@@ -84,6 +84,14 @@
             }
           ];
         };
+        # Home server
+        home-server = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = specialArgs;
+          modules = [
+            ./machines/home-server.nix
+          ];
+        };
         #   # NixOS-WSL
         wsl = nixpkgs.lib.nixosSystem {
           inherit system;
