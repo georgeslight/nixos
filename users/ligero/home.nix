@@ -85,7 +85,7 @@ in
     # protonmail-desktop # only with subscription
     thunderbird
     proton-pass
-    signal-desktop
+    # signal-desktop
     whatsapp-electron
     krita
     discord
@@ -101,6 +101,13 @@ in
     # lazydocker
     tig
     # pkgs-unstable.claude-code
+    minikube
+    kubectl
+    tilt
+
+
+    # Game
+    # steam
 
     # Learn
 

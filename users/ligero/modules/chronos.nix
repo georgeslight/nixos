@@ -8,7 +8,7 @@ pkgs.buildGoModule rec {
     owner = "samuelstranges";
     repo = "chronos";
     rev = "main";
-    sha256 = "sha256-yHvHJZJYFxX3uCGT4TrU/MYwVNeYQG3/azX4gSXbU1c=";
+    sha256 = "sha256-I2a/Q4oGKpO14akBAJyFQYpxi7kNmw+THcBQ/Vt+R90=";
   };
 
   vendorHash = "sha256-9Y+ni/48niSNvYy50bleJmfBGWozLLu8efHQf0EZfFs=";

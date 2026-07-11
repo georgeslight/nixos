@@ -11,7 +11,7 @@
     # ./modules/gnome.nix
     # ./modules/forgejo-runner.nix
     ./modules/keyd.nix
-    # ./modules/podman.nix
+    ./modules/podman.nix
   ];
 
   boot.loader.systemd-boot.enable = true;

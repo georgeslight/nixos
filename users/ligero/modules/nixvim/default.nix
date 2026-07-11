@@ -11,8 +11,4 @@
     vimAlias = true;
   };
 
-  home.packages = [
-    # lps
-    pkgs.htmx-lsp
-  ];
 }

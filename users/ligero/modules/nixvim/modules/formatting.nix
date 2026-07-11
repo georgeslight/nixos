@@ -17,6 +17,7 @@
     deno
     yamlfmt
     nixfmt
+    gotools # provides goimports
   ];
 
   programs.nixvim.userCommands.Fmt = {
