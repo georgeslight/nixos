@@ -21,8 +21,11 @@
     isNormalUser = true;
     extraGroups = [ "wheel" ]; # Enable 'sudo' for the user.
     packages = with pkgs; [
+      wget
       helix
       git
+      podman
+      podman-compose
     ];
   };
 
@@ -42,30 +45,10 @@
     };
   };
 
-  # OpenCloud - file sync & sharing (Nextcloud/oCIS successor).
-  # Serves self-signed HTTPS on port 9200. Initial admin password is
-  # generated on first start; read it on the server with:
-  #   sudo grep admin_password /etc/opencloud/opencloud.yaml
-  services.opencloud = {
-    enable = true;
-    address = "0.0.0.0";
-    url = "https://home-server.fritz.box:9200";
-  };
-
-  # Web UI on http://home-server.fritz.box:2283
-  # Pulls in its own PostgreSQL + Redis automatically.
-  # Photos stored under /var/lib/immich.
-  services.immich = {
-    enable = true;
-    host = "0.0.0.0";
-    openFirewall = true; # opens 2283
-  };
-
   # Open ports in the firewall.
-  networking.firewall.allowedTCPPorts = [ 22 9200 ];
+  networking.firewall.allowedTCPPorts = [
+    22
+  ];
 
-  # This option defines the first version of NixOS you have installed on this particular machine,
-  # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
-  # Do NOT change this value after the initial install.
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.05";
 }
