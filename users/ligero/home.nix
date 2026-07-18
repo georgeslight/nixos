@@ -104,6 +104,7 @@ in
     minikube
     kubectl
     tilt
+    dbeaver-bin
 
 
     # Game
