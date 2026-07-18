@@ -36,6 +36,10 @@
     HandleLidSwitchDocked = "ignore";
   };
 
+  # Terminfo for non-standard terminals (e.g. ghostty) so SSH
+  # sessions don't fail with "unknown terminal type".
+  environment.enableAllTerminfo = true;
+
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
