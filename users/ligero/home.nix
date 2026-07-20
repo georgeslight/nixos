@@ -92,6 +92,7 @@ in
     onlyoffice-desktopeditors
     spotify
     kdePackages.okular
+    element-desktop
 
     # Dev
     pkgs-unstable.go
@@ -104,7 +105,8 @@ in
     minikube
     kubectl
     tilt
-    dbeaver-bin
+    pkgs-unstable.dbeaver-bin
+    devenv
 
 
     # Game
