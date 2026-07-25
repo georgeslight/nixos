@@ -18,7 +18,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 25; # limits clutter in the boot menu and space used by boot entries
   boot.kernelPackages = pkgs.linuxPackages_latest; # use the latest available Linux kernel
-  boot.enableContainers = true; # enable containers for nixos-container
 
   networking.hostName = "ligero";
 
@@ -77,6 +76,10 @@
     "flakes"
   ];
   nix.settings.accept-flake-config = true;
+  nix.settings.trusted-users = [
+    "root"
+    "ligero"
+  ];
 
   programs.zsh.enable = true;
 
