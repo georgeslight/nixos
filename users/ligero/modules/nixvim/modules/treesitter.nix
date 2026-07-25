@@ -1,5 +1,12 @@
 { config, ... }:
 {
+  # Tiltfiles are Starlark; use a dedicated filetype so tilt_ls attaches,
+  # and reuse the starlark parser for highlighting
+  # programs.nixvim.filetype.filename."Tiltfile" = "tiltfile";
+  # programs.nixvim.extraConfigLua = ''
+  #   vim.treesitter.language.register('starlark', 'tiltfile')
+  # '';
+
   programs.nixvim.plugins = {
     treesitter = {
       enable = true;
@@ -20,6 +27,7 @@
         nix
         go
         templ
+        starlark
       ];
       settings = {
         highlight.enable = true;
