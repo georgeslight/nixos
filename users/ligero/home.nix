@@ -85,7 +85,7 @@ in
     # protonmail-desktop # only with subscription
     thunderbird
     proton-pass
-    # signal-desktop
+    signal-desktop
     whatsapp-electron
     krita
     discord
@@ -106,6 +106,7 @@ in
     kubectl
     tilt
     pkgs-unstable.dbeaver-bin
+    pkgs-unstable.beekeeper-studio
     devenv
 
 
