@@ -22,7 +22,10 @@
         settings.formatting.command = [ "nixfmt" ];
       };
       pylsp.enable = true;
-      tailwindcss.enable = true;
+      tailwindcss = {
+        enable = true;
+        filetypes = [ "templ" ];
+      };
       templ.enable = true;
       ts_ls.enable = true;
       yamlls.enable = true;
