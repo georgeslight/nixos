@@ -10,10 +10,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
-    # nvf.url = "github:notashelf/nvf";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
-    doom-emacs.url = "github:marienz/nix-doom-emacs-unstraightened";
-    # devenv.url = "github:cachix/devenv/latest";
   };
 
   outputs =
@@ -22,9 +19,7 @@
       nixpkgs-unstable,
       home-manager,
       nixos-wsl,
-      # nvf,
       nixvim,
-      doom-emacs,
       helix-config,
       ...
     }:
@@ -48,15 +43,10 @@
       homeConfigurations.ligero = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         extraSpecialArgs = specialArgs;
-        # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
         modules = [
-          doom-emacs.homeModule
-          helix-config.homeManagerModules.default
           ./users/ligero/home.nix
+          helix-config.homeManagerModules.default
         ];
-        # Optionally use extraSpecialArgs
-        # to pass through arguments to home.nix
       };
 
       # NixOS systems
@@ -74,9 +64,7 @@
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
-                  # nvf.homeManagerModules.default
                   nixvim.homeModules.default
-                  doom-emacs.homeModule
                   helix-config.homeManagerModules.default
                 ];
                 users.ligero = import ./users/ligero/home.nix; # Home Manager config
@@ -97,8 +85,8 @@
           inherit system;
           specialArgs = specialArgs;
           modules = [
-            nixos-wsl.nixosModules.wsl
             ./machines/wsl.nix
+            nixos-wsl.nixosModules.wsl
             home-manager.nixosModules.home-manager
             {
               home-manager = {
@@ -106,9 +94,7 @@
                 useUserPackages = true; # Installs Home Manager packages to the user's profile (~/.nix-profile) instead of the system-wide Nix store.
                 extraSpecialArgs = specialArgs; # Pass special args to home-manager
                 sharedModules = [
-                  # nvf.homeManagerModules.default
                   nixvim.homeModules.default
-                  doom-emacs.homeModule
                   helix-config.homeManagerModules.default
                 ];
                 users.ligero = import ./users/ligero/home-wsl.nix; # Home Manager config for WSL
