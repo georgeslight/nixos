@@ -1,4 +1,4 @@
-{ config, pkfs, ... }:
+{ ... }:
 
 {
   programs.helix = {
@@ -40,32 +40,14 @@
           character = "▏"; # Literal character to use for rendering the indent guide
           skip-levels = 1; # Number of indent levels to skip
         };
-
-        # Testing
-        # statusline = {
-        #   left = [
-        #     "mode"
-        #     "spinner"
-        #     "version-control"
-        #     "file-name"
-        #   ];
-        # };
       };
 
       keys.normal = {
         # Git
-        # "C-g" = [
-        #   ":write-all"
-        #   ":new"
-        #   ":insert-output lazygit"
-        #   ":buffer-close!"
-        #   ":redraw"
-        #   ":reload-all"
-        # ];
         "C-g" = [
           ":write-all"
           ":new"
-          ":insert-output gitu >/dev/tty"
+          ":insert-output lazygit"
           ":buffer-close!"
           ":redraw"
           ":reload-all"
