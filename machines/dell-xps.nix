@@ -69,6 +69,7 @@
     # Hardware access
     bluez # bluetooth stack
     brightnessctl # brightness
+    playerctl # media key control
   ];
 
   nix.settings.experimental-features = [
@@ -110,7 +111,7 @@
   #   enableSSHSupport = true;
   # };
 
-  services.udisks2.enable = true; # DBus service that allows applictions to query nd mnipulate storge devices
+  services.udisks2.enable = true; # DBus service that allows applications to query and manipulate storage devices
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;

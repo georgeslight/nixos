@@ -16,6 +16,7 @@ in
     ./modules/yazi.nix
     ./modules/rofi.nix
     ./modules/dunst.nix
+    ./modules/icons.nix
     ./modules/gtk.nix
     ./modules/ghostty.nix
     ./modules/kitty.nix
@@ -49,6 +50,7 @@ in
     ./modules/hyprlock.nix
     ./modules/hypridle.nix
     ./modules/pyprland.nix
+    ./modules/hypr-scripts.nix
   ]);
 
   home.packages = with pkgs; [
@@ -77,6 +79,7 @@ in
     # TUIs
     pi-coding-agent
     gitu
+    opencode
 
     # Apps
     # librewolf is managed by modules/librewolf.nix
@@ -118,6 +121,7 @@ in
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
     libnotify # notify-send for gomodoro notifications
+    pkgs.adwaita-icon-theme # icons for dunst notifications
   ];
 
   home.username = "ligero";

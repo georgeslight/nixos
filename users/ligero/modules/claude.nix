@@ -3,7 +3,7 @@
 {
 
   home.packages = [
-    pkgs-unstable.graphify
+    # pkgs-unstable.graphify
     pkgs.nodejs_22
     pkgs.python3
   ];

@@ -16,7 +16,7 @@ in
     ./modules/zsh-wsl.nix
     # ./modules/helix/helix.nix
     ./modules/yazi.nix
-    ./modules/lazysql.nix
+    # ./modules/lazysql.nix
     # ./modules/ghostty.nix
     ./modules/tmux.nix
     ./modules/lazygit.nix
