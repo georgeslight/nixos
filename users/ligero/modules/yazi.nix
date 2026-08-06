@@ -25,7 +25,7 @@ let
       owner = "yazi-rs";
       repo = "plugins";
       rev = "main";
-      hash = "sha256-svc7I2E+tVMEUWUvIS6i3oTGfLq13eaI61T0c1MQ8qQ=";
+      hash = "sha256-mrQq3r1dzM3DmEyke8CvSLbacgLQ4tNiqYHCOyXaqp0=";
     })
     + "/mount.yazi";
 in

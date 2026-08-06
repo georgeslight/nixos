@@ -12,7 +12,7 @@ buildGoModule rec {
     owner = "jr-k";
     repo = "d4s";
     rev = "master";
-    sha256 = "sha256-YraKzfMVnWxR4Ec0bwuhjdyCugkP/G2Nb2yaMUfV948=";
+    sha256 = "sha256-W803yozzsv0rpJam/6Vb1NayWxCKG/dUDi6ZfmEw7Qg=";
   };
   vendorHash = "sha256-OdjlW33gkV30hP8tPdv6qFEmStgCW4XyxCo2onV8X7w=";
   meta = {
