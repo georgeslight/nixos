@@ -33,25 +33,12 @@
 
     # Enable integration with Docker Desktop (needs to be installed)
     docker-desktop.enable = false;
-
-    extraBin = with pkgs; [
-      # Binaries for Docker Desktop wsl-distro-proxy
-      { src = "${coreutils}/bin/mkdir"; }
-      { src = "${coreutils}/bin/cat"; }
-      { src = "${coreutils}/bin/whoami"; }
-      { src = "${coreutils}/bin/ls"; }
-      { src = "${busybox}/bin/addgroup"; }
-      { src = "${su}/bin/groupadd"; }
-      { src = "${su}/bin/usermod"; }
-    ];
   };
 
-  # patch the script
-  systemd.services.docker-desktop-proxy.script = lib.mkForce ''${config.wsl.wslConf.automount.root}/wsl/docker-desktop/docker-desktop-user-distro proxy --docker-desktop-root ${config.wsl.wslConf.automount.root}/wsl/docker-desktop "C:\Program Files\Docker\Docker\resources"'';
   systemd.tmpfiles.rules = [
     "d /run/user/1000 0700 ligero users -"
   ];
-
+  nixpkgs.config.allowUnfree = true;
   # System packages for WSL
   environment.systemPackages = with pkgs; [
     curl
@@ -63,7 +50,7 @@
     unzip
     bun
     pv # Tool for monitoring the progress of data through a pipeline
-    liquibase
+    # liquibase
   ];
 
   # User configuration
