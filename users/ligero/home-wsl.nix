@@ -21,7 +21,7 @@ in
     ./modules/tmux.nix
     ./modules/lazygit.nix
     ./modules/k9s.nix
-    ./modules/nix-search-tv.nix
+    # ./modules/nix-search-tv.nix
     # ./modules/nvf/default.nix
     ./modules/nixvim/default.nix
     ./modules/claude.nix
@@ -30,7 +30,7 @@ in
   home.username = "ligero";
   home.homeDirectory = "/home/ligero";
 
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 
   home.packages = with pkgs; [
     d4s
@@ -44,26 +44,27 @@ in
     # lazydocker # Simple terminal UI for both docker and docker-compose
     fd # Simple, fast and user-friendly alternative to find
     # k9s # Kubernetes CLI To Manage Your Clusters In Style
-    qemu # Generic and open source machine emulator and virtualizer
+    # qemu # Generic and open source machine emulator and virtualizer
     kubectl # Kubernetes CLI
     lsof # Tool to list open files
     # tmux       # Terminal multiplexer
-    glow # Render markdown on the CLI, with pizzazz
-    glab # GitLab CLI tool bringing GitLab to your command line
-    zellij
+    # glow # Render markdown on the CLI, with pizzazz
+    # glab # GitLab CLI tool bringing GitLab to your command line
+    # zellij
     go
-    exercism
-    postgresql
-    gitu
+    # exercism
+    # postgresql
+    # gitu
+    # helix # provided by helix-config's homeManagerModule (sharedModules in flake.nix)
   ];
 
   # Create a symlink from a Windows to WSL home directory
   home.file = {
-    "Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/d/Benutzer/georges/Projects";
+    "Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/d/georges/Projects";
   };
 
   home.sessionVariables = {
-    EDITOR = "hx";
+    EDITOR = "vim";
     JAVA_HOME = "${pkgs.temurin-bin-21}/lib/openjdk";
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
   };
