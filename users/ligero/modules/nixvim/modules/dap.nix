@@ -12,22 +12,50 @@
   programs.nixvim.extraConfigLua = ''
     local dap = require('dap')
 
-    local function attach()
-      vim.keymap.set('n', 'c', dap.continue,   { desc = 'DAP continue' })
-      vim.keymap.set('n', 'i', dap.step_into,  { desc = 'DAP step into' })
-      vim.keymap.set('n', 'o', dap.step_over,  { desc = 'DAP step over' })
-      vim.keymap.set('n', 'u', dap.step_out,   { desc = 'DAP step out' })
-      vim.keymap.set('n', 'b', dap.step_back,  { desc = 'DAP step back' })
-      vim.keymap.set('n', 'r', dap.restart,    { desc = 'DAP restart' })
-      vim.keymap.set('n', 't', dap.terminate,  { desc = 'DAP terminate' })
-      vim.keymap.set('n', 'd', dap.disconnect, { desc = 'DAP disconnect' })
+    local dap_keys = {
+      { 'c', dap.continue,   'DAP continue' },
+      { 'i', dap.step_into,  'DAP step into' },
+      { 'o', dap.step_over,  'DAP step over' },
+      { 'u', dap.step_out,   'DAP step out' },
+      { 'b', dap.step_back,  'DAP step back' },
+      { 'r', dap.restart,    'DAP restart' },
+      { 't', dap.terminate,  'DAP terminate' },
+      { 'd', dap.disconnect, 'DAP disconnect' },
+    }
+
+    local session_active = false
+
+    local function set_buf_maps(bufnr)
+      for _, entry in ipairs(dap_keys) do
+        vim.keymap.set('n', entry[1], entry[2], { buffer = bufnr, desc = entry[3] })
+      end
     end
 
-    -- local function detach()
-    --   for _, k in ipairs({ '1', '2', '3', '4', '5', '6', '7', '8' }) do
-    --     pcall(vim.keymap.del, 'n', k)
-    --   end
-    -- end
+    local function del_buf_maps(bufnr)
+      for _, entry in ipairs(dap_keys) do
+        pcall(vim.keymap.del, 'n', entry[1], { buffer = bufnr })
+      end
+    end
+
+    local function attach()
+      session_active = true
+      set_buf_maps(0)
+    end
+
+    local function detach()
+      session_active = false
+      for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+        del_buf_maps(bufnr)
+      end
+    end
+
+    -- make DAP keys available in every buffer (any file, dapui windows, ...)
+    -- while a debug session is running, and nothing leaks after it ends
+    vim.api.nvim_create_autocmd('BufEnter', {
+      callback = function()
+        if session_active then set_buf_maps(0) end
+      end,
+    })
 
     local dapui = require('dapui')
     dap.listeners.after.event_initialized['dapui_open']       = function() dapui.open() end
