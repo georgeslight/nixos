@@ -17,9 +17,9 @@
       # ################
       # Managed by monitui
       monitor = [
-        "eDP-1, 1920x1200@60, 0x0, 1, transform, 0" # Laptop display
-        "DP-4, 2560x1440@60, -2560x600, 1, transform, 0" # Dell Monitor
-        "DP-3, 2560x1440@60, -2560x-840, 1, transform, 0" # Arzopa
+        "eDP-1, 1920x1200@60, 2560x840, 1, transform, 0" # Laptop display
+        "DP-4, 2560x1440@60, 0x0, 1, transform, 0" # Dell Monitor
+        "DP-3, 2560x1440@60, 0x1440, 1, transform, 0" # Arzopa
       ];
       #################
       # ### AUTOSTART ###

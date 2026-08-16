@@ -9,8 +9,8 @@
     settings = {
       global = {
         # Display & Monitor
-        monitor = 1; # was 0
-        follow = "none";
+        monitor = 0; # was 1
+        follow = "mouse";
 
         # Geometry
         width = "(300, 400)"; # was "300"
@@ -57,7 +57,7 @@
         font = "Monospace 12"; # was "Monospace 8"
         line_height = 0;
         markup = "full";
-        format = "<b>%s</b>\n%b";
+        format = "<b>%s</b>\\n%b";
         alignment = "left";
         vertical_alignment = "center";
         show_age_threshold = 60;
@@ -100,7 +100,7 @@
       urgency_normal = {
         background = "#222436";
         foreground = "#c8d3f5";
-        frame_color = "#8d3f5";
+        frame_color = "#8d3f5c";
         timeout = 10;
         override_pause_level = 30;
         default_icon = "dialog-information";
