@@ -15,7 +15,7 @@ in
     ./modules/zsh.nix
     ./modules/yazi.nix
     ./modules/rofi.nix
-    ./modules/dunst.nix
+    ./modules/swaync.nix
     ./modules/icons.nix
     ./modules/gtk.nix
     ./modules/ghostty.nix
@@ -121,7 +121,7 @@ in
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
     libnotify # notify-send for gomodoro notifications
-    pkgs.adwaita-icon-theme # icons for dunst notifications
+    pkgs.adwaita-icon-theme # icons for swaync notifications
   ];
 
   home.username = "ligero";

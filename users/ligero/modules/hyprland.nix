@@ -31,7 +31,6 @@
         "elephant"
         # "hypridle"
         # "hyprsunset"
-        # "dunst"
         "pypr"
       ];
       #############################
@@ -195,6 +194,8 @@
         "$mod, E, exec, pypr toggle $fileManager"
         "$mod, Q, killactive"
         "$mod, B, exec, $browser"
+        # SwayNC notification center
+        "$mod, N, exec, swaync-client -t"
 
         # Rofi menus
         "$mod, D, exec, wmmenu"
