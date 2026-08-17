@@ -2,8 +2,17 @@
 
 let
   gomodoro = pkgs.callPackage ./gomodoro.nix { };
+  # Theme colors from Stylix. Change the scheme in stylix.nix and
+  # everything here follows.
+  c = config.lib.stylix.colors.withHashtag;
+  rgb = config.lib.stylix.colors;
+  mkRgba = base: alpha: "rgba(${rgb."${base}-rgb-r"}, ${rgb."${base}-rgb-g"}, ${rgb."${base}-rgb-b"}, ${alpha})";
 in
 {
+  # We theme waybar's colors manually below (from Stylix) instead of using the
+  # stylix waybar target, which would override this custom layout.
+  stylix.targets.waybar.enable = false;
+
   programs.waybar = {
     package = pkgs.waybar;
     enable = true;
@@ -57,7 +66,7 @@ in
           tooltip-format = "<tt>{calendar}</tt>";
           calendar = {
             format = {
-              today = "<span color='#75f1fa'><b>{}</b></span>";
+              today = "<span color='${c.base0C}'><b>{}</b></span>";
             };
           };
           format = "  {:%H:%M - %A, %d}";
@@ -261,7 +270,7 @@ in
       /* --- Waybar Container --- */
       #waybar {
         background: rgba(0, 0, 0, 0);
-        color: #c6d0f5;
+        color: ${c.base05};
          margin: 0px;
          font-weight: 500;
        }
@@ -269,7 +278,7 @@ in
        /* --- Left Modules --- */
        #custom-rofi,
        #workspaces {
-       background-color: #1a1b26;
+       background-color: ${c.base00};
          padding: 0.3rem 0.7rem;
          margin: 5px 0px;
          /* 5px top/bottom margin, 0px left/right (base for individual control) */
@@ -289,14 +298,14 @@ in
        }
 
        #custom-rofi {
-         color: #179299;
+         color: ${c.base0C};
          margin-left: 7px;
          border-top-left-radius: 6px;
          border-bottom-left-radius: 6px;
        }
 
        #custom-rofi:hover {
-         background: rgb(41, 42, 53);
+         background: ${mkRgba "base01" "1"};
        }
 
        #workspaces {
@@ -307,7 +316,7 @@ in
 
        #workspaces button {
          background: rgba(23, 23, 23, 0.0);
-         color: #babbf1;
+         color: ${c.base0E};
          padding: 0.3rem 0.6rem;
          transition: all 0.2s ease-in-out;
          border: none;
@@ -315,38 +324,38 @@ in
        }
 
        #workspaces button.active {
-         color: #179299;
-         background-color: rgba(153, 209, 219, 0.1);
-         box-shadow: inset 0 0 0 1px rgba(153, 209, 219, 0.2);
+         color: ${c.base0C};
+         background-color: ${mkRgba "base0C" "0.1"};
+         box-shadow: inset 0 0 0 1px ${mkRgba "base0C" "0.2"};
        }
 
        #workspaces button:hover {
-         background: rgb(41, 42, 53);
+         background: ${mkRgba "base01" "1"};
          /* Reference bright hover color */
-         color: #c6d0f5;
+         color: ${c.base05};
        }
 
        /* --- Center Module -- */
        #clock {
-         color: #cbb4ee;
-         background-color: #1a1b26;
+         color: ${c.base0E};
+         background-color: ${c.base00};
          padding: 0.3rem 0.7rem;
          margin: 5px 0px;
          border-radius: 6px;
          /* This module is always rounded */
-         box-shadow: 0 1px 3px rgba(153, 209, 219, 0.2);
+         box-shadow: 0 1px 3px ${mkRgba "base0C" "0.2"};
          min-width: 0;
          border: none;
          transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
        }
 
        #clock:hover {
-         background: rgb(41, 42, 53);
+         background: ${mkRgba "base01" "1"};
        }
 
        /* --- Gomodoro --- */
        #custom-gomodoro {
-         background-color: #1a1b26;
+         background-color: ${c.base00};
          padding: 0.3rem 0.7rem;
          margin: 5px 7px 5px 0px;
          border-radius: 6px;
@@ -355,19 +364,19 @@ in
          transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
        }
 
-       #custom-gomodoro.work { color: #a6e3a1; }
-       #custom-gomodoro.break { color: #89dceb; }
-       #custom-gomodoro.long-break { color: #cba6f7; }
-       #custom-gomodoro.paused { color: #6c7086; }
+       #custom-gomodoro.work { color: ${c.base0B}; }
+       #custom-gomodoro.break { color: ${c.base0C}; }
+       #custom-gomodoro.long-break { color: ${c.base0E}; }
+       #custom-gomodoro.paused { color: ${c.base03}; }
 
        #custom-gomodoro:hover {
-         background: rgb(41, 42, 53);
+         background: ${mkRgba "base01" "1"};
        }
 
        /* --- Right Modules --- */
        #cpu,
        #memory {
-         background-color: #1a1b26;
+         background-color: ${c.base00};
          padding: 0.3rem 0.7rem;
          margin: 5px 0px;
          border-radius: 0;
@@ -378,14 +387,14 @@ in
        }
 
        #cpu {
-         color: #eebebe;
+         color: ${c.base08};
          margin-left: 0px;
          border-top-left-radius: 6px;
          border-bottom-left-radius: 6px;
        }
 
        #memory {
-         color: #ca9ee6;
+         color: ${c.base0E};
          border-top-right-radius: 6px;
          border-bottom-right-radius: 6px;
          margin-right: 7px;
@@ -393,8 +402,8 @@ in
 
        #cpu:hover,
        #memory:hover {
-         background: rgb(41, 42, 53);
-         color: #c6d0f5;
+         background: ${mkRgba "base01" "1"};
+         color: ${c.base05};
        }
 
        #bluetooth,
@@ -406,7 +415,7 @@ in
        #custom-quit,
        #custom-reboot,
        #custom-power {
-         background-color: #1a1b26;
+         background-color: ${c.base00};
          padding: 0.3rem 0.7rem;
          margin: 5px 0px;
          border-radius: 0;
@@ -425,11 +434,11 @@ in
        #custom-reboot:hover,
        #custom-power:hover,
        #battery:hover {
-         background-color: rgb(41, 42, 53);
+         background-color: ${mkRgba "base01" "1"};
        }
 
        #bluetooth {
-         color: #ea999c;
+         color: ${c.base0B};
          margin-left: 0px;
          border-top-left-radius: 6px;
          border-bottom-left-radius: 6px;
@@ -437,25 +446,38 @@ in
        }
 
        #network {
-         color: #df8e1d;
+         color: ${c.base09};
        }
 
        #pulseaudio {
-         color: #179299;
+         color: ${c.base0C};
        }
 
        #backlight {
-         color: #85c1dc;
+         color: ${c.base0A};
        }
 
        #battery {
-         color: #7287fd;
+         color: ${c.base0D};
        }
 
        #custom-power {
+         color: ${c.base08};
          border-top-right-radius: 6px;
          border-bottom-right-radius: 6px;
          margin-right: 7px;
+       }
+
+       #custom-lock {
+         color: ${c.base0C};
+       }
+
+       #custom-quit {
+         color: ${c.base09};
+       }
+
+       #custom-reboot {
+         color: ${c.base0E};
        }
 
        #custom-quit,
@@ -466,12 +488,12 @@ in
 
        /* --- Tooltip Styles --- */
        tooltip {
-         background-color: #1a1b26;
-         color: #dddddd;
+         background-color: ${c.base00};
+         color: ${c.base05};
          padding: 5px 12px;
          margin: 5px 0px;
          border-radius: 6px;
-         border: 1px solid rgba(255, 255, 255, 0.1);
+         border: 1px solid ${mkRgba "base05" "0.1"};
          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
          font-size: 12px;
        }

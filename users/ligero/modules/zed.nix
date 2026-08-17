@@ -25,12 +25,12 @@ in
       vim_mode = false;
       base_keymap = "JetBrains";
       icon_theme = "Catppuccin Mocha";
-      theme = "Tokyo Night Storm";
+      # theme is managed by Stylix (stylix.targets.zed)
       telemetry.metrics = false;
     };
 
     extensions = [
-      "tokyo-night"
+      # theme is now provided by stylix (Base16 Tokyo Night)
       "catppuccin-icons"
       "golangci-lint"
     ];

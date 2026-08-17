@@ -65,8 +65,7 @@
         gaps_in = 2.5;
         gaps_out = 2.5;
         border_size = 2;
-        "col.active_border" = "rgba(7295f6ff)";
-        "col.inactive_border" = "rgba(595959aa)";
+        # Border colors are managed by Stylix (stylix.targets.hyprland).
         resize_on_border = false; # Set to true enable resizing windows by clicking and dragging on borders and gaps
         allow_tearing = false; # https://wiki.hypr.land/Configuring/Tearing/
         layout = "dwindle";
@@ -81,7 +80,6 @@
           enabled = true;
           range = 4;
           render_power = 3;
-          color = "rgba(1a1a1aee)";
         };
         # https://wiki.hypr.land/Configuring/Variables/#blur
         blur = {
@@ -146,7 +144,7 @@
       # https://wiki.hypr.land/Configuring/Variables/#misc
       misc = {
         force_default_wallpaper = -1; # Set to 0 or 1 to disable the anime mascot wallpapers
-        disable_hyprland_logo = false; # If true disables the random hyprland logo / anime girl background. :(
+        # disable_hyprland_logo is managed by Stylix (true, since hyprpaper sets the wallpaper).
       };
       # https://wiki.hypr.land/Configuring/Variables/#cursor
       cursor = {

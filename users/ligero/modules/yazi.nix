@@ -6,12 +6,6 @@
 }:
 
 let
-  tokyonightRepo = pkgs.fetchFromGitHub {
-    owner = "mingo99";
-    repo = "tokyonight.yazi";
-    rev = "main";
-    hash = "sha256-LbCVhePTIF4cGhbwQWVEbcG3h2bi8VTY/sRk3CPPgps=";
-  };
   # Fetch the restore plugin
   restorePlugin = pkgs.fetchFromGitHub {
     owner = "boydaihungst";
@@ -37,12 +31,8 @@ in
     shellWrapperName = "y";
 
     settings = {
-      theme = {
-        flavor.dark = "tokyonight";
-      };
+      # Theme is managed by Stylix (stylix.targets.yazi).
     };
-    # This will copy the entire repo to yazi/flavors/tokyonight.yazi
-    flavors.tokyonight = tokyonightRepo;
     # Configure plugins
     plugins = {
       restore = restorePlugin;

@@ -7,10 +7,7 @@
     mouse = true;
     aggressiveResize = true;
     # shell = "${pkgs.zsh}/bin/zsh";
-
-    plugins = with pkgs; [
-      tmuxPlugins.tokyo-night-tmux
-    ];
+    # Colors are managed by Stylix (stylix.targets.tmux).
 
     extraConfig = ''
       # === Terminal settings === #

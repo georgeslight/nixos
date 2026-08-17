@@ -1,11 +1,5 @@
 { pkgs, ... }:
 
-let
-  tokyonightK9sTheme = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/axkirillov/k9s-tokyonight/refs/heads/main/skin.yml";
-    hash = "sha256-+j0vS5aalRFJ6tOXPvpB0uPkqauotIYc7raur2YGNww=";
-  };
-in
 {
   programs.k9s = {
     enable = true;
@@ -30,7 +24,7 @@ in
           noIcons = false;
           defaultsToFullScreen = false;
           useFullGVRTitle = false;
-          skin = "tokyonight";
+          # Skin is managed by Stylix (stylix.targets.k9s).
         };
         skipLatestRevCheck = false;
         disablePodCounting = false;
@@ -71,7 +65,4 @@ in
       };
     };
   };
-
-  # places theme file into ./skins directory
-  xdg.configFile."k9s/skins/tokyonight.yaml".source = tokyonightK9sTheme;
 }

@@ -1,18 +1,13 @@
-{ config, pkgs, pkgs-unstable, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.kitty = {
     enable = true;
     package = pkgs.kitty;
     shellIntegration.enableZshIntegration = true;
+    # Theme, font and opacity are managed by Stylix (stylix.targets.kitty).
 
-    themeFile = "tokyo_night_night";
-    font = {
-      name = "JetBrainsMono Nerd Font";
-      size = 12;
-    };
     settings = {
-      background_opacity = "0.9";
       enabled_layouts = "grid";
     };
   };

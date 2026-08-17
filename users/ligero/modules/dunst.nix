@@ -33,7 +33,6 @@
         icon_corner_radius = 0;
         icon_corners = "all";
         enable_recursive_icon_lookup = true;
-        icon_theme = "Adwaita";
         icon_position = "left";
         min_icon_size = 32;
         max_icon_size = 50; # was 128
@@ -47,14 +46,11 @@
         text_icon_padding = 0;
         frame_width = 3;
         gap_size = 0;
-        separator_color = "frame";
-        highlight = "#7aa2f7";
         sort = "yes";
         corner_radius = 6; # was 0
         corners = "all";
 
         # Text
-        font = "Monospace 12"; # was "Monospace 8"
         line_height = 0;
         markup = "full";
         format = "<b>%s</b>\\n%b";
@@ -89,27 +85,19 @@
         mouse_right_click = "close_all";
       };
 
+      # Colors are managed by Stylix (stylix.targets.dunst).
       urgency_low = {
-        background = "#1e2030";
-        foreground = "#c8d3f5";
-        frame_color = "#c8d3f5";
         timeout = 10;
         default_icon = "dialog-information";
       };
 
       urgency_normal = {
-        background = "#222436";
-        foreground = "#c8d3f5";
-        frame_color = "#8d3f5c";
         timeout = 10;
         override_pause_level = 30;
         default_icon = "dialog-information";
       };
 
       urgency_critical = {
-        background = "#2f334d";
-        foreground = "#c53b53";
-        frame_color = "#c53b53";
         timeout = 0;
         override_pause_level = 60;
         default_icon = "dialog-warning";

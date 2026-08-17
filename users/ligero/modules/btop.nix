@@ -1,25 +1,14 @@
 { pkgs, ... }:
 
-let
-  tokyonight-night = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/folke/tokyonight.nvim/refs/heads/main/extras/btop/tokyonight_night.theme";
-    hash = "sha256-0bBzj716+4HOY7VZ8R/XcIO1N8AwmmCgHXk0j3swUjA=";
-  };
-in
 {
-  home.file.".config/btop/themes/tokyonight_night.theme".source = tokyonight-night;
-
   programs.btop = {
     enable = true;
     package = pkgs.btop;
 
     settings = {
-      #* Name of a btop++/bpytop/bashtop formatted ".theme" file, "Default" and "TTY" for builtin themes.
-      #* Themes should be placed in "../share/btop/themes" relative to binary or "$HOME/.config/btop/themes"
-      color_theme = "tokyonight_night";
+      # Theme is managed by Stylix (stylix.targets.btop).
 
       #* If the theme set background should be shown, set to False if you want terminal background transparency.
-      theme_background = true;
 
       #* Sets if 24-bit truecolor should be used, will convert 24-bit colors to 256 color (6x6x6 color cube) if false.
       truecolor = true;

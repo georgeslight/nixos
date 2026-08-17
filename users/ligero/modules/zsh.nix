@@ -71,18 +71,7 @@
 
   programs.bat = {
     enable = true;
-    config.theme = "tokyonight_night";
-    themes = {
-      tokyonight_night = {
-        src = pkgs.fetchFromGitHub {
-          owner = "folke";
-          repo = "tokyonight.nvim";
-          rev = "v4.14.1";
-          sha256 = "sha256-kQsV0x8/ycFp3+S6YKyiKFsAG5taOdQmx/dMuDqGyEQ=";
-        };
-        file = "extras/sublime/tokyonight_night.tmTheme";
-      };
-    };
+    # Theme is managed by Stylix (stylix.targets.bat).
   };
 
   programs.fzf = {
@@ -95,24 +84,7 @@
       "--layout=reverse"
       "--border=none"
     ];
-    colors = {
-      "bg+" = "#2d3f76";
-      "bg" = "#1e2030";
-      "border" = "#589ed7";
-      "fg" = "#c8d3f5";
-      "gutter" = "#1e2030";
-      "header" = "#ff966c";
-      "hl+" = "#65bcff";
-      "hl" = "#65bcff";
-      "info" = "#545c7e";
-      "marker" = "#ff007c";
-      "pointer" = "#ff007c";
-      "prompt" = "#65bcff";
-      "query" = "#c8d3f5:regular";
-      "scrollbar" = "#589ed7";
-      "separator" = "#ff966c";
-      "spinner" = "#ff007c";
-    };
+    # Colors are managed by Stylix (stylix.targets.fzf).
   };
 
   programs.zoxide = {

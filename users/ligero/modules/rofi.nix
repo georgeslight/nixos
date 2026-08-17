@@ -1,17 +1,26 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
-  tokyonightRofiTheme = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/w8ste/Tokyonight-rofi-theme/main/tokyonight.rasi";
-    hash = "sha256-79y6CjVObWaD3/kkrQyJOTER1WtW5C7EmbkURmGXn2g=";
-  };
+  mkLiteral = config.lib.formats.rasi.mkLiteral;
 in
 {
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-    theme = "tokyonight";
-    font = "JetBrainsMono Nerd Font 12";
+    # Theme colors and font are managed by Stylix (stylix.targets.rofi).
+    # Window chrome (border, padding, corners) lives here so it applies to
+    # every rofi invocation, including the wmmenu scripts.
+    theme.window = {
+      border = mkLiteral "2px";
+      border-color = mkLiteral config.lib.stylix.colors.withHashtag.base0D;
+      border-radius = mkLiteral "10px";
+      padding = mkLiteral "16px";
+    };
 
     extraConfig = {
       modi = [
@@ -48,9 +57,6 @@ in
       kb-mode-complete = "Control+o";
     };
   };
-
-  # places theme file into ./themes directory
-  xdg.configFile."rofi/themes/tokyonight.rasi".source = tokyonightRofiTheme;
 
   home.packages = [ pkgs.rofimoji ];
 }

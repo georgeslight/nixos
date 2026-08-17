@@ -3,7 +3,7 @@
 {
   programs.helix = {
     settings = {
-      theme = "tokyonight";
+      # theme is managed by Stylix (stylix.targets.helix)
 
       editor = {
         line-number = "relative";

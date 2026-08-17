@@ -1,6 +1,9 @@
 { pkgs, pkgs-unstable, ... }:
 
 {
+  # Keep librewolf's own look (no stylix firefox theme integration).
+  stylix.targets.librewolf.enable = false;
+
   programs.librewolf = {
     enable = true;
     package = pkgs.librewolf;

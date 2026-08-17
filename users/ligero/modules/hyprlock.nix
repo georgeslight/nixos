@@ -1,26 +1,18 @@
 { config, pkgs, ... }:
 
 let
-  wallpaper = pkgs.fetchurl {
-    url = "https://images.wallpapersden.com/image/download/5k-anime-landscape-alone-adventure_bW1nZWyUmZqaraWkpJRobWllrWdpZWU.jpg";
-    hash = "sha256-+bck1wA7794OX1fGLkk6XI3YJgYMq8jJox9p0nGvcF0=";
-  };
-  catppuccin-mocha = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/catppuccin/hyprland/main/themes/mocha.conf";
-    hash = "sha256-SxVNvZZjfuPA2yB9xA0EHHEnE9eIQJAFVBIUuDiSIxQ=";
-  };
+  # Theme colors from Stylix. Change the scheme in stylix.nix and everything here follows.
+  c = config.lib.stylix.colors.withHashtag;
+  font = config.stylix.fonts.monospace.name;
 in
 {
-  home.file.".config/hypr/themes/mocha.conf".source = catppuccin-mocha;
-  
   programs.hyprlock = {
     enable = true;
     package = pkgs.hyprlock;
 
-    sourceFirst = true;
-
+    # Colors for the background and input field are managed by Stylix
+    # (stylix.targets.hyprlock), so only layout is defined here.
     settings = {
-      source = "~/.config/hypr/themes/mocha.conf";
       # GENERAL
       general = {
         hide_cursor = true;
@@ -45,52 +37,43 @@ in
         ];
       };
 
-      # Background
-      background = [
-        {
-          monitor = "";
-          path = "${wallpaper}";
-          blur_passes = 2;
-          color = "$base";
-        }
-      ];
+      # Background (path and color come from Stylix)
+      background = {
+        monitor = "";
+        blur_passes = 2;
+      };
 
       # INPUT FIELD
-      input-field = [
-        {
-          monitor = "";
-          size = "20%, 5%";
-          outline_thickness = 4;
-          inner_color = "$surface1"; 
-          outer_color = "$teal"; 
-          check_color = "$teal"; 
-          fail_color = "$red"; 
-          font_color = "$text"; 
-          fade_on_empty = false;
-          rounding = 15;
-          font_family = "$font"; 
-          placeholder_text = ''<span foreground="##$textAlpha"><i>󰌾 Logged in as </i><span foreground="##$tealAlpha">$USER</span></span>'';
-          fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
-          capslock_color = "$yellow"; 
-          dots_size = 0.2;
-          dots_spacing = 0.5;
-          dot_center = true;
-          position = "0, -20";
-          halign = "center";
-          valign = "center";
-          # dot_text_format = "*"; # use a letter instead of a dot to indicate the typed password
-          # hide_input = true; # use an input indicator that does not show the password length (similar to swaylock's input indicator)
-        }
-      ];
+      input-field = {
+        monitor = "";
+        size = "20%, 5%";
+        outline_thickness = 4;
+        fade_on_empty = false;
+        rounding = 15;
+        font_family = font;
+        # `withHashtag` colors already start with `#`, and hyprlock needs `##`
+        # (a literal `#` in its config; a single `#` would be read as a
+        # comment and truncate the value). So we prepend exactly one `#`.
+        placeholder_text = ''<span foreground="#${c.base05}"><i>󰌾 Logged in as </i><span foreground="#${c.base0C}">$USER</span></span>'';
+        fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>";
+        dots_size = 0.2;
+        dots_spacing = 0.5;
+        dot_center = true;
+        position = "0, -20";
+        halign = "center";
+        valign = "center";
+        # dot_text_format = "*"; # use a letter instead of a dot to indicate the typed password
+        # hide_input = true; # use an input indicator that does not show the password length (similar to swaylock's input indicator)
+      };
 
       # TIME label
       label = [
         {
           monitor = "";
           text = "$TIME";
-          color = "$text"; 
+          color = c.base05;
           font_size = 90;
-          font_family = "$font"; 
+          font_family = font;
           position = "-30, 0";
           halign = "right";
           valign = "top";
@@ -99,9 +82,9 @@ in
         {
           monitor = "";
           text = "cmd[update:60000] date +\"%A, %d %B %Y\"";
-          color = "$text"; 
+          color = c.base05;
           font_size = 25;
-          font_family = "$font"; 
+          font_family = font;
           position = "-30, -150";
           halign = "right";
           valign = "top";

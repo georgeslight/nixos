@@ -5,6 +5,7 @@
     (pkgs.writeShellApplication {
       name = "power-wmmenu";
       runtimeInputs = [
+        pkgs.rofi
         pkgs.hyprlock
         pkgs.systemd
         pkgs.util-linux
