@@ -18,15 +18,15 @@
       # Managed by monitui
       monitor = [
         "eDP-1, 1920x1200@60, 2560x840, 1, transform, 0" # Laptop display
-        "DP-4, 2560x1440@60, 0x0, 1, transform, 0" # Dell Monitor
-        "DP-3, 2560x1440@60, 0x1440, 1, transform, 0" # Arzopa
+        "DP-4, 2560x1440@60, 0x1440, 1, transform, 0" # Dell Monitor
+        "DP-3, 2560x1440@60, 0x0, 1, transform, 0" # Arzopa
       ];
       #################
       # ### AUTOSTART ###
       # #################
       exec-once = [
         "dbus-update-activation-environment --systemd --all"
-        "waybar"
+        # "waybar"
         # "hyprpaper"
         "elephant"
         # "hypridle"
@@ -194,8 +194,6 @@
         "$mod, E, exec, pypr toggle $fileManager"
         "$mod, Q, killactive"
         "$mod, B, exec, $browser"
-        # SwayNC notification center
-        "$mod, N, exec, swaync-client -t"
 
         # Rofi menus
         "$mod, D, exec, wmmenu"

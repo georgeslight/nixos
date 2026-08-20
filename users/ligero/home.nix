@@ -15,13 +15,13 @@ in
     ./modules/zsh.nix
     ./modules/yazi.nix
     ./modules/rofi.nix
-    ./modules/swaync.nix
     ./modules/icons.nix
     ./modules/gtk.nix
     ./modules/ghostty.nix
     ./modules/kitty.nix
     ./modules/nix-search-tv.nix
-    ./modules/waybar.nix
+    # ./modules/waybar.nix
+    ./modules/wayle.nix
     ./modules/wmmenu/wmmenu.nix
     ./modules/librewolf.nix
     ./modules/btop.nix
@@ -121,7 +121,7 @@ in
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
     libnotify # notify-send for gomodoro notifications
-    pkgs.adwaita-icon-theme # icons for swaync notifications
+    pkgs.adwaita-icon-theme # icon theme for notifications
   ];
 
   home.username = "ligero";
