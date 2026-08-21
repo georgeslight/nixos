@@ -50,6 +50,7 @@
     unzip
     bun
     pv # Tool for monitoring the progress of data through a pipeline
+    jq
     # liquibase
   ];
 
