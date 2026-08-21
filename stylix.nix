@@ -7,7 +7,26 @@
     enable = true;
     polarity = "dark";
 
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
+    base16Scheme = {
+      scheme = "Tokyo Night (Petronella)";
+      author = "custom, built from petronellatech.com Tokyo Night palette";
+      base00 = "1a1b26"; # background
+      base01 = "1f2335"; # lighter bg: sidebar / status bar / active tab
+      base02 = "283457"; # selection bg
+      base03 = "565f89"; # comments
+      base04 = "3b4261"; # border / subtle
+      base05 = "c0caf5"; # default foreground
+      base06 = "a9b1d6"; # terminal white / secondary fg
+      base07 = "292e42"; # line highlight
+      base08 = "f7768e"; # red
+      base09 = "e0af68"; # yellow/orange (numbers)
+      base0A = "e0af68"; # yellow (classes/search)
+      base0B = "9ece6a"; # green (strings)
+      base0C = "7dcfff"; # cyan (regex/support), also "Info" color
+      base0D = "7aa2f7"; # blue (functions)
+      base0E = "bb9af7"; # magenta (keywords)
+      base0F = "914c54"; # git-deleted brownish red (deprecated/embedded)
+    };
 
     image = pkgs.fetchurl {
       url = "https://images.wallpapersden.com/image/download/5k-anime-landscape-alone-adventure_bW1nZWyUmZqaraWkpJRobWllrWdpZWU.jpg";
