@@ -191,7 +191,8 @@
       files = { };
       # Appearance
       # animate = { };
-      base16 = { };
+      # base16 colorscheme handled by Stylix (stylix.targets.nixvim.plugin =
+      # "base16-nvim"), not via mini.base16 — richer tree-sitter coverage.
       colors = { };
       hipatterns = { };
       icons = { };
