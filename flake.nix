@@ -61,7 +61,7 @@
           ./users/ligero/home.nix
           helix-config.homeManagerModules.default
           nixvim.homeModules.default
-          ./stylix.nix
+          ./modules/stylix.nix
           stylix.homeModules.stylix
         ];
       };
@@ -74,7 +74,7 @@
           specialArgs = specialArgs;
           modules = [
             ./machines/dell-xps.nix
-            ./stylix.nix
+            ./modules/stylix.nix
             stylix.nixosModules.stylix
             home-manager.nixosModules.home-manager
             { nixpkgs.overlays = [ rofi-sigbus-overlay ]; }
@@ -106,7 +106,7 @@
           specialArgs = specialArgs;
           modules = [
             ./machines/wsl.nix
-            ./stylix.nix
+            ./modules/stylix.nix
             stylix.nixosModules.stylix
             nixos-wsl.nixosModules.wsl
             home-manager.nixosModules.home-manager
