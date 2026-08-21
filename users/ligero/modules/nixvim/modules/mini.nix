@@ -191,6 +191,7 @@
       files = { };
       # Appearance
       # animate = { };
+      base16 = { };
       colors = { };
       hipatterns = { };
       icons = { };

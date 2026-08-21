@@ -26,12 +26,4 @@
     neogit.enable = true;
     diffview.enable = true;
   };
-
-  programs.nixvim.colorschemes.tokyonight = {
-    enable = true;
-    package = pkgs.vimPlugins.tokyonight-nvim;
-    settings = {
-      style = "night";
-    };
-  };
 }
