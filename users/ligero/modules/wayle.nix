@@ -17,7 +17,7 @@ in
 
     settings = {
       bar = {
-        scale = 0.85;
+        scale = 0.75;
         bg = "transparent";
         border-color = "transparent";
         button-variant = "basic";
