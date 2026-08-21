@@ -37,7 +37,6 @@ in
               "custom-cpu"
               "ram"
               "separator"
-              "separator"
               "bluetooth"
               "network"
               "custom-audio"
@@ -103,12 +102,14 @@ in
           icon-bg-color = "transparent";
           icon-color = c.base0B;
           label-color = c.base0B;
+          label-max-length = 10;
         };
 
         network = {
           icon-bg-color = "transparent";
           icon-color = c.base09;
           label-color = c.base09;
+          label-max-length = 10;
         };
 
         brightness = {
