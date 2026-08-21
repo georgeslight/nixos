@@ -35,16 +35,16 @@
 
     fonts = {
       serif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Serif";
+        package = pkgs.liberation_ttf;
+        name = "Liberation Serif";
       };
       sansSerif = {
         package = pkgs.dejavu_fonts;
         name = "DejaVu Sans";
       };
       monospace = {
-        package = pkgs.nerd-fonts.terminess-ttf;
-        name = "Terminess Nerd Font";
+        package = pkgs.nerd-fonts.open-dyslexic;
+        name = "OpenDyslexic Nerd Font";
       };
       emoji = {
         package = pkgs.noto-fonts-color-emoji;
