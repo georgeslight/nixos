@@ -43,8 +43,8 @@
         name = "DejaVu Sans";
       };
       monospace = {
-        package = pkgs.nerd-fonts.open-dyslexic;
-        name = "OpenDyslexic Nerd Font";
+        package = pkgs.nerd-fonts.liberation;
+        name = "Liberation Nerd Font";
       };
       emoji = {
         package = pkgs.noto-fonts-color-emoji;
@@ -54,7 +54,7 @@
         applications = 10;
         desktop = 10;
         popups = 12;
-        terminal = 13;
+        terminal = 12;
       };
     };
 
