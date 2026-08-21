@@ -35,7 +35,7 @@
         applications = 10;
         desktop = 10;
         popups = 12;
-        terminal = 12;
+        terminal = 13;
       };
     };
 
