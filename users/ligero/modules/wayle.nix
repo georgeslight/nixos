@@ -71,8 +71,8 @@ in
         clock = {
           format = "%H:%M - %a, %d %b";
           icon-bg-color = "transparent";
-          icon-color = "#9a7fd4";
-          label-color = "#9a7fd4";
+          icon-color = "#449dab";
+          label-color = "#449dab";
         };
 
         "hyprland-workspaces" = {
@@ -82,8 +82,8 @@ in
         notifications = {
           popup-monitor = "DP-3";
           icon-bg-color = "transparent";
-          icon-color = c.base05;
-          label-color = c.base05;
+          icon-color = c.base0F;
+          label-color = c.base0F;
         };
 
         weather = {
@@ -132,8 +132,8 @@ in
 
         dashboard = {
           icon-bg-color = "transparent";
-          icon-color = c.base0F;
-          label-color = c.base0F;
+          icon-color = c.base05;
+          label-color = c.base05;
         };
 
         # CPU with per-core usage bars like waybar. The built-in cpu module

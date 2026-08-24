@@ -7,7 +7,7 @@
 }:
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
-  gomodoro = pkgs.callPackage ./modules/gomodoro.nix { };
+  # gomodoro = pkgs.callPackage ./modules/gomodoro.nix { };
   # chronos = pkgs.callPackage ./modules/chronos.nix { };
 in
 {
@@ -55,7 +55,7 @@ in
 
   home.packages = with pkgs; [
     monitui
-    gomodoro
+    # gomodoro
     # chronos
 
     pciutils
@@ -120,7 +120,7 @@ in
 
     # Others
     wl-clipboard # Comand-line copy/paste utilities for Wayland
-    libnotify # notify-send for gomodoro notifications
+    # libnotify # notify-send for gomodoro notifications
     pkgs.adwaita-icon-theme # icon theme for notifications
   ];
 
