@@ -31,6 +31,11 @@
     # SL automatically appends your Windows PATH environment variable to your Linux PATH
     wslConf.interop.appendWindowsPath = true;
 
+    # Lower MTU to avoid PMTU blackhole through Barracuda VPN — default 1430 stalls
+    # large TCP reads (e.g. Postgres JDBC) over the tunnel; connect succeeds, response
+    # read hangs forever.
+    wslConf.boot.command = "ip link set dev eth0 mtu 1400";
+
     # Enable integration with Docker Desktop (needs to be installed)
     docker-desktop.enable = false;
   };
@@ -51,6 +56,8 @@
     bun
     pv # Tool for monitoring the progress of data through a pipeline
     jq
+    javaPackages.compiler.temurin-bin.jdk-17
+    javaPackages.compiler.temurin-bin.jdk-21
     # liquibase
   ];
 
@@ -77,5 +84,12 @@
 
   programs.zsh.enable = true;
   programs.nix-ld.enable = true; # NixOS has no /lib/ld-linux.so — all binaries need it to start. nix-ld creates fake one. Without it, any binary not built for NixOS crashes immediately
+  programs.nix-ld.libraries = with pkgs; [
+    libx11
+    libxext
+    libxrender
+    libxtst
+    libxi
+  ]; # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11 libs
   time.timeZone = "Europe/Berlin";
 }

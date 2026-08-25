@@ -65,7 +65,7 @@ in
 
   home.sessionVariables = {
     EDITOR = "vim";
-    JAVA_HOME = "${pkgs.temurin-bin-21}/lib/openjdk";
+    JAVA_HOME = "${pkgs.temurin-bin-21}";
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
   };
 
