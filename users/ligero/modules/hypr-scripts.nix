@@ -18,9 +18,9 @@
       source = ../scripts/cpu.sh;
       executable = true;
     };
-    ".config/hypr/bin/lid-handler.sh" = {
-      source = ../scripts/lid-handler.sh;
-      executable = true;
-    };
+    # ".config/hypr/bin/lid-handler.sh" = {
+    #   source = ../scripts/lid-handler.sh;
+    #   executable = true;
+    # };
   };
 }

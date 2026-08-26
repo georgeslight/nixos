@@ -315,8 +315,8 @@
         ", XF86AudioPause, exec, playerctl play-pause"
         ", XF86AudioPlay, exec, playerctl play-pause"
         ", XF86AudioPrev, exec, playerctl previous"
-        ",switch:on:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh close"
-        ",switch:off:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh open"
+        # ",switch:on:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh close"
+        # ",switch:off:Lid Switch,exec, ~/.config/hypr/bin/lid-handler.sh open"
       ];
       # Volume and brightness keys
       bindel = [
