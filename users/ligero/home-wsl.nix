@@ -56,6 +56,7 @@ in
     # postgresql
     # gitu
     # helix # provided by helix-config's homeManagerModule (sharedModules in flake.nix)
+    codecrafters-cli
   ];
 
   # Create a symlink from a Windows to WSL home directory
