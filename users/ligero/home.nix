@@ -96,6 +96,7 @@ in
     spotify
     kdePackages.okular
     element-desktop
+    brave
 
     # Dev
     pkgs-unstable.go
