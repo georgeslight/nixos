@@ -71,6 +71,8 @@
     { key = "U"; action = "<cmd>redo<cr>"; mode = "n"; options = { desc = "Redo"; noremap = true; silent = true; }; }
 
     # ────────── editing ──────────
+    { key = "c";         action = "\"_c";          mode = [ "n" "x" ]; options.desc = "Change without yanking"; }
+    { key = "C";         action = "\"_C";          mode = [ "n" "x" ]; options.desc = "Change to EOL without yanking"; }
     { key = "p";         action = "\"_dP";         mode = "x"; options.desc = "Paste without losing yank"; }
     { key = "<leader>p"; action = "\"_diw\"0P";    mode = "n"; options.desc = "Paste replace word"; }
     { key = "J";    action = ":m '>+1<CR>gv=gv"; mode = "v"; options = { desc = "Move selection down"; remap = true; }; }
