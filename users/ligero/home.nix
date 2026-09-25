@@ -28,7 +28,7 @@ in
     ./modules/lazygit.nix
     ./modules/tmux.nix
     ./modules/claude.nix
-    ./modules/crush.nix
+    # ./modules/crush.nix
     ./modules/zed.nix
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
@@ -110,7 +110,7 @@ in
     kubectl
     tilt
     pkgs-unstable.dbeaver-bin
-    pkgs-unstable.beekeeper-studio
+    # pkgs-unstable.beekeeper-studio
     devenv
 
 
