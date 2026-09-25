@@ -75,6 +75,7 @@ in
     calcure # calendar
     # pkgs-unstable.logseq # note-taking app
     glow # render markdown on the CLI, with pizzazz
+    codecrafters-cli
 
     # TUIs
     pi-coding-agent
