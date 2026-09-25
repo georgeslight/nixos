@@ -26,6 +26,13 @@
 
   swapDevices = [ ];
 
+  # zram: compressed RAM-backed swap, faster than disk swap for short build spikes
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50; # ~7.5 GiB on this 15 GiB machine
+    algorithm = "zstd";
+  };
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

@@ -76,6 +76,10 @@
     "nix-command"
     "flakes"
   ];
+  # Limit parallel builds so memory-hungry Rust crates (e.g. wayle's LTO
+  # codegen-units=1) don't collectively exhaust RAM and get OOM-killed.
+  nix.settings.max-jobs = 4;
+  nix.settings.cores = 2;
   nix.settings.accept-flake-config = true;
   nix.settings.trusted-users = [
     "root"
