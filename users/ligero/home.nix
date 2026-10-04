@@ -7,6 +7,7 @@
 }:
 let
   monitui = pkgs.callPackage ./modules/monitui.nix { };
+  d4s = pkgs.callPackage ./modules/d4s.nix { };
   # gomodoro = pkgs.callPackage ./modules/gomodoro.nix { };
   # chronos = pkgs.callPackage ./modules/chronos.nix { };
 in
@@ -27,9 +28,9 @@ in
     ./modules/btop.nix
     ./modules/lazygit.nix
     ./modules/tmux.nix
-    ./modules/claude.nix
+    # ./modules/claude.nix
     # ./modules/crush.nix
-    ./modules/zed.nix
+    # ./modules/zed.nix
     ./modules/tmux.nix
     # ./modules/nvf/default.nix
     ./modules/nixvim/default.nix
@@ -55,6 +56,7 @@ in
 
   home.packages = with pkgs; [
     monitui
+    d4s
     # gomodoro
     # chronos
 
@@ -113,7 +115,6 @@ in
     pkgs-unstable.dbeaver-bin
     # pkgs-unstable.beekeeper-studio
     devenv
-
 
     # Game
     # steam

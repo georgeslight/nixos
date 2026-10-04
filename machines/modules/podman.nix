@@ -16,5 +16,6 @@
     # lazydocker
     docker-compose
     podman-compose
+    podman-desktop
   ];
 }
