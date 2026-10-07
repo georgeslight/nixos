@@ -6,14 +6,24 @@
 }:
 
 {
-  imports = [
-    ./modules/podman.nix
+  ligero.extraSystemPackages = with pkgs; [
+    curl
+    wget
+    git
+    htop
+    fastfetch
+    file
+    unzip
+    bun
+    pv # monitor progress of data through a pipeline
+    jq
+    javaPackages.compiler.temurin-bin.jdk-17
+    javaPackages.compiler.temurin-bin.jdk-21
+    # liquibase
   ];
-  system.stateVersion = "26.05";
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
+  imports = [
+    ../../base/modules/nixos/podman.nix
   ];
 
   wsl = {
@@ -42,23 +52,6 @@
 
   systemd.tmpfiles.rules = [
     "d /run/user/1000 0700 ligero users -"
-  ];
-  nixpkgs.config.allowUnfree = true;
-  # System packages for WSL
-  environment.systemPackages = with pkgs; [
-    curl
-    wget
-    git
-    htop
-    fastfetch
-    file
-    unzip
-    bun
-    pv # Tool for monitoring the progress of data through a pipeline
-    jq
-    javaPackages.compiler.temurin-bin.jdk-17
-    javaPackages.compiler.temurin-bin.jdk-21
-    # liquibase
   ];
 
   # User configuration
@@ -91,5 +84,4 @@
     libxtst
     libxi
   ]; # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11 libs
-  time.timeZone = "Europe/Berlin";
 }

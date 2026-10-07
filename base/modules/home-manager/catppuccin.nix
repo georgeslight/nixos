@@ -1,0 +1,14 @@
+{
+  ...
+}:
+
+{
+  # Catppuccin theme for the apps that DMS doesn't style itself (terminals,
+  # TUIs, editors, etc.). DMS keeps owning the shell/bar/theme; this fills in
+  # the rest. Stylix was dropped earlier and this replaces that role.
+  catppuccin = {
+    enable = true;
+    flavor = "mocha";
+    accent = "mauve";
+  };
+}

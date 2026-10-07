@@ -1,5 +1,4 @@
 {
-  config,
   pkgs-unstable,
   ...
 }:
@@ -72,7 +71,7 @@
         /* Active tab */
         tabbar tab:checked {
           border: none;
-          border-bottom: 2px solid ${config.lib.stylix.colors.withHashtag.base0D};
+          border-bottom: 2px solid #7aa2f7;
           border-radius: 0;
           box-shadow: none;
           font-weight: bold;

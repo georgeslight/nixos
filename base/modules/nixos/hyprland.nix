@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
@@ -10,16 +9,14 @@
     xwayland.enable = true;
   };
 
-  # NetworkManager manages WiFi via its default wpa_supplicant backend. It
-  # also provides the D-Bus API that wayle's network module needs.
+  # NetworkManager manages WiFi via its default wpa_supplicant backend. It also
+  # provides the D-Bus API that the shell's network module needs.
   networking.networkmanager.enable = true;
 
-  # upower provides the D-Bus API that wayle's battery module needs.
+  # upower provides the D-Bus API that the shell's battery module needs.
   services.upower.enable = true;
 
   environment.systemPackages = with pkgs; [
-    pkgs-unstable.elephant
-    hyprland-workspaces
     hyprsome
     hyprshot
   ];

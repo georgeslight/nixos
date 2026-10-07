@@ -1,25 +1,25 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 
 {
-  imports = [
-    ./home-server-hardware.nix
-  ];
+  ligero = {
+    userName = "ligeros";
+    timeZone = "Europe/Amsterdam";
+  };
 
-  # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "home-server";
 
-  # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
-  time.timeZone = "Europe/Amsterdam";
-
-  # Define a user account. Don't forget to set a password with 'passwd'.
   users.users.ligeros = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable 'sudo' for the user.
+    extraGroups = [ "wheel" ];
     packages = with pkgs; [
       wget
       helix
@@ -53,6 +53,4 @@
   networking.firewall.allowedTCPPorts = [
     22
   ];
-
-  system.stateVersion = "26.05";
 }

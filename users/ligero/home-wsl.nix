@@ -1,30 +1,23 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
-  inputs,
   ...
 }:
 
 let
-  d4s = pkgs.callPackage ./modules/d4s.nix {};
+  d4s = pkgs.callPackage ../../base/modules/home-manager/d4s.nix { };
 in
 
 {
   imports = [
-    ./modules/zsh.nix
-    ./modules/zsh-wsl.nix
-    # ./modules/helix/helix.nix
-    ./modules/yazi.nix
-    # ./modules/lazysql.nix
-    # ./modules/ghostty.nix
-    ./modules/tmux.nix
-    ./modules/lazygit.nix
-    ./modules/k9s.nix
-    # ./modules/nix-search-tv.nix
-    # ./modules/nvf/default.nix
-    ./modules/nixvim/default.nix
-    ./modules/claude.nix
+    ../../base/modules/home-manager/zsh.nix
+    ../../base/modules/home-manager/zsh-wsl.nix
+    ../../base/modules/home-manager/yazi.nix
+    ../../base/modules/home-manager/tmux.nix
+    ../../base/modules/home-manager/lazygit.nix
+    ../../base/modules/home-manager/k9s.nix
+    ../../base/modules/home-manager/nixvim/default.nix
+    ../../base/modules/home-manager/claude.nix
   ];
 
   home.username = "ligero";
@@ -40,22 +33,10 @@ in
     (writeShellScriptBin "wl-copy" "exec clip.exe")
     (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
 
-    # lazygit    # Simple terminal UI for git commands
-    # lazydocker # Simple terminal UI for both docker and docker-compose
-    fd # Simple, fast and user-friendly alternative to find
-    # k9s # Kubernetes CLI To Manage Your Clusters In Style
-    # qemu # Generic and open source machine emulator and virtualizer
-    kubectl # Kubernetes CLI
-    lsof # Tool to list open files
-    # tmux       # Terminal multiplexer
-    # glow # Render markdown on the CLI, with pizzazz
-    # glab # GitLab CLI tool bringing GitLab to your command line
-    # zellij
+    fd
+    kubectl
+    lsof
     go
-    # exercism
-    # postgresql
-    # gitu
-    # helix # provided by helix-config's homeManagerModule (sharedModules in flake.nix)
     codecrafters-cli
   ];
 
