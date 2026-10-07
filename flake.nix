@@ -13,7 +13,7 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     dms.url = "github:AvengeMedia/DankMaterialShell";
     dank-greeter.url = "github:AvengeMedia/dank-greeter";
-    dankcalendar.url = "github:georgeslight/dankcalendar/fix/caldav-getlastmodified-date-parse";
+    dankcalendar.url = "github:AvengeMedia/dankcalendar";
     catppuccin.url = "github:catppuccin/nix/release-26.05";
   };
 

@@ -92,16 +92,15 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1791377373,
+        "lastModified": 1791382208,
         "narHash": "sha256-hVWB25cAkbNEZ2gipLgfMpp8SaFj1Tm7oF44xBpGXIk=",
-        "owner": "georgeslight",
+        "owner": "AvengeMedia",
         "repo": "dankcalendar",
-        "rev": "9e8e7309db95a373266bae2437ad1d52abf71969",
+        "rev": "7c8d682e827877d5d727af192c77252ce7437aad",
         "type": "github"
       },
       "original": {
-        "owner": "georgeslight",
-        "ref": "fix/caldav-getlastmodified-date-parse",
+        "owner": "AvengeMedia",
         "repo": "dankcalendar",
         "type": "github"
       }
