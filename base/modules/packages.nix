@@ -10,13 +10,14 @@ let
     [
       # System / shell essentials
       git
-      vim
+      # vim
       curl
       wget
       unzip
       gnumake
       libnotify
-      nautilus
+      # nautilus
+      thunar
       alejandra
       blueman
       clipse
@@ -59,55 +60,53 @@ let
     ];
 
   # Packages installed into the user's Home Manager profile.
-  homePackages =
-    with pkgs;
-    [
-      pciutils
+  homePackages = with pkgs; [
+    pciutils
 
-      # TUIs / status
-      impala # network
-      wiremix # audio
-      bluetui # bluetooth
-      pulseaudio # sound server
-      bc # software calculator
-      htop # process viewer
-      calcure # calendar
-      glow # render markdown on the CLI
-      codecrafters-cli
+    # TUIs / status
+    impala # network
+    wiremix # audio
+    bluetui # bluetooth
+    pulseaudio # sound server
+    bc # software calculator
+    htop # process viewer
+    calcure # calendar
+    glow # render markdown on the CLI
+    codecrafters-cli
 
-      # Coding agents
-      pi-coding-agent
-      gitu
-      opencode
+    # Coding agents
+    pi-coding-agent
+    gitu
+    opencode
 
-      # Apps
-      thunderbird
-      proton-pass
-      signal-desktop
-      whatsapp-electron
-      krita
-      discord
-      onlyoffice-desktopeditors
-      spotify
-      kdePackages.okular
-      element-desktop
-      brave
+    # Apps
+    thunderbird
+    proton-pass
+    signal-desktop
+    whatsapp-electron
+    krita
+    discord
+    onlyoffice-desktopeditors
+    spotify
+    kdePackages.okular
+    element-desktop
+    brave
 
-      # Dev
-      pkgs-unstable.go
-      gcc
-      yaak
-      tig
-      minikube
-      kubectl
-      tilt
-      pkgs-unstable.dbeaver-bin
-      devenv
+    # Dev
+    pkgs-unstable.go
+    gcc
+    yaak
+    tig
+    minikube
+    kubectl
+    tilt
+    pkgs-unstable.dbeaver-bin
+    devenv
 
-      # Others
-      wl-clipboard
-      adwaita-icon-theme # icon theme for notifications
-    ];
+    # Others
+    wl-clipboard
+    adwaita-icon-theme # icon theme for notifications
+  ];
 in
 {
   inherit systemPackages homePackages;
