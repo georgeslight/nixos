@@ -17,7 +17,6 @@
   services.upower.enable = true;
 
   environment.systemPackages = with pkgs; [
-    hyprsome
     hyprshot
   ];
 
