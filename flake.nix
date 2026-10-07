@@ -12,6 +12,8 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     dms.url = "github:AvengeMedia/DankMaterialShell";
+    dank-greeter.url = "github:AvengeMedia/dank-greeter";
+    dankcalendar.url = "github:georgeslight/dankcalendar/fix/caldav-getlastmodified-date-parse";
     catppuccin.url = "github:catppuccin/nix/release-26.05";
   };
 
@@ -24,6 +26,8 @@
       nixvim,
       helix-config,
       dms,
+      dank-greeter,
+      dankcalendar,
       catppuccin,
       ...
     }:
@@ -46,6 +50,7 @@
         nixvim.homeModules.default
         helix-config.homeManagerModules.default
         catppuccin.homeModules.catppuccin
+        dankcalendar.homeModules.dank-calendar
       ];
     in
     {
@@ -70,6 +75,7 @@
           modules = [
             ./base/config.nix
             ./hosts/dell-xps/configuration.nix
+            dank-greeter.nixosModules.dank-greeter
             home-manager.nixosModules.home-manager
             {
               home-manager = {

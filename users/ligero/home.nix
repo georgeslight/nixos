@@ -22,6 +22,7 @@ in
     ../../base/modules/home-manager/kitty.nix
     ../../base/modules/home-manager/nix-search-tv.nix
     ../../base/modules/home-manager/dms.nix
+    ../../base/modules/home-manager/dankcalendar.nix
     ../../base/modules/home-manager/librewolf.nix
     ../../base/modules/home-manager/btop.nix
     ../../base/modules/home-manager/lazygit.nix
@@ -40,7 +41,7 @@ in
     # ../../base/modules/home-manager/hypridle.nix
     # ../../base/modules/home-manager/hyprpaper.nix
     # ../../base/modules/home-manager/hyprsunset.nix
-    # ../../base/modules/home-manager/pyprland.nix
+    ../../base/modules/home-manager/pyprland.nix
     # ../../base/modules/home-manager/hypr-scripts.nix
 
     # Unused:

@@ -1,18 +1,23 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 
 {
   ligero = {
     desktop = true;
-    extraSystemPackages = with pkgs; [ bluez ];
+    extraSystemPackages = with pkgs; [
+      bluez
+      inputs.dank-greeter.packages.${pkgs.system}.dms-greeter
+    ];
   };
 
   imports = [
     ./hardware.nix
     ../../base/modules/nixos/hyprland.nix
     ../../base/modules/nixos/dms.nix
+    ../../base/modules/nixos/dank-greeter.nix
     ../../base/modules/nixos/keyd.nix
     ../../base/modules/nixos/podman.nix
     # ../../base/modules/nixos/firefox.nix

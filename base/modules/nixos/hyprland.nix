@@ -21,12 +21,5 @@
     hyprshot
   ];
 
-  programs.zsh = {
-    enable = true;
-    shellInit = ''
-      if [ "$(tty)" = "/dev/tty1" ]; then
-        exec start-hyprland
-      fi
-    '';
-  };
+  programs.zsh.enable = true;
 }
