@@ -28,6 +28,9 @@
     text = ''
       -- User keybind overrides (loaded after DMS default binds).
 
+      -- Focus follows the mouse (DMS defaults to follow_mouse = 0).
+      hl.config({ input = { follow_mouse = 1 } })
+
       -- Drop DMS's default terminal bind (SUPER + T); SUPER + Return is the terminal now.
       hl.unbind("SUPER + T")
 
