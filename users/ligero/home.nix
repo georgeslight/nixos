@@ -70,7 +70,7 @@ in
 
   home.sessionVariables = {
     GOTOOLCHAIN = "local";
-    EDITOR = "hx";
+    EDITOR = "nvim";
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
     BROWSER = "librewolf";
     PDFVIEWER = "okular";
