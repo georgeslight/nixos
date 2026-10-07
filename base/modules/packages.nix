@@ -44,21 +44,16 @@ let
       fastfetch
 
       # GUIs
-      obsidian
       vlc
       signal-desktop
 
       # Development tools
-      github-desktop
-      gh
 
       # Containers / media
       docker-compose
       ffmpeg
     ]
     ++ lib.optionals (pkgs.system == "x86_64-linux") [
-      typora
-      dropbox
       spotify
     ];
 
