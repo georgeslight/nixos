@@ -10,5 +10,9 @@
     enable = true;
     flavor = "mocha";
     accent = "mauve";
+    cursors = {
+      enable = true;
+      accent = "dark";
+    };
   };
 }
