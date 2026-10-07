@@ -63,7 +63,7 @@
       hl.bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"))
 
       -- File manager (yazi in a terminal)
-      hl.bind("SUPER + E", hl.dsp.exec_cmd("ghostty -e yazi"))
+      hl.bind("SUPER + E", hl.dsp.exec_cmd("ghostty -e superfile"))
 
       -- Browser
       hl.bind("SUPER + B", hl.dsp.exec_cmd("librewolf"))
