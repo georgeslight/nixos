@@ -86,7 +86,7 @@
 
     # ────────── tools ──────────
     { key = "<leader>e"; action = "<cmd>lua MiniFiles.open()<cr>"; mode = "n"; options.desc = "File explorer"; }
-    { key = "<leader>y"; action = "<cmd>Yazi<cr>";                 mode = "n"; options.desc = "Yazi"; }
+    { key = "<leader>y"; action = "<cmd>lua require('superfile').open()<cr>"; mode = "n"; options.desc = "Superfile"; }
     { key = "<C-g>";     action = "<cmd>LazyGit<cr>";              mode = "n"; options.desc = "Lazygit"; }
     { key = "<leader>g";     action = "<cmd>Neogit<cr>";               mode = "n"; options.desc = "Neogit"; }
 
