@@ -51,6 +51,11 @@
         },
       })
 
+      -- Move clipboard off SUPER + V (DMS default); SUPER + V becomes float/tile toggle.
+      hl.unbind("SUPER + V")
+      hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("dms ipc call clipboard toggle"))
+      hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
+
       -- Drop DMS's default terminal bind (SUPER + T); SUPER + Return is the terminal now.
       hl.unbind("SUPER + T")
 
