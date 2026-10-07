@@ -83,9 +83,9 @@
       gnome.enable = false;
       # Keep default Qt theming (no kvantum).
       qt.enable = false;
-      # base16-nvim has fuller tree-sitter (@group) highlight coverage than
-      # the default mini.base16, so nvim coloring matches helix's richness.
-      nixvim.plugin = "base16-nvim";
+      # nvim theme is set explicitly via tokyonight (colorschemes.tokyonight),
+      # so Stylix must not override it.
+      nixvim.enable = false;
     };
   };
 }
