@@ -31,6 +31,26 @@
       -- Focus follows the mouse (DMS defaults to follow_mouse = 0).
       hl.config({ input = { follow_mouse = 1 } })
 
+      -- Darker, more vivid focused-window border (DMS default active_border is a
+      -- pale lavender rgb(d0bcff)).
+      hl.config({
+        general = {
+          col = {
+            active_border = "rgb(a855f7)",
+          },
+        },
+        group = {
+          col = {
+            border_active = "rgb(a855f7)",
+          },
+          groupbar = {
+            col = {
+              active = "rgb(a855f7)",
+            },
+          },
+        },
+      })
+
       -- Drop DMS's default terminal bind (SUPER + T); SUPER + Return is the terminal now.
       hl.unbind("SUPER + T")
 
