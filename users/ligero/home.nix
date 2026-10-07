@@ -28,6 +28,7 @@ in
     ../../base/modules/home-manager/lazygit.nix
     ../../base/modules/home-manager/tmux.nix
     ../../base/modules/home-manager/nixvim/default.nix
+    ../../base/modules/home-manager/zed.nix
 
     # Disabled — DMS takes over the bar / notifications / lock / idle /
     # wallpaper / launcher, so these modules are no longer imported:
@@ -41,13 +42,12 @@ in
     # ../../base/modules/home-manager/hypridle.nix
     # ../../base/modules/home-manager/hyprpaper.nix
     # ../../base/modules/home-manager/hyprsunset.nix
-    ../../base/modules/home-manager/pyprland.nix
+    # ../../base/modules/home-manager/pyprland.nix
     # ../../base/modules/home-manager/hypr-scripts.nix
 
     # Unused:
     # ../../base/modules/home-manager/claude.nix
     # ../../base/modules/home-manager/crush.nix
-    # ../../base/modules/home-manager/zed.nix
     # ../../base/modules/home-manager/yazelix.nix
     # ../../base/modules/home-manager/zellij.nix
     # ../../base/modules/home-manager/lazyvim.nix
