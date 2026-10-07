@@ -28,6 +28,9 @@
     text = ''
       -- User keybind overrides (loaded after DMS default binds).
 
+      -- Drop DMS's default terminal bind (SUPER + T); SUPER + Return is the terminal now.
+      hl.unbind("SUPER + T")
+
       -- Terminal
       hl.bind("SUPER + Return", hl.dsp.exec_cmd("ghostty"))
 
@@ -39,6 +42,11 @@
 
       -- Power menu (centered modal)
       hl.bind("SUPER + Escape", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
+
+      -- Workspace navigation (DMS bound SUPER + TAB to the overview; reclaim it)
+      hl.unbind("SUPER + TAB")
+      hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "e+1" }))
+      hl.bind("SUPER + SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }))
     '';
   };
 }

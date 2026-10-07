@@ -13,8 +13,8 @@
     # so DMS owns the theme for the shell and the apps it knows how to style.
     # Anything it does not cover can be re-styled later by re-adding Stylix.
 
-    # Tune the shell here as an attribute set; it is serialized to
-    # ~/.config/DankMaterialShell/settings.json.
-    settings = { };
+    # settings.json is owned by DMS itself at runtime (dynamic theming).
+    # Setting `settings = { ... }` here makes home-manager clobber that live
+    # file on every activation, so leave it empty.
   };
 }

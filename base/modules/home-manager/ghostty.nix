@@ -15,6 +15,7 @@
       mouse-hide-while-typing = true;
       scrollback-limit = 1000000;
       window-save-state = "always";
+      background-opacity = 0.9;
 
       keybind = [
         "ctrl+i=unbind"

@@ -22,10 +22,10 @@
         # Theme colors are managed by Stylix (stylix.targets.lazygit).
       };
       git = {
-        pagers = [
+        diffRenderers = [
           {
             colorArg = "never";
-            pager = "ydiff -p cat -s --wrap --width={{columnWidth}}";
+            command = "ydiff -p cat -s --wrap --width={{columnWidth}}";
           }
         ];
         log = {
