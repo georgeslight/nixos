@@ -70,6 +70,45 @@
       hl.unbind("SUPER + TAB")
       hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "e+1" }))
       hl.bind("SUPER + SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }))
+
+      -- Per-display workspaces: each monitor owns its own range of workspaces.
+      -- eDP-1 -> 1-10, DP-3 -> 11-20, DP-4 -> 21-30.
+      for i = 1, 10 do
+        hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1" })
+      end
+      for i = 11, 20 do
+        hl.workspace_rule({ workspace = tostring(i), monitor = "DP-3" })
+      end
+      for i = 21, 30 do
+        hl.workspace_rule({ workspace = tostring(i), monitor = "DP-4" })
+      end
+
+      -- Per-display workspace keys. hyprsome is incompatible with Hyprland
+      -- 0.55's Lua dispatch, so compute the workspace number directly from the
+      -- focused monitor's id: monitor id * 10 + key (key 1..10, where the "0"
+      -- key means 10). eDP-1 (id 0) -> 1..10, DP-3 (id 1) -> 11..20,
+      -- DP-4 (id 2) -> 21..30.
+      local function focus_ws(key)
+        local mon = hl.get_active_monitor()
+        local id = mon and mon.id or 0
+        hl.dispatch(hl.dsp.focus({ workspace = tostring(id * 10 + key) }))
+      end
+      local function move_ws(key)
+        local mon = hl.get_active_monitor()
+        local id = mon and mon.id or 0
+        hl.dispatch(hl.dsp.window.move({ workspace = tostring(id * 10 + key) }))
+      end
+      for key = 1, 9 do
+        local k = key
+        hl.unbind("SUPER + " .. k)
+        hl.unbind("SUPER + SHIFT + " .. k)
+        hl.bind("SUPER + " .. k, function() focus_ws(k) end)
+        hl.bind("SUPER + SHIFT + " .. k, function() move_ws(k) end)
+      end
+      hl.unbind("SUPER + 0")
+      hl.unbind("SUPER + SHIFT + 0")
+      hl.bind("SUPER + 0", function() focus_ws(10) end)
+      hl.bind("SUPER + SHIFT + 0", function() move_ws(10) end)
     '';
   };
 }
