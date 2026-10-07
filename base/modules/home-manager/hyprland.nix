@@ -68,6 +68,9 @@
       -- Browser
       hl.bind("SUPER + B", hl.dsp.exec_cmd("librewolf"))
 
+      -- DeepSeek
+      hl.bind("SUPER + A", hl.dsp.exec_cmd("librewolf --new-window https://chat.deepseek.com/"))
+
       -- Power menu (centered modal)
       hl.bind("SUPER + Escape", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
 
