@@ -48,7 +48,6 @@ in
     # Unused:
     # ../../base/modules/home-manager/claude.nix
     # ../../base/modules/home-manager/crush.nix
-    # ../../base/modules/home-manager/yazelix.nix
     # ../../base/modules/home-manager/zellij.nix
     # ../../base/modules/home-manager/lazyvim.nix
   ]
