@@ -15,6 +15,10 @@
     dank-greeter.url = "github:AvengeMedia/dank-greeter";
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
     catppuccin.url = "github:catppuccin/nix/release-26.05";
+    niri-flake = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -29,6 +33,7 @@
       dank-greeter,
       dankcalendar,
       catppuccin,
+      niri-flake,
       ...
     }:
     let
@@ -83,6 +88,33 @@
                 useUserPackages = true;
                 extraSpecialArgs = specialArgs;
                 sharedModules = sharedModules ++ [ dms.homeModules.dank-material-shell ];
+                users.ligero = import ./users/ligero/home.nix;
+              };
+            }
+          ];
+        };
+
+        # NixOS & niri (DMS shell on top)
+        niri = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = specialArgs;
+          modules = [
+            ./base/config.nix
+            ./hosts/dell-xps/configuration-niri.nix
+            dank-greeter.nixosModules.dank-greeter
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                extraSpecialArgs = specialArgs;
+                sharedModules =
+                  sharedModules
+                  ++ [
+                    dms.homeModules.dank-material-shell
+                    dms.homeModules.niri
+                    niri-flake.homeModules.niri
+                  ];
                 users.ligero = import ./users/ligero/home.nix;
               };
             }

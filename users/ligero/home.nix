@@ -56,6 +56,9 @@ in
   ])
   ++ (lib.optionals (osConfig.programs.hyprland.enable or false) [
     ../../base/modules/home-manager/hyprland.nix
+  ])
+  ++ (lib.optionals (osConfig.programs.niri.enable or false) [
+    ../../base/modules/home-manager/niri.nix
   ]);
 
   home.packages = [
@@ -73,6 +76,7 @@ in
     DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
     BROWSER = "librewolf";
     PDFVIEWER = "okular";
+    NIXOS_OZONE_WL = "1";
   };
 
   # Let Home Manager install and manage itself.

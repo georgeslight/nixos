@@ -33,10 +33,6 @@ let
       playerctl
       pavucontrol
 
-      # Hyprland helpers
-      hyprshot
-      hyprpicker
-
       # TUIs
       lazygit
       lazydocker

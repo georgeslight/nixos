@@ -1,23 +1,44 @@
 {
+  lib,
+  config,
   ...
 }:
 
+let
+  cfg = config.ligero.greeter;
+in
 {
-  users.groups.greeter = { };
-  users.users.greeter = {
-    isSystemUser = true;
-    group = "greeter";
+  options.ligero.greeter = {
+    compositor = lib.mkOption {
+      type = lib.types.enum [
+        "niri"
+        "hyprland"
+      ];
+      default = "hyprland";
+      description = "Compositor the greeter runs in";
+    };
+    compositorConfig = lib.mkOption {
+      type = lib.types.lines;
+      default = "monitor=,preferred,auto,1";
+      description = "Compositor-specific config passed to the greeter session";
+    };
   };
 
-  services.greetd.settings.default_session.user = "greeter";
+  config = {
+    users.groups.greeter = { };
+    users.users.greeter = {
+      isSystemUser = true;
+      group = "greeter";
+    };
 
-  programs.dms-greeter = {
-    enable = true;
-    compositor.name = "hyprland";
-    # Match the main session's monitor scale (see ~/.config/hypr/dms/outputs.lua).
-    compositor.customConfig = ''
-      monitor=,preferred,auto,1
-    '';
-    configHome = "/home/ligero";
+    services.greetd.settings.default_session.user = "greeter";
+
+    programs.dms-greeter = {
+      enable = true;
+      compositor.name = cfg.compositor;
+      # Match the main session's monitor scale (see ~/.config/hypr/dms/outputs.lua).
+      compositor.customConfig = cfg.compositorConfig;
+      configHome = "/home/ligero";
+    };
   };
 }
