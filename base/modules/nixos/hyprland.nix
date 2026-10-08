@@ -18,6 +18,7 @@
 
   environment.systemPackages = with pkgs; [
     hyprshot
+    hyprpicker
   ];
 
   programs.zsh.enable = true;
