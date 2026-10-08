@@ -22,7 +22,7 @@
     extraGroups = [ "wheel" ];
     packages = with pkgs; [
       wget
-      helix
+      # helix
       git
       podman
       podman-compose

@@ -5,10 +5,10 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
-    helix-config = {
-      url = "path:./base/modules/home-manager/helix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # helix-config = {
+    #   url = "path:./base/modules/home-manager/helix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     dms.url = "github:AvengeMedia/DankMaterialShell";
@@ -24,7 +24,7 @@
       home-manager,
       nixos-wsl,
       nixvim,
-      helix-config,
+      # helix-config,
       dms,
       dank-greeter,
       dankcalendar,
@@ -48,7 +48,7 @@
       # Shared home-manager modules used by every managed user.
       sharedModules = [
         nixvim.homeModules.default
-        helix-config.homeManagerModules.default
+        # helix-config.homeManagerModules.default
         catppuccin.homeModules.catppuccin
         dankcalendar.homeModules.dank-calendar
       ];
