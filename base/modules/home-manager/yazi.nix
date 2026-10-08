@@ -39,12 +39,12 @@ in
       mount = mountPlugin;
     };
 
-    # Set hx as the default editor
+    # Set nvim as the default editor
     settings.opener = {
       edit = [
         {
-          run = "hx \"$@\"";
-          desc = "hx";
+          run = "nvim \"$@\"";
+          desc = "nvim";
           block = true;
           for = "unix";
         }

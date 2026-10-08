@@ -51,7 +51,7 @@
       # ld = "lazydocker";
       lg = "lazygit";
       TODO = "rg -p TODO | bat";
-      ihx = "hx $(fzf --preview='bat --color=always {}')";
+      inv = "nvim $(fzf --preview='bat --color=always {}')";
       spf = "superfile";
       y = "yazi";
       ".." = "cd ..";

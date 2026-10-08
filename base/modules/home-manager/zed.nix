@@ -21,8 +21,8 @@ in
     package = pkgs-unstable.zed-editor;
 
     userSettings = {
-      helix_mode = true;
-      vim_mode = false;
+      helix_mode = false;
+      vim_mode = true;
       base_keymap = "JetBrains";
       icon_theme = "Catppuccin Mocha";
       # theme is managed by Stylix (stylix.targets.zed)
