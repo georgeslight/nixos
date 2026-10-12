@@ -38,6 +38,7 @@ in
       settings.preview.enable = false;
     };
     trouble.enable = true;
+    nvim-tree.enable = true;
     # Git
     lazygit.enable = true;
     neogit.enable = true;
