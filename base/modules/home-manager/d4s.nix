@@ -12,9 +12,9 @@ buildGoModule rec {
     owner = "jr-k";
     repo = "d4s";
     rev = "master";
-    sha256 = "sha256-OyNqwr5Fwytuoe2ZyYFPJoNtGyx2TyhyWb9pBonH8fc=";
+    sha256 = "sha256-aDSrl5GiRidSW9J80lZR8WQMkaj4zmosMc7tqrM3YvY=";
   };
-  vendorHash = "sha256-JhCGWkzXYhMFlXFN1agqy9YH5JwibmNM8a90W9inpzk=";
+  vendorHash = "sha256-kHCFFnwPGXSHNOhm1vKm8dBsRki8fQB0pA9rub85LXQ=";
   meta = {
     mainProgram = "d4s";
     description = "A fast, keyboard-driven terminal UI to manage Docker containers, Compose stacks, and Swarm services with the ergonomics of K9s.";
