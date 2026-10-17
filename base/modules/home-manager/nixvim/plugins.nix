@@ -4,10 +4,10 @@ let
   superfile-nvim = pkgs.vimUtils.buildVimPlugin {
     name = "superfile.nvim";
     src = pkgs.fetchFromGitHub {
-      owner = "anaypurohit0907";
-      repo = "Superfile.nvim";
-      rev = "b98fccad872b7968050f6757bab88d4ac4c1a5be";
-      hash = "sha256-mDoxdk5Sk0rHbuav27KM3kkgciBBsjPUj1FPEHr8XBA=";
+      owner = "sonictim";
+      repo = "superfile.nvim";
+      rev = "c149a5336f40523af98299965ec7969f639e3928";
+      hash = "sha256-I3fAw/sCUF3Q2AoZjzfbp03cZ5AWBHfX3Iy8b857Kgg=";
     };
   };
 in
@@ -22,6 +22,12 @@ in
   ];
 
   programs.nixvim.extraPlugins = [ superfile-nvim ];
+
+  programs.nixvim.extraConfigLua = ''
+    require("superfile").setup({
+      resume = true,
+    })
+  '';
 
   programs.nixvim.colorschemes.tokyonight = {
     enable = true;
