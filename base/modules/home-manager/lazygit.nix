@@ -9,6 +9,7 @@
     tig
     ydiff
     pkgs-unstable.ec
+    neovim-remote
   ];
 
   programs.lazygit = {
@@ -20,6 +21,9 @@
         sidePanelWidth = 0.2;
         nerdFontsVersion = "3";
         # Theme colors are managed by Stylix (stylix.targets.lazygit).
+      };
+      os = {
+        editPreset = "nvim-remote";
       };
       git = {
         diffRenderers = [
