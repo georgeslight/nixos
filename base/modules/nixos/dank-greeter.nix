@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  dms-greeter,
   ...
 }:
 
@@ -35,6 +36,7 @@ in
 
     programs.dms-greeter = {
       enable = true;
+      package = dms-greeter;
       compositor.name = cfg.compositor;
       # Match the main session's monitor scale (see ~/.config/hypr/dms/outputs.lua).
       compositor.customConfig = cfg.compositorConfig;

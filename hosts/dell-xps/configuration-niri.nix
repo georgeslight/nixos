@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  dms-greeter,
   ...
 }:
 
@@ -13,7 +14,7 @@
     };
     extraSystemPackages = with pkgs; [
       bluez
-      inputs.dank-greeter.packages.${pkgs.system}.dms-greeter
+      dms-greeter
     ];
   };
 

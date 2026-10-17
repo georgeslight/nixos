@@ -14,7 +14,7 @@
     dms.url = "github:AvengeMedia/DankMaterialShell";
     dank-greeter.url = "github:AvengeMedia/dank-greeter";
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix";
     niri-flake = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,9 +46,14 @@
         inherit system;
         config.allowUnfree = true;
       };
+      # dms-greeter's go module download intermittently fails with an HTTP/2
+      # stream reset against proxy.golang.org; force HTTP/1.1 to work around it.
+      dms-greeter = (dank-greeter.packages.${system}.dms-greeter.overrideAttrs (
+        old: { env = (old.env or { }) // { GODEBUG = "http2client=0"; }; }
+      ));
       # Args passed to every NixOS / Home Manager configuration.
       specialArgs = {
-        inherit inputs pkgs-unstable system;
+        inherit inputs pkgs-unstable system dms-greeter;
       };
       # Shared home-manager modules used by every managed user.
       sharedModules = [
