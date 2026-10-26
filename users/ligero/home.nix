@@ -8,9 +8,10 @@
 let
   monitui = pkgs.callPackage ../../base/modules/home-manager/monitui.nix { };
   d4s = pkgs.callPackage ../../base/modules/home-manager/d4s.nix { };
-  sharedPackages = (import ../../base/modules/packages.nix {
+  packagesModule = import ../../base/modules/packages.nix {
     inherit pkgs pkgs-unstable lib;
-  }).homePackages;
+  };
+  sharedPackages = packagesModule.homePackages ++ packagesModule.homePackagesGui;
 in
 {
   imports = [

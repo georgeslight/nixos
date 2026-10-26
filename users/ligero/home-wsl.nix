@@ -1,11 +1,18 @@
 {
   config,
   pkgs,
+  pkgs-unstable,
+  lib,
   ...
 }:
 
 let
   d4s = pkgs.callPackage ../../base/modules/home-manager/d4s.nix { };
+  sharedPackages =
+    (import ../../base/modules/packages.nix {
+      inherit pkgs pkgs-unstable lib;
+    }).homePackages;
+
 in
 
 {
@@ -25,20 +32,20 @@ in
 
   home.stateVersion = "26.05";
 
-  home.packages = with pkgs; [
-    d4s
+  home.packages =
+    with pkgs;
+    [
+      d4s
 
-    # Clipboard bridge: wrap Windows tools as wl-copy/wl-paste so neovim's
-    # unnamedplus register works identically to Hyprland without wl-clipboard
-    (writeShellScriptBin "wl-copy" "exec clip.exe")
-    (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
+      # Clipboard bridge: wrap Windows tools as wl-copy/wl-paste so neovim's
+      # unnamedplus register works identically to Hyprland without wl-clipboard
+      (writeShellScriptBin "wl-copy" "exec clip.exe")
+      (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
 
-    fd
-    kubectl
-    lsof
-    go
-    codecrafters-cli
-  ];
+      fd
+      lsof
+    ]
+    ++ sharedPackages;
 
   # Create a symlink from a Windows to WSL home directory
   home.file = {

@@ -39,7 +39,6 @@ let
       btop
       powertop
       fastfetch
-      superfile
 
       # GUIs
       vlc
@@ -55,25 +54,43 @@ let
       spotify
     ];
 
-  # Packages installed into the user's Home Manager profile.
+  # Packages installed into the user's Home Manager profile on every host
+  # (NixOS desktop and WSL alike) — cross-platform CLI/TUI tools only.
   homePackages = with pkgs; [
-    pciutils
-
-    # TUIs / status
-    impala # network
-    wiremix # audio
-    bluetui # bluetooth
-    pulseaudio # sound server
     bc # software calculator
     htop # process viewer
-    calcure # calendar
+    # calcure # calendar
     glow # render markdown on the CLI
     codecrafters-cli
+    pkgs-unstable.superfile
 
     # Coding agents
     pi-coding-agent
     gitu
     opencode
+
+    # Dev
+    pkgs-unstable.go
+    gcc
+    gnumake
+    tig
+    minikube
+    kubectl
+    tilt
+    devenv
+  ];
+
+  # Packages only installed into the user's Home Manager profile on the
+  # NixOS desktop: GUI apps and hardware-dependent tools that don't make
+  # sense (or don't work) under WSL.
+  homePackagesGui = with pkgs; [
+    pciutils
+
+    # TUIs / status (need real hardware)
+    impala # network
+    wiremix # audio
+    bluetui # bluetooth
+    pulseaudio # sound server
 
     # Apps
     thunderbird
@@ -88,16 +105,9 @@ let
     element-desktop
     brave
 
-    # Dev
-    pkgs-unstable.go
-    gcc
+    # Dev (GUI)
     yaak
-    tig
-    minikube
-    kubectl
-    tilt
     pkgs-unstable.dbeaver-bin
-    devenv
 
     # Others
     wl-clipboard
@@ -105,5 +115,5 @@ let
   ];
 in
 {
-  inherit systemPackages homePackages;
+  inherit systemPackages homePackages homePackagesGui;
 }

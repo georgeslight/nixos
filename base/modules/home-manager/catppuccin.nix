@@ -8,6 +8,7 @@
   # the rest. Stylix was dropped earlier and this replaces that role.
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     accent = "mauve";
     cursors = {
