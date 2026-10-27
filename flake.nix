@@ -48,12 +48,21 @@
       };
       # dms-greeter's go module download intermittently fails with an HTTP/2
       # stream reset against proxy.golang.org; force HTTP/1.1 to work around it.
-      dms-greeter = (dank-greeter.packages.${system}.dms-greeter.overrideAttrs (
-        old: { env = (old.env or { }) // { GODEBUG = "http2client=0"; }; }
-      ));
+      dms-greeter = (
+        dank-greeter.packages.${system}.dms-greeter.overrideAttrs (old: {
+          env = (old.env or { }) // {
+            GODEBUG = "http2client=0";
+          };
+        })
+      );
       # Args passed to every NixOS / Home Manager configuration.
       specialArgs = {
-        inherit inputs pkgs-unstable system dms-greeter;
+        inherit
+          inputs
+          pkgs-unstable
+          system
+          dms-greeter
+          ;
       };
       # Shared home-manager modules used by every managed user.
       sharedModules = [
@@ -69,22 +78,25 @@
         inherit pkgs;
         # `osConfig` is the NixOS config when managed by NixOS; standalone there
         # is none, so pass an empty one (home.nix checks `.enable or false`).
-        extraSpecialArgs = specialArgs // { osConfig = { }; };
+        extraSpecialArgs = specialArgs // {
+          osConfig = { };
+        };
         modules = [
           ./users/ligero/home.nix
           dms.homeModules.dank-material-shell
-        ] ++ sharedModules;
+        ]
+        ++ sharedModules;
       };
 
       # NixOS systems
       nixosConfigurations = {
-        # NixOS & Hyprland (DMS shell on top)
+        # NixOS & Niri (DMS shell on top)
         ligero = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = specialArgs;
           modules = [
             ./base/config.nix
-            ./hosts/dell-xps/configuration.nix
+            ./hosts/fw13/configuration-niri.nix
             dank-greeter.nixosModules.dank-greeter
             home-manager.nixosModules.home-manager
             {
@@ -92,15 +104,19 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 extraSpecialArgs = specialArgs;
-                sharedModules = sharedModules ++ [ dms.homeModules.dank-material-shell ];
+                sharedModules = sharedModules ++ [
+                  dms.homeModules.dank-material-shell
+                  dms.homeModules.niri
+                  niri-flake.homeModules.niri
+                ];
                 users.ligero = import ./users/ligero/home.nix;
               };
             }
           ];
         };
 
-        # NixOS & niri (DMS shell on top)
-        niri = nixpkgs.lib.nixosSystem {
+        # NixOS (Dell XPS) & niri (DMS shell on top)
+        xps = nixpkgs.lib.nixosSystem {
           inherit system;
           specialArgs = specialArgs;
           modules = [
@@ -113,13 +129,11 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 extraSpecialArgs = specialArgs;
-                sharedModules =
-                  sharedModules
-                  ++ [
-                    dms.homeModules.dank-material-shell
-                    dms.homeModules.niri
-                    niri-flake.homeModules.niri
-                  ];
+                sharedModules = sharedModules ++ [
+                  dms.homeModules.dank-material-shell
+                  dms.homeModules.niri
+                  niri-flake.homeModules.niri
+                ];
                 users.ligero = import ./users/ligero/home.nix;
               };
             }
