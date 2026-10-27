@@ -63,4 +63,12 @@
   # terminal bind (Mod+Return is our only terminal key), so the shell keeps its
   # full default bind set without the duplicate terminal shortcut.
   xdg.configFile."niri/dms/binds.kdl".source = ./niri-dms-binds.kdl;
+
+  # niri has built-in xwayland-satellite integration (since 25.08): when
+  # xwayland-satellite is in PATH, niri creates the X11 sockets, exports
+  # $DISPLAY and spawns it on demand. X11-only apps such as OnlyOffice
+  # (which forces QT_QPA_PLATFORM=xcb) rely on this to get a display.
+  # Do NOT start xwayland-satellite manually (e.g. via a systemd user
+  # service) — that conflicts with niri's own integration.
+  home.packages = [ pkgs.xwayland-satellite ];
 }
