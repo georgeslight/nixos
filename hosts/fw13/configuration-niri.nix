@@ -25,6 +25,7 @@
     ../../base/modules/nixos/dank-greeter.nix
     ../../base/modules/nixos/keyd.nix
     ../../base/modules/nixos/podman.nix
+    ../../base/modules/nixos/dfiles.nix
     # ../../base/modules/nixos/firefox.nix
     # ../../base/modules/nixos/gnome.nix
     # ../../base/modules/nixos/forgejo-runner.nix

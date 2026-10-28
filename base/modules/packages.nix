@@ -17,7 +17,7 @@ let
       gnumake
       libnotify
       # nautilus
-      thunar
+      # thunar
       alejandra
       blueman
       clipse

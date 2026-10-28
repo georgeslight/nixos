@@ -14,6 +14,10 @@
     dms.url = "github:AvengeMedia/DankMaterialShell";
     dank-greeter.url = "github:AvengeMedia/dank-greeter";
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
+    dfiles = {
+      url = "github:duxlabs-dev/dux-files";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     catppuccin.url = "github:catppuccin/nix";
     niri-flake = {
       url = "github:sodiboo/niri-flake";
@@ -99,6 +103,7 @@
             ./hosts/fw13/configuration-niri.nix
             dank-greeter.nixosModules.dank-greeter
             home-manager.nixosModules.home-manager
+            inputs.dfiles.nixosModules.dux-files
             {
               home-manager = {
                 useGlobalPkgs = true;
