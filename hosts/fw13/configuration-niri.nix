@@ -64,6 +64,13 @@
     powerOnBoot = true;
   };
 
+  # Framework 13 fingerprint reader (Goodix) via libfprint/fprintd.
+  # fprintd defaults fprintAuth to true for every PAM service, so this also
+  # covers login, sudo and the greetd/dms-greeter login screen.
+  services.fprintd.enable = true;
+  # Be explicit for the greeter so dms-greeter detects pam_fprintd and can
+  # offer fingerprint login (the DMS toggle still needs to be enabled).
+  security.pam.services.greetd.fprintAuth = true;
   # Fonts configuration
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
