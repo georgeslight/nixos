@@ -1,5 +1,7 @@
-{ ... }:
+{ pkgs-unstable, ... }:
 {
+  programs.nixvim.dependencies.go.package = pkgs-unstable.go_1_27;
+
   programs.nixvim.plugins.lsp = {
     enable = true;
     inlayHints = true;
@@ -11,7 +13,10 @@
       end)
     '';
     servers = {
-      gopls.enable = true;
+      gopls = {
+        enable = true;
+        package = pkgs-unstable.gopls;
+      };
       html.enable = true;
       # htmx-lsp disabled: v0.1.0 sends spec-violating empty responses
       # (INVALID_SERVER_MESSAGE spam); no fixed release upstream

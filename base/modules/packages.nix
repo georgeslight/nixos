@@ -70,7 +70,7 @@ let
     opencode
 
     # Dev
-    pkgs-unstable.go
+    pkgs-unstable.go_1_27
     gcc
     gnumake
     tig
