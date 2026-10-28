@@ -20,9 +20,9 @@
     settings.input.focus-follows-mouse.enable = true;
 
     settings.outputs = {
-      # Match the Hyprland setup's scale (monitor=,preferred,auto,1). niri
-      # otherwise auto-scales HiDPI panels up, making everything look too big.
-      "eDP-1".scale = 1.0;
+      # Default to 1.25 for the Framework 13's HiDPI panel. The XPS host
+      # overrides this back to 1.0 in its own config.
+      "eDP-1".scale = 1.25;
       "DP-3".scale = 1.0;
       "DP-4".scale = 1.0;
     };

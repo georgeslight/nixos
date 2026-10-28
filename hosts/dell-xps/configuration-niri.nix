@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   inputs,
   dms-greeter,
   ...
@@ -29,6 +30,11 @@
     # ../../base/modules/nixos/gnome.nix
     # ../../base/modules/nixos/forgejo-runner.nix
   ];
+
+  # The shared niri module defaults the internal panel to 1.25 (Framework 13);
+  # the XPS panel looks best at 1.0.
+  home-manager.users.ligero.programs.niri.settings.outputs."eDP-1".scale =
+    lib.mkForce 1.0;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
