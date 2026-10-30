@@ -19,6 +19,9 @@
 
     settings.input.focus-follows-mouse.enable = true;
 
+    # Hide the pointer while typing; it reappears as soon as the mouse moves.
+    settings.cursor.hide-when-typing = true;
+
     settings.outputs = {
       # Default to 1.25 for the Framework 13's HiDPI panel. The XPS host
       # overrides this back to 1.0 in its own config.
