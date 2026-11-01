@@ -26,6 +26,13 @@ let
       ripgrep
       eza
       fd
+      pkgs-unstable.bitwarden-cli
+      nodejs
+      jq
+      libargon2
+      libsecret
+      rustc
+      cargo
 
       # Hardware / media access
       brightnessctl
@@ -43,6 +50,7 @@ let
       # GUIs
       vlc
       signal-desktop
+      pinentry-qt
 
       # Development tools
 

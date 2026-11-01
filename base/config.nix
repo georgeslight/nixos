@@ -2,13 +2,14 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 
 let
   cfg = config.ligero;
   packages = import ./modules/packages.nix {
-    inherit pkgs lib;
+    inherit pkgs pkgs-unstable lib;
   };
 in
 {
