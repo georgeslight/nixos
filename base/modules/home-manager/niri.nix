@@ -19,6 +19,9 @@
 
     settings.input.focus-follows-mouse.enable = true;
 
+    # Warp the pointer to the center of newly focused windows
+    settings.input.warp-mouse-to-focus.enable = true;
+
     # Hide the pointer while typing; it reappears as soon as the mouse moves.
     settings.cursor.hide-when-typing = true;
 
