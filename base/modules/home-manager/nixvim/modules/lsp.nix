@@ -41,6 +41,7 @@
         enable = true;
         filetypes = [ "tiltfile" ];
       };
+      qmlls.enable = true;
     };
   };
 }
