@@ -4,6 +4,16 @@
   lib,
 }:
 let
+  # The upstream wrapper hardcodes X11 menu/titlebar offsets and always shows
+  # its application menu. On Wayland/niri that leaves the bottom of the WhatsApp
+  # view (including the message input bar) clipped. Patch it so the window is
+  # frameless, the BrowserView fills the content area, and the "WhatsApp / Help"
+  # menu bar auto-hides (press Alt to show it again). Close/hide the window via
+  # the compositor or the tray icon.
+  whatsapp-electron = pkgs.whatsapp-electron.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./whatsapp-electron.patch ];
+  });
+
   # Packages installed in the system profile (shared across all hosts).
   systemPackages =
     with pkgs;

@@ -1,0 +1,40 @@
+--- a/src/constants.js
++++ b/src/constants.js
+@@ -2,8 +2,8 @@
+ Constants = {
+ 	appName : "WhatsApp Electron",
+ 	offsets : {
+-		window: { x: 0, y: -29, width: 0, height: 0 }, // Linux
+-		view: { x: 0, y: 0, width: 0, height: -25 }     // Linux
++		window: { x: 0, y: 0, width: 0, height: 0 },
++		view: { x: 0, y: 0, width: 0, height: 0 }
+ 	},
+ 	event   : {},
+ 	whatsapp: {}
+--- a/src/index.js
++++ b/src/index.js
+@@ -282,6 +282,8 @@
+ 			width: this.bounds.width + Constants.offsets.window.width,
+ 			height: this.bounds.height + Constants.offsets.window.height,
+ 			icon: this.baseIcon,
++			autoHideMenuBar: true,
++			frame: false,
+ 			webSecurity: false,
+ 			webPreferences: {
+ 				preload: path.join(__dirname, "preload-bw.js")
+@@ -394,13 +396,8 @@
+ 	}
+ 
+ 	setViewBounds(id, bounds = null) {
+-		bounds = bounds == null ? this.bounds : bounds;
+-		this.instances[id].view.setBounds({
+-			x: 0 + Constants.offsets.view.x, 
+-			y: 0 + Constants.offsets.view.y, 
+-			width: bounds.width + Constants.offsets.view.width, 
+-			height: bounds.height + Constants.offsets.view.height
+-		});
++		const [width, height] = this.window.getContentSize();
++		this.instances[id].view.setBounds({ x: 0, y: 0, width, height });
+ 	}
+ 
+ 	storeWindowBounds() {
