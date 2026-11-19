@@ -47,11 +47,6 @@ in
     ]
     ++ sharedPackages;
 
-  # Create a symlink from a Windows to WSL home directory
-  home.file = {
-    "Projects".source = config.lib.file.mkOutOfStoreSymlink "/mnt/d/georges/Projects";
-  };
-
   home.sessionVariables = {
     EDITOR = "nvim";
     JAVA_HOME = "${pkgs.temurin-bin-21}";

@@ -37,7 +37,7 @@ let
       eza
       fd
       pkgs-unstable.bitwarden-cli
-      nodejs
+      nodejs_22
       jq
       libargon2
       libsecret

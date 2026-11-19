@@ -46,6 +46,7 @@
 
     shellAliases = {
       ls = "eza --long --color=always --icons=always";
+      la = "eza --long --all --color=always --icons=always";
       cat = "bat --paging=never";
       cd = "z";
       # ld = "lazydocker";

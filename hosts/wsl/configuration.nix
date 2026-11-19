@@ -17,8 +17,6 @@
     bun
     pv # monitor progress of data through a pipeline
     jq
-    javaPackages.compiler.temurin-bin.jdk-17
-    javaPackages.compiler.temurin-bin.jdk-21
     # liquibase
   ];
 
@@ -75,6 +73,15 @@
 
   networking.resolvconf.enable = false;
 
+  # DNS for psql.bav.etc-consult.de flaps between the internal VPN-routed IP
+  # (10.22.5.154, reachable) and a public IP (57.128.78.111, connect times out)
+  # depending on split-DNS timing over the Barracuda VPN. Pin it so Java (which
+  # caches DNS resolution per-process, and legacy code that opens a fresh JDBC
+  # connection per request) never gets the bad answer.
+  networking.extraHosts = ''
+    10.22.5.154 psql.bav.etc-consult.de
+  '';
+
   services.openssh = {
     enable = true;
     settings = {
@@ -86,11 +93,14 @@
 
   programs.zsh.enable = true;
   programs.nix-ld.enable = true; # NixOS has no /lib/ld-linux.so — all binaries need it to start. nix-ld creates fake one. Without it, any binary not built for NixOS crashes immediately
-  programs.nix-ld.libraries = with pkgs; [
+  programs.nix-ld.libraries = [
+    pkgs.stdenv.cc.cc.lib
+  ]
+  ++ (with pkgs; [
     libx11
     libxext
     libxrender
     libxtst
     libxi
-  ]; # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11 libs
+  ]); # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11 libs
 }
