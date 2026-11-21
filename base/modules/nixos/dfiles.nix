@@ -7,8 +7,8 @@
     # Use a custom package (optional)
     package = inputs.dfiles.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-    # The Quickshell package that runs the UI
-    quickshell.package = pkgs.quickshell;
+    # The Quickshell (dux-qt-base) runtime that runs the UI
+    duxQtBase.package = pkgs.quickshell;
 
     # Keep a resident instance so windows open fast and the portal answers at once
     systemd = {

@@ -11,4 +11,15 @@
     vimAlias = true;
   };
 
+  programs.git = {
+    enable = true;
+    settings = {
+      merge.tool = "nvim";
+      mergetool = {
+        keepBackup = false;
+        prompt = false;
+        nvim.cmd = "nvim -d -c \"wincmd l\" -c \"norm ]c\" \"$LOCAL\" \"$MERGED\" \"$REMOTE\"";
+      };
+    };
+  };
 }

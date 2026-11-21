@@ -53,10 +53,10 @@
     { key = "<C-l>";     action = "<C-w>l"; mode = "n"; options.silent = true; }
     { key = "<C-j>";     action = "<C-w>j"; mode = "n"; options.silent = true; }
     { key = "<C-k>";     action = "<C-w>k"; mode = "n"; options.silent = true; }
-    { key = "<C-h>"; action = "<C-\\><C-n><C-w>h"; mode = "t"; options.silent = true; }
-    { key = "<C-l>"; action = "<C-\\><C-n><C-w>l"; mode = "t"; options.silent = true; }
-    { key = "<C-j>"; action = "<C-\\><C-n><C-w>j"; mode = "t"; options.silent = true; }
-    { key = "<C-k>"; action = "<C-\\><C-n><C-w>k"; mode = "t"; options.silent = true; }
+    { key = "<A-h>"; action = "<C-\\><C-n><C-w>h"; mode = "t"; options.silent = true; }
+    { key = "<A-l>"; action = "<C-\\><C-n><C-w>l"; mode = "t"; options.silent = true; }
+    { key = "<A-j>"; action = "<C-\\><C-n><C-w>j"; mode = "t"; options.silent = true; }
+    { key = "<A-k>"; action = "<C-\\><C-n><C-w>k"; mode = "t"; options.silent = true; }
     { key = "<C-Right>"; action = "5<C-w>>"; mode = "n"; options.silent = true; }
     { key = "<C-Left>";  action = "5<C-w><"; mode = "n"; options.silent = true; }
     { key = "<C-Up>";    action = "2<C-w>+"; mode = "n"; options.silent = true; }
@@ -89,6 +89,11 @@
     { key = "<leader>y"; action = "<cmd>lua require('superfile').open()<cr>"; mode = "n"; options.desc = "Superfile"; }
     { key = "<C-g>";     action = "<cmd>LazyGit<cr>";              mode = "n"; options.desc = "Lazygit"; }
     { key = "<leader>g";     action = "<cmd>Neogit<cr>";               mode = "n"; options.desc = "Neogit"; }
+
+    # ────────── git blame (gitsigns) ──────────
+    { key = "<leader>gb"; action = "<cmd>Gitsigns toggle_current_line_blame<cr>"; mode = "n"; options.desc = "Toggle inline blame"; }
+    { key = "<leader>gB"; action.__raw = "function() require('gitsigns').blame_line({ full = true }) end"; mode = "n"; options.desc = "Blame line (full commit)"; }
+    { key = "<leader>gA"; action = "<cmd>Gitsigns blame<cr>"; mode = "n"; options.desc = "Annotate file (blame split)"; }
 
     # ────────── diffview ──────────
     { key = "<leader>Go"; action = "<cmd>DiffviewOpen<cr>";          mode = "n"; options.desc = "Diffview open"; }

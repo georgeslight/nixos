@@ -63,6 +63,7 @@ let
       pinentry-qt
 
       # Development tools
+      pkgs-unstable.graphify
 
       # Containers / media
       docker-compose
@@ -96,6 +97,7 @@ let
     kubectl
     tilt
     devenv
+    pkgs-unstable.prek
   ];
 
   # Packages only installed into the user's Home Manager profile on the

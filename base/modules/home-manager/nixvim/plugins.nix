@@ -49,5 +49,29 @@ in
     lazygit.enable = true;
     neogit.enable = true;
     diffview.enable = true;
+    gitsigns = {
+      enable = true;
+      settings = {
+        current_line_blame = true;
+        current_line_blame_opts = {
+          virt_text = true;
+          virt_text_pos = "eol";
+          delay = 300;
+          ignore_whitespace = true;
+        };
+        current_line_blame_formatter.__raw = ''
+          function(_, blame_info)
+            local branch = vim.b.gitsigns_status_dict and vim.b.gitsigns_status_dict.head or ""
+            local date = os.date("%Y-%m-%d", blame_info.author_time)
+            return {
+              {
+                string.format(" %s • %s • %s • %s ", branch, blame_info.author, date, blame_info.summary),
+                "GitSignsCurrentLineBlame",
+              },
+            }
+          end
+        '';
+      };
+    };
   };
 }

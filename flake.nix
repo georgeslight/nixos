@@ -108,6 +108,7 @@
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
+                backupFileExtension = "backup";
                 extraSpecialArgs = specialArgs;
                 sharedModules = sharedModules ++ [
                   dms.homeModules.dank-material-shell
@@ -133,6 +134,7 @@
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
+                backupFileExtension = "backup";
                 extraSpecialArgs = specialArgs;
                 sharedModules = sharedModules ++ [
                   dms.homeModules.dank-material-shell
@@ -168,6 +170,7 @@
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;
+                backupFileExtension = "backup";
                 extraSpecialArgs = specialArgs;
                 sharedModules = sharedModules;
                 users.ligero = import ./users/ligero/home-wsl.nix;
