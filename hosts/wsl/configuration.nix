@@ -39,14 +39,16 @@
     # SL automatically appends your Windows PATH environment variable to your Linux PATH
     wslConf.interop.appendWindowsPath = true;
 
-    # Lower MTU to avoid PMTU blackhole through Barracuda VPN — default 1430 stalls
-    # large TCP reads (e.g. Postgres JDBC) over the tunnel; connect succeeds, response
-    # read hangs forever.
-    wslConf.boot.command = "ip link set dev eth0 mtu 1400";
-
     # Enable integration with Docker Desktop (needs to be installed)
     docker-desktop.enable = false;
   };
+
+  # Lower MTU to avoid PMTU blackhole through Barracuda VPN — default 1430 stalls
+  # large TCP reads (e.g. Postgres JDBC) over the tunnel; connect succeeds, response
+  # read hangs forever. Previously set via wslConf.boot.command, but that one-shot
+  # script races WSL's own network bring-up and silently loses (verified: eth0 still
+  # showed mtu 1430 after boot). This applies via interface-up events instead.
+  networking.interfaces.eth0.mtu = 1400;
 
   systemd.tmpfiles.rules = [
     "d /run/user/1000 0700 ligero users -"
