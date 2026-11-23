@@ -30,6 +30,7 @@ in
     ../../base/modules/home-manager/tmux.nix
     ../../base/modules/home-manager/nixvim/default.nix
     ../../base/modules/home-manager/zed.nix
+    ../../base/modules/home-manager/pi.nix
 
     # Disabled — DMS takes over the bar / notifications / lock / idle /
     # wallpaper / launcher, so these modules are no longer imported:
@@ -70,6 +71,12 @@ in
   home.username = "ligero";
   home.homeDirectory = "/home/ligero";
   home.stateVersion = "26.05";
+
+  # Pi + CodeGraph, see home-manager/pi.nix.
+  ligero.pi = {
+    enable = true;
+    codegraph.enable = true;
+  };
 
   home.sessionVariables = {
     GOTOOLCHAIN = "local";
