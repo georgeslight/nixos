@@ -23,6 +23,10 @@
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -38,6 +42,7 @@
       dankcalendar,
       catppuccin,
       niri-flake,
+      rex,
       ...
     }:
     let
@@ -104,6 +109,7 @@
             dank-greeter.nixosModules.dank-greeter
             home-manager.nixosModules.home-manager
             inputs.dfiles.nixosModules.dux-files
+            inputs.rex.nixosModules.default
             {
               home-manager = {
                 useGlobalPkgs = true;

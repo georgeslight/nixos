@@ -62,9 +62,6 @@ let
       signal-desktop
       pinentry-qt
 
-      # Development tools
-      pkgs-unstable.graphify
-
       # Containers / media
       docker-compose
       ffmpeg
@@ -84,7 +81,7 @@ let
     pkgs-unstable.superfile
 
     # Coding agents
-    pi-coding-agent
+    pkgs-unstable.pi-coding-agent
     gitu
     opencode
 
@@ -97,6 +94,7 @@ let
     kubectl
     tilt
     devenv
+    pkgs-unstable.codegraph
     pkgs-unstable.prek
   ];
 
