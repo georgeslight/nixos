@@ -8,7 +8,7 @@
 let
   # Same generated text Pi gets: codegraph writes an identical block into
   # AGENTS.md (Pi) and CLAUDE.md (Claude Code).
-  codegraphInstructions = pkgs.callPackage ./codegraph-instructions.nix {
+  codegraphInstructions = pkgs.callPackage ./codegraph.nix {
     codegraph = pkgs-unstable.codegraph;
   };
 

@@ -31,6 +31,7 @@ in
     ../../base/modules/home-manager/nixvim/default.nix
     ../../base/modules/home-manager/zed.nix
     ../../base/modules/home-manager/pi.nix
+    ../../base/modules/home-manager/skills.nix
 
     # Disabled — DMS takes over the bar / notifications / lock / idle /
     # wallpaper / launcher, so these modules are no longer imported:

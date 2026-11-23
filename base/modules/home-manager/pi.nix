@@ -16,13 +16,6 @@
 let
   cfg = config.ligero.pi;
 
-  # Generated from the pinned package rather than copied by hand, so a codegraph
-  # bump refreshes the wording. The wording is already conditional, so the
-  # user-scope agent dir stays safe for unindexed projects.
-  codegraphInstructions = pkgs.callPackage ./codegraph-instructions.nix {
-    codegraph = pkgs-unstable.codegraph;
-  };
-
   # Matches `codegraph install --print-config pi` (same command/args/exposure,
   # per getStdioServerConfig()), plus two additions: exposure = "direct" is
   # required because Pi's default, codemode, never declares the tools to the
@@ -46,7 +39,7 @@ in
     enable = lib.mkEnableOption "Pi coding agent";
 
     codegraph = {
-      enable = lib.mkEnableOption "wire CodeGraph into Pi (package, MCP server, agent instructions)" // {
+      enable = lib.mkEnableOption "wire CodeGraph into Pi (package, MCP server)" // {
         default = true;
       };
     };
@@ -58,10 +51,10 @@ in
     ]
     ++ lib.optional cfg.codegraph.enable pkgs-unstable.codegraph;
 
+    # Store symlink: `pi mcp add` cannot edit it. AGENTS.md is written by
+    # skills.nix, together with the skills themselves.
     home.file = lib.mkIf cfg.codegraph.enable {
-      # Store symlinks: `pi mcp add` and `codegraph install` cannot edit these.
       ".pi/agent/mcp.json".text = builtins.toJSON mcpConfig;
-      ".pi/agent/AGENTS.md".source = codegraphInstructions;
     };
   };
 }

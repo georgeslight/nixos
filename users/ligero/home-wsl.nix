@@ -25,6 +25,7 @@ in
     ../../base/modules/home-manager/k9s.nix
     ../../base/modules/home-manager/nixvim/default.nix
     ../../base/modules/home-manager/claude.nix
+    ../../base/modules/home-manager/skills.nix
   ];
 
   home.username = "ligero";

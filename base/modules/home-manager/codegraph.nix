@@ -11,7 +11,7 @@
 # appends to AGENTS.md (Pi) or CLAUDE.md (Claude Code) for every target.
 # The greps fail the build if the export moves or gets renamed, instead of
 # silently shipping a stale/empty block.
-pkgs.runCommandLocal "codegraph-instructions.md" { } ''
+pkgs.runCommandLocal "codegraph.md" { } ''
   ${pkgs.nodejs}/bin/node -e '
     process.stdout.write(
       require("${codegraph}/lib/codegraph/lib/dist/installer/instructions-template.js")

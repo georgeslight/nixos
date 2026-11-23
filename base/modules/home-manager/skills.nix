@@ -1,0 +1,71 @@
+{ pkgs, pkgs-unstable, lib, ... }:
+
+# Agent skills for Pi (~/.agents/skills) and Claude Code (~/.claude/skills)
+# from pinned upstream sources, plus the global Pi agent instructions
+# (~/.pi/agent/AGENTS.md = CodeGraph's block), so the whole agent setup is
+# declarative instead of `npx skills add ... -g`.
+#
+# Bump a source with:
+#   nix store prefetch-file --unpack --json <codeload tar.gz url>
+# and update rev + hash together.
+
+let
+  sources = {
+    ponytail = pkgs.fetchFromGitHub {
+      owner = "DietrichGebert";
+      repo = "ponytail";
+      rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10";
+      hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
+    };
+    caveman = pkgs.fetchFromGitHub {
+      owner = "JuliusBrussee";
+      repo = "caveman";
+      rev = "b89752f6bca5a26bfde8b019813554241800ca99";
+      hash = "sha256-P4mDycyDkmIAnuT4mA68551lfg3YdZiJQMYiOWeg68U=";
+    };
+  };
+
+  # One directory per skill. Anything else in skills/ (caveman's runtime,
+  # ponytail's plugin.json) is not a skill and stays out.
+  skills = pkgs.runCommandLocal "agent-skills" { } ''
+    mkdir -p $out
+    for repo in ${lib.concatStringsSep " " (lib.attrValues sources)}; do
+      for dir in "$repo"/skills/*/; do
+        if [ -f "$dir/SKILL.md" ]; then cp -r "$dir" $out/; fi
+      done
+    done
+    test -f $out/ponytail/SKILL.md
+    test -f $out/caveman/SKILL.md
+  '';
+
+  # Same generated text Pi and Claude Code get, see codegraph.nix.
+  codegraphInstructions = pkgs.callPackage ./codegraph.nix {
+    codegraph = pkgs-unstable.codegraph;
+  };
+in
+{
+  # `npx skills add` already put real files in these dirs; remove that copy
+  # once (only if it is not already our symlink) so the store path can take
+  # over. Anything installed there by hand is nix-managed from now on.
+  home.activation.cleanAdhocSkills = lib.hm.dag.entryBefore [ "linkGeneration" ] ''
+    for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+      if [ -d "$dir" ] && [ ! -L "$dir" ]; then
+        run rm -rf "$dir"
+      fi
+    done
+  '';
+
+  home.file = {
+    # force: skip the collision check on those existing directories.
+    # Pi reads ~/.agents/skills, Claude Code reads ~/.claude/skills.
+    ".agents/skills" = {
+      source = skills;
+      force = true;
+    };
+    ".claude/skills" = {
+      source = skills;
+      force = true;
+    };
+    ".pi/agent/AGENTS.md".source = codegraphInstructions;
+  };
+}
