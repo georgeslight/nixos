@@ -56,6 +56,7 @@
       spf = "superfile";
       y = "yazi";
       ".." = "cd ..";
+      k = "kubectl";
     };
   };
 
