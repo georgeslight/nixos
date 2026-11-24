@@ -17,12 +17,12 @@ let
       rev = "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10";
       hash = "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=";
     };
-    caveman = pkgs.fetchFromGitHub {
-      owner = "JuliusBrussee";
-      repo = "caveman";
-      rev = "b89752f6bca5a26bfde8b019813554241800ca99";
-      hash = "sha256-P4mDycyDkmIAnuT4mA68551lfg3YdZiJQMYiOWeg68U=";
-    };
+    # caveman = pkgs.fetchFromGitHub {
+    #   owner = "JuliusBrussee";
+    #   repo = "caveman";
+    #   rev = "b89752f6bca5a26bfde8b019813554241800ca99";
+    #   hash = "sha256-P4mDycyDkmIAnuT4mA68551lfg3YdZiJQMYiOWeg68U=";
+    # };
     agent-skills = pkgs.fetchFromGitHub {
       owner = "addyosmani";
       repo = "agent-skills";
@@ -31,18 +31,15 @@ let
     };
   };
 
-  # One directory per skill. Anything else in skills/ (caveman's runtime,
-  # ponytail's plugin.json) is not a skill and stays out.
+  # Only ponytail's own skills (ponytail, ponytail-audit, ...), not its
+  # plugin.json, and not agent-skills' ~30-skill companion pack (that repo
+  # is kept only for its 10 commands, below).
   skills = pkgs.runCommandLocal "agent-skills" { } ''
     mkdir -p $out
-    for repo in ${lib.concatStringsSep " " (lib.attrValues sources)}; do
-      for dir in "$repo"/skills/*/; do
-        if [ -f "$dir/SKILL.md" ]; then cp -r "$dir" $out/; fi
-      done
+    for dir in ${sources.ponytail}/skills/*/; do
+      if [ -f "$dir/SKILL.md" ]; then cp -r "$dir" $out/; fi
     done
     test -f $out/ponytail/SKILL.md
-    test -f $out/caveman/SKILL.md
-    test -f $out/using-agent-skills/SKILL.md
   '';
 
   # agent-skills' 10 lifecycle slash commands (/spec, /plan, /build, /test, ...).
