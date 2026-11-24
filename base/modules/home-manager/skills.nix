@@ -23,6 +23,12 @@ let
       rev = "b89752f6bca5a26bfde8b019813554241800ca99";
       hash = "sha256-P4mDycyDkmIAnuT4mA68551lfg3YdZiJQMYiOWeg68U=";
     };
+    agent-skills = pkgs.fetchFromGitHub {
+      owner = "addyosmani";
+      repo = "agent-skills";
+      rev = "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74";
+      hash = "sha256-ojE2FGwmmWn3Q3eJ3AdNBUpa7E/He3Chkp7EpbYAnYc=";
+    };
   };
 
   # One directory per skill. Anything else in skills/ (caveman's runtime,
@@ -36,6 +42,16 @@ let
     done
     test -f $out/ponytail/SKILL.md
     test -f $out/caveman/SKILL.md
+    test -f $out/using-agent-skills/SKILL.md
+  '';
+
+  # agent-skills' 10 lifecycle slash commands (/spec, /plan, /build, /test, ...).
+  # Namespaced under agent-skills/ so they land as /agent-skills:test etc,
+  # per upstream's own advice, to dodge any existing same-named command.
+  commands = pkgs.runCommandLocal "agent-skills-commands" { } ''
+    mkdir -p $out/agent-skills
+    cp ${sources.agent-skills}/.claude/commands/*.md $out/agent-skills/
+    test -f $out/agent-skills/test.md
   '';
 
   # Same generated text Pi and Claude Code get, see codegraph.nix.
@@ -64,6 +80,10 @@ in
     };
     ".claude/skills" = {
       source = skills;
+      force = true;
+    };
+    ".claude/commands" = {
+      source = commands;
       force = true;
     };
     ".pi/agent/AGENTS.md".source = codegraphInstructions;
