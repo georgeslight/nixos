@@ -31,15 +31,20 @@ let
     };
   };
 
-  # Only ponytail's own skills (ponytail, ponytail-audit, ...), not its
-  # plugin.json, and not agent-skills' ~30-skill companion pack (that repo
-  # is kept only for its 10 commands, below).
+  # One directory per skill from ponytail and agent-skills (caveman stays
+  # out). agent-skills' own skill pack must stay in here too: its 10
+  # commands below invoke these skills by name (e.g. "Invoke the
+  # agent-skills:spec-driven-development skill"), so dropping the pack
+  # breaks the commands, not just the skill list.
   skills = pkgs.runCommandLocal "agent-skills" { } ''
     mkdir -p $out
-    for dir in ${sources.ponytail}/skills/*/; do
-      if [ -f "$dir/SKILL.md" ]; then cp -r "$dir" $out/; fi
+    for repo in ${sources.ponytail} ${sources.agent-skills}; do
+      for dir in "$repo"/skills/*/; do
+        if [ -f "$dir/SKILL.md" ]; then cp -r "$dir" $out/; fi
+      done
     done
     test -f $out/ponytail/SKILL.md
+    test -f $out/using-agent-skills/SKILL.md
   '';
 
   # agent-skills' 10 lifecycle slash commands (/spec, /plan, /build, /test, ...).
