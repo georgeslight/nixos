@@ -2,7 +2,7 @@
 
 # Agent skills for Pi (~/.agents/skills) and Claude Code (~/.claude/skills)
 # from pinned upstream sources, plus the global Pi agent instructions
-# (~/.pi/agent/AGENTS.md = CodeGraph's block), so the whole agent setup is
+# (~/.pi/agent/AGENTS.md = principles + educational rule + CodeGraph's block), so the whole agent setup is
 # declarative instead of `npx skills add ... -g`.
 #
 # Bump a source with:
@@ -60,6 +60,15 @@ let
   codegraphInstructions = pkgs.callPackage ./codegraph.nix {
     codegraph = pkgs-unstable.codegraph;
   };
+
+  shared = import ./agent-context.nix;
+
+  # Pi has no rules/ dir, so the educational rule is appended to AGENTS.md.
+  piAgents = pkgs.runCommandLocal "pi-AGENTS.md" { } ''
+    cat ${pkgs.writeText "pi-agents-base.md" (shared.principles + "\n" + shared.educationalBody)} > $out
+    echo >> $out
+    cat ${codegraphInstructions} >> $out
+  '';
 in
 {
   # `npx skills add` already put real files in these dirs; remove that copy
@@ -88,6 +97,6 @@ in
       source = commands;
       force = true;
     };
-    ".pi/agent/AGENTS.md".source = codegraphInstructions;
+    ".pi/agent/AGENTS.md".source = piAgents;
   };
 }
