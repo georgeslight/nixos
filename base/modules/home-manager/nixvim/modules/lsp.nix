@@ -36,7 +36,14 @@
       yamlls.enable = true;
       bashls.enable = true;
       jsonls.enable = true;
-      jdtls.enable = true;
+      jdtls = {
+        enable = true;
+        cmd = [
+          "jdtls"
+          "--java-executable"
+          "${pkgs-unstable.temurin-bin-25}/bin/java"
+        ];
+      };
       tilt_ls = {
         enable = true;
         filetypes = [ "tiltfile" ];

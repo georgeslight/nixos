@@ -49,7 +49,7 @@ let
     # Java
     pkgs.jdt-language-server
     pkgs.google-java-format
-    pkgs.temurin-bin-21
+    pkgs-unstable.temurin-bin-25
     # Helix extras
     pkgs.hx-lsp
   ];

@@ -50,7 +50,7 @@ in
 
   home.sessionVariables = {
     EDITOR = "nvim";
-    JAVA_HOME = "${pkgs.temurin-bin-21}";
+    JAVA_HOME = "${pkgs-unstable.temurin-bin-25}";
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
   };
 
