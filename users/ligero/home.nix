@@ -30,8 +30,9 @@ in
     ../../base/modules/home-manager/tmux.nix
     ../../base/modules/home-manager/nixvim/default.nix
     ../../base/modules/home-manager/zed.nix
-    ../../base/modules/home-manager/pi.nix
-    ../../base/modules/home-manager/skills.nix
+    ../../base/modules/home-manager/ai/pi.nix
+    ../../base/modules/home-manager/ai/skills.nix
+    ../../base/modules/home-manager/ai/mcp.nix
 
     # Disabled — DMS takes over the bar / notifications / lock / idle /
     # wallpaper / launcher, so these modules are no longer imported:
@@ -49,7 +50,7 @@ in
     # ../../base/modules/home-manager/hypr-scripts.nix
 
     # Unused:
-    # ../../base/modules/home-manager/claude.nix
+    # ../../base/modules/home-manager/ai/claude.nix
     # ../../base/modules/home-manager/crush.nix
     # ../../base/modules/home-manager/zellij.nix
     # ../../base/modules/home-manager/lazyvim.nix
@@ -73,7 +74,7 @@ in
   home.homeDirectory = "/home/ligero";
   home.stateVersion = "26.05";
 
-  # Pi + CodeGraph, see home-manager/pi.nix.
+  # Pi + CodeGraph, see home-manager/ai/pi.nix.
   ligero.pi = {
     enable = true;
     codegraph.enable = true;

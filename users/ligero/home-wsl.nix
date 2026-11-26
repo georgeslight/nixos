@@ -24,8 +24,9 @@ in
     ../../base/modules/home-manager/lazygit.nix
     ../../base/modules/home-manager/k9s.nix
     ../../base/modules/home-manager/nixvim/default.nix
-    ../../base/modules/home-manager/claude.nix
-    ../../base/modules/home-manager/skills.nix
+    ../../base/modules/home-manager/ai/claude.nix
+    ../../base/modules/home-manager/ai/skills.nix
+    ../../base/modules/home-manager/ai/mcp.nix
   ];
 
   home.username = "ligero";

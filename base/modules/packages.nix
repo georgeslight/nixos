@@ -84,7 +84,7 @@ let
     pkgs-unstable.superfile
 
     # Coding agents
-    # pi-coding-agent comes from home-manager/pi.nix.
+    # pi-coding-agent comes from home-manager/ai/pi.nix.
     gitu
     opencode
 
