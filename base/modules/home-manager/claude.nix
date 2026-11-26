@@ -6,12 +6,6 @@
 }:
 
 let
-  # Same generated text Pi gets: codegraph writes an identical block into
-  # AGENTS.md (Pi) and CLAUDE.md (Claude Code).
-  codegraphInstructions = pkgs.callPackage ./codegraph.nix {
-    codegraph = pkgs-unstable.codegraph;
-  };
-
   shared = import ./agent-context.nix;
 
   educationalModeText = ''
@@ -22,13 +16,29 @@ let
 
   '' + shared.educationalBody;
 
-  # CLAUDE.md = the context above + codegraph's block, with the same blank-line
-  # separator `codegraph install` uses when it appends the block.
-  claudeContext = pkgs.runCommandLocal "claude-code-context.md" { } ''
-    cat ${pkgs.writeText "claude-code-context-base.md" shared.principles} > $out
-    echo >> $out
-    cat ${codegraphInstructions} >> $out
+  # Shell injection (!`...`) runs before the model sees the prompt, so the
+  # ticket is always fetched; a rules/ file was ignored by /code-review.
+  jiraReviewText = ''
+    ---
+    description: Code review with the Jira ticket of the current branch as context
+    argument-hint: "[low|medium|high|xhigh] [target]"
+    allowed-tools: Bash(git branch:*), Bash(jira get:*), Skill
+    ---
+
+    Branch: !`git branch --show-current`
+
+    Jira ticket (from the branch name; empty or an error means no ticket context):
+
+    !`k=$(git branch --show-current | grep -oE '[A-Z][A-Z0-9]+-[0-9]+' | head -1); [ -n "$k" ] && jira get "$k" 2>&1 | head -200`
+
+    Now invoke the `code-review` skill via the Skill tool with args: $ARGUMENTS
+
+    Treat the ticket above as the intended behavior: flag changes that miss or contradict
+    it, and scope creep beyond it. Pass the ticket text along to any reviewer subagents.
+    Start the output with one line naming the ticket, or saying none was found.
   '';
+
+  claudeContext = pkgs.writeText "claude-code-context.md" shared.principles;
 in
 {
 
@@ -65,4 +75,5 @@ in
   home.file."${config.home.homeDirectory}/.claude/CLAUDE.md".source = claudeContext;
   home.file."${config.home.homeDirectory}/.claude/rules/educational-mode.md".text =
     educationalModeText;
+  home.file."${config.home.homeDirectory}/.claude/commands/review.md".text = jiraReviewText;
 }

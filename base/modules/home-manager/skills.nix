@@ -95,6 +95,7 @@ in
     };
     ".claude/commands" = {
       source = commands;
+      recursive = true;
       force = true;
     };
     ".pi/agent/AGENTS.md".source = piAgents;
