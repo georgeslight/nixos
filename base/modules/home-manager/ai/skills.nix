@@ -22,18 +22,21 @@ let
     mkdir -p $out
     cp -r ${sources.agent-skills}/skills/*/ $out/
     for s in ${lib.concatStringsSep " " pstackSkills}; do
-      cp -r ${sources.pstack}/pstack/skills/$s $out/pstack:$s
-      chmod -R u+w $out/pstack:$s
-      sed -i "0,/^name: $s\$/s//name: pstack:$s/" $out/pstack:$s/SKILL.md
-      grep -q "^name: pstack:$s\$" $out/pstack:$s/SKILL.md
+      cp -r ${sources.pstack}/pstack/skills/$s $out/$s
     done
     test -f $out/using-agent-skills/SKILL.md
+    test -f $out/unslop/SKILL.md
   '';
 
   commands = pkgs.runCommandLocal "agent-skills-commands" { } ''
     mkdir -p $out
     cp ${sources.agent-skills}/.claude/commands/*.md $out/
+    chmod -R u+w $out
+    # Upstream is a plugin named `agent-skills`, so it addresses skills as
+    # `agent-skills:<name>`. These copies sit next to flat skill names.
+    sed -i 's/agent-skills://g' $out/*.md
     test -f $out/spec.md
+    ! grep -rq 'agent-skills:' $out
   '';
 
 in
@@ -59,6 +62,10 @@ in
     ".claude/commands" = {
       source = commands;
       recursive = true;
+      force = true;
+    };
+    ".pi/agent/prompts" = {
+      source = commands;
       force = true;
     };
   };
