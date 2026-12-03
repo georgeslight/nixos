@@ -10,6 +10,11 @@ let
 
   codegraphInstructions = pkgs.callPackage ./codegraph.nix { codegraph = pkgs-unstable.codegraph; };
 
+  postgresMcp = pkgs.writeShellScript "postgres-mcp" ''
+    url="$(< "$HOME/.config/mcp/postgres-url")"
+    exec ${pkgs.nodejs_22}/bin/npx -y @modelcontextprotocol/server-postgres "$url"
+  '';
+
   claudeContext = pkgs.runCommandLocal "claude-code-context.md" { } ''
     cat ${pkgs.writeText "principles.md" shared.principles} ${codegraphInstructions} > $out
   '';
@@ -36,6 +41,11 @@ in
         "--mcp"
       ];
       alwaysLoad = true;
+    };
+
+    mcpServers.postgres = {
+      type = "stdio";
+      command = "${postgresMcp}";
     };
   };
 

@@ -16,7 +16,7 @@ let
     };
   };
 
-  pstackSkills = [ "bro" "how" "tdd" "teach" "unslop" "why" ];
+  pstackSkills = [ "bro" "how" "in-your-own-words" "tdd" "teach" "unslop" "why" ];
 
   skills = pkgs.runCommandLocal "agent-skills" { } ''
     mkdir -p $out

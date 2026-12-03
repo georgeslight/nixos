@@ -57,6 +57,7 @@
   # User configuration
   users.users.ligero = {
     isNormalUser = true;
+    openssh.authorizedKeys.keys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBYhE0fBnWuaLqP53RWbL5FIkHBQ0HR21cA2VNeOYSDs" ];
     description = "ligero";
     extraGroups = [
       "wheel"
@@ -75,19 +76,23 @@
 
   networking.resolvconf.enable = false;
 
-  # DNS for psql.bav.etc-consult.de flaps between the internal VPN-routed IP
-  # (10.22.5.154, reachable) and a public IP (57.128.78.111, connect times out)
-  # depending on split-DNS timing over the Barracuda VPN. Pin it so Java (which
-  # caches DNS resolution per-process, and legacy code that opens a fresh JDBC
-  # connection per request) never gets the bad answer.
-  networking.extraHosts = ''
-    10.22.5.154 psql.bav.etc-consult.de
-  '';
+  # Internal host pins live outside the repo in /etc/nixos-private/hosts
+  # (hosts-file format). /etc/hosts is copied, not symlinked, so activation
+  # can append that file on every switch.
+  environment.etc.hosts.mode = "0644";
+  system.activationScripts.privateHosts = {
+    deps = [ "etc" ];
+    text = ''
+      if [ -f /etc/nixos-private/hosts ]; then
+        cat /etc/nixos-private/hosts >> /etc/hosts
+      fi
+    '';
+  };
 
   services.openssh = {
     enable = true;
     settings = {
-      PasswordAuthentication = true;
+      PasswordAuthentication = false;
       AllowTcpForwarding = true;
     };
   };
