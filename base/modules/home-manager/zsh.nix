@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -92,6 +93,11 @@
 
   programs.zoxide = {
     enable = true;
-    enableZshIntegration = true;
+    enableZshIntegration = false;
   };
+
+  # zoxide must init after everything else that touches prompt hooks.
+  programs.zsh.initContent = lib.mkOrder 2000 ''
+    eval "$(${lib.getExe config.programs.zoxide.package} init zsh)"
+  '';
 }
