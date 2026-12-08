@@ -10,24 +10,30 @@
     enable = true;
 
     # Add Powerlevel10k theme
-    initContent = ''
-      # Go binaries
-      export PATH="$HOME/go/bin:$PATH"
-      # Load p10k theme
-      source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
-      # Disable p10k configuration wizard
-      typeset -g POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
-      # Load p10k config if it exists
-      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+    initContent = lib.mkMerge [
+      (lib.mkOrder 1000 ''
+        # Go binaries
+        export PATH="$HOME/go/bin:$PATH"
+        # Load p10k theme
+        source ${pkgs.zsh-powerlevel10k}/share/zsh-powerlevel10k/powerlevel10k.zsh-theme
+        # Disable p10k configuration wizard
+        typeset -g POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+        # Load p10k config if it exists
+        [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-      # Keybindings
-      bindkey '^[[1;5C' forward-word             # Ctrl+Right Arrow
-      bindkey '^[[1;5D' backward-word            # Ctrl+Left Arrow
-      # bindkey '^H'      kill-word                # Ctrl+Delete
-      # bindkey '^?'      delete-char              # Delete
-      # bindkey '^[[3;5~' backward-kill-word       # Ctrl+Backspace
-      # bindkey '^[[3~'   backward-delete-char     # Backspace
-    '';
+        # Keybindings
+        bindkey '^[[1;5C' forward-word             # Ctrl+Right Arrow
+        bindkey '^[[1;5D' backward-word            # Ctrl+Left Arrow
+        # bindkey '^H'      kill-word                # Ctrl+Delete
+        # bindkey '^?'      delete-char              # Delete
+        # bindkey '^[[3;5~' backward-kill-word       # Ctrl+Backspace
+        # bindkey '^[[3~'   backward-delete-char     # Backspace
+      '')
+      # zoxide must init after everything else that touches prompt hooks.
+      (lib.mkOrder 2000 ''
+        eval "$(${lib.getExe config.programs.zoxide.package} init zsh)"
+      '')
+    ];
 
     history = {
       size = 5000; # Number of history lines to keep
@@ -96,8 +102,4 @@
     enableZshIntegration = false;
   };
 
-  # zoxide must init after everything else that touches prompt hooks.
-  programs.zsh.initContent = lib.mkOrder 2000 ''
-    eval "$(${lib.getExe config.programs.zoxide.package} init zsh)"
-  '';
 }

@@ -48,7 +48,11 @@
   # read hangs forever. Previously set via wslConf.boot.command, but that one-shot
   # script races WSL's own network bring-up and silently loses (verified: eth0 still
   # showed mtu 1430 after boot). This applies via interface-up events instead.
-  networking.interfaces.eth0.mtu = 1400;
+  # With 1430 the first full-size packet of a larger statement never arrived (executions hung, 2026-12-07);
+  # 1280 worked. 1400 was not tested.
+  networking.interfaces.eth0.mtu = 1280;
+  # Let the kernel recover from a black hole by itself (the default 0 never does).
+  boot.kernel.sysctl."net.ipv4.tcp_mtu_probing" = 1;
 
   systemd.tmpfiles.rules = [
     "d /run/user/1000 0700 ligero users -"
