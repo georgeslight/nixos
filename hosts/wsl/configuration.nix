@@ -76,6 +76,8 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
+    dejavu_fonts
+    liberation_ttf
   ];
 
   networking.resolvconf.enable = false;
@@ -113,5 +115,7 @@
     libxrender
     libxtst
     libxi
-  ]); # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11 libs
+    fontconfig
+    freetype
+  ]); # lets unpatched JDKs (e.g. IntelliJ-managed ~/.jdks) dlopen AWT/Swing's X11, font libs
 }
