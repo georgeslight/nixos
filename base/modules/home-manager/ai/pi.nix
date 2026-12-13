@@ -26,15 +26,15 @@ let
     };
   };
 
-  # Auto-discovered through ~/.pi/agent/extensions/*/package.json.
+  # Discovered via ~/.pi/agent/extensions/*/package.json.
+  pi-deepseek-cache-src = pkgs.fetchurl {
+    url = "https://registry.npmjs.org/pi-deepseek-cache/-/pi-deepseek-cache-0.6.2.tgz";
+    hash = "sha256-TkbTBaugIdkXDhO3XgMx+vfzU/M7ZXRIqGKDB++7KcU=";
+  };
+
   pi-deepseek-cache = pkgs.runCommandLocal "pi-deepseek-cache-0.6.2" { } ''
     mkdir -p $out
-    tar xzf ${
-      pkgs.fetchurl {
-        url = "https://registry.npmjs.org/pi-deepseek-cache/-/pi-deepseek-cache-0.6.2.tgz";
-        hash = "sha256-TkbTBaugIdkXDhO3XgMx+vfzU/M7ZXRIqGKDB++7KcU=";
-      }
-    } --strip-components=1 -C $out
+    tar xzf ${pi-deepseek-cache-src} --strip-components=1 -C $out
   '';
 in
 {

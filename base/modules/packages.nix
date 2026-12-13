@@ -14,8 +14,7 @@ let
     patches = (old.patches or [ ]) ++ [ ./whatsapp-electron.patch ];
   });
 
-  # minikube ships a `kubectl` symlink that collides with the standalone
-  # kubectl in the same Home Manager profile. Keep the standalone one.
+  # Drop minikube's kubectl symlink; it collides with standalone kubectl.
   minikube = pkgs.minikube.overrideAttrs (old: {
     postInstall = (old.postInstall or "") + ''
       rm -f $out/bin/kubectl
