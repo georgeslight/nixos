@@ -1,25 +1,23 @@
 { pkgs, lib, ... }:
 
 {
-  services.gitea-actions-runner = {
+  services.forgejo-runner = {
     package = pkgs.forgejo-runner;
     instances.codeberg = {
       enable = true;
-      name = "fw13";
-      url = "https://codeberg.org/";
-      tokenFile = "/var/lib/secrets/forgejo-runner.env"; # TOKEN=<registration token>
-      labels = [
-        "bun:docker://oven/bun:latest"
-        "nixos:docker://nixos/nix:latest"
-        "deploy:host"
-      ];
       settings = {
         runner.labels = [
           "bun:docker://oven/bun:latest"
           "nixos:docker://nixos/nix:latest"
           "deploy:host"
         ];
+        server.connections.default = {
+          url = "https://codeberg.org/";
+          uuid = "78f9fb0c-b0bc-4840-8a32-22dd73e5033f";
+        };
       };
+      # File must contain only the runner token (no `TOKEN=` prefix).
+      secrets.server.connections.default.token_url = "/var/lib/secrets/forgejo-runner.env";
     };
   };
 

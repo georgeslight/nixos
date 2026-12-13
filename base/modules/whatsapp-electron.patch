@@ -1,19 +1,17 @@
 --- a/src/constants.js
 +++ b/src/constants.js
-@@ -2,8 +2,8 @@
- Constants = {
+@@ -3,7 +3,7 @@
  	appName : "WhatsApp Electron",
  	offsets : {
--		window: { x: 0, y: -29, width: 0, height: 0 }, // Linux
--		view: { x: 0, y: 0, width: 0, height: -25 }     // Linux
-+		window: { x: 0, y: 0, width: 0, height: 0 },
+ 		window: { x: 0, y: 0, width: 0, height: 0 }, // Linux
+-		view: { x: 0, y: 0, width: 0, height: -25 }    // Linux
 +		view: { x: 0, y: 0, width: 0, height: 0 }
  	},
  	event   : {},
  	whatsapp: {}
---- a/src/index.js
-+++ b/src/index.js
-@@ -282,6 +282,8 @@
+--- a/src/main.js
++++ b/src/main.js
+@@ -348,6 +348,8 @@
  			width: this.bounds.width + Constants.offsets.window.width,
  			height: this.bounds.height + Constants.offsets.window.height,
  			icon: this.baseIcon,
@@ -21,8 +19,8 @@
 +			frame: false,
  			webSecurity: false,
  			webPreferences: {
- 				preload: path.join(__dirname, "preload-bw.js")
-@@ -394,13 +396,8 @@
+ 				preload: path.join(__dirname, "preload.js")
+@@ -496,13 +498,8 @@
  	}
  
  	setViewBounds(id, bounds = null) {
@@ -37,4 +35,4 @@
 +		this.instances[id].view.setBounds({ x: 0, y: 0, width, height });
  	}
  
- 	storeWindowBounds() {
+ 	removeViews() {

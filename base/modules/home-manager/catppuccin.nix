@@ -16,4 +16,8 @@
       accent = "dark";
     };
   };
+
+  # catppuccin.cursors sets home.pointerCursor.name/package; enabling the
+  # generated cursor config explicitly is required since Home Manager 26.11.
+  home.pointerCursor.enable = true;
 }

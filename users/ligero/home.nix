@@ -72,7 +72,7 @@ in
 
   home.username = "ligero";
   home.homeDirectory = "/home/ligero";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # Pi + CodeGraph, see home-manager/ai/pi.nix.
   ligero.pi = {

@@ -2,18 +2,18 @@
   description = "Nix / NixOS configuration of ligero";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     # helix-config = {
     #   url = "path:./base/modules/home-manager/helix";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
-    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.05";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.11";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     dms.url = "github:AvengeMedia/DankMaterialShell";
     dank-greeter.url = "github:AvengeMedia/dank-greeter";
-    dankcalendar.url = "github:AvengeMedia/dankcalendar";
+    dankcalendar.url = "github:georgeslight/dux-calendar/feat/edit-single-recurring-ocurrence";
     dfiles = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
