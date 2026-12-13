@@ -25,6 +25,17 @@ let
       description = "Semantic code graph: symbols, call paths, and source for this repo";
     };
   };
+
+  # Auto-discovered through ~/.pi/agent/extensions/*/package.json.
+  pi-deepseek-cache = pkgs.runCommandLocal "pi-deepseek-cache-0.6.2" { } ''
+    mkdir -p $out
+    tar xzf ${
+      pkgs.fetchurl {
+        url = "https://registry.npmjs.org/pi-deepseek-cache/-/pi-deepseek-cache-0.6.2.tgz";
+        hash = "sha256-TkbTBaugIdkXDhO3XgMx+vfzU/M7ZXRIqGKDB++7KcU=";
+      }
+    } --strip-components=1 -C $out
+  '';
 in
 {
   options.ligero.pi = {
@@ -44,6 +55,8 @@ in
     home.file.".pi/agent/mcp.json" = lib.mkIf cfg.codegraph.enable {
       text = builtins.toJSON mcpConfig;
     };
+
+    home.file.".pi/agent/extensions/pi-deepseek-cache".source = pi-deepseek-cache;
 
     home.file.".pi/agent/AGENTS.md".source = pkgs.runCommandLocal "pi-AGENTS.md" { } ''
       cat ${pkgs.writeText "principles.md" (import ./agent-context.nix).principles} ${codegraphInstructions} > $out
