@@ -107,6 +107,7 @@ let
     devenv
     pkgs-unstable.codegraph
     pkgs-unstable.prek
+    laravel
   ];
 
   # Packages only installed into the user's Home Manager profile on the
