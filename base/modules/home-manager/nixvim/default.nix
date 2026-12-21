@@ -1,4 +1,8 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 {
   imports = [
     ./options.nix
@@ -9,6 +13,7 @@
   programs.nixvim = {
     enable = true;
     vimAlias = true;
+    nixpkgs.pkgs = pkgs-unstable;
   };
 
   programs.git = {
