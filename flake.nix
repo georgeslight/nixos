@@ -11,9 +11,12 @@
     # };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.11";
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
-    dms.url = "github:AvengeMedia/DankMaterialShell";
-    dank-greeter.url = "github:AvengeMedia/dank-greeter";
-    dankcalendar.url = "github:georgeslight/dux-calendar/feat/edit-single-recurring-ocurrence";
+    dms = {
+      url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dux-greeter.url = "github:duxlabs-dev/dux-greeter";
+    dux-calendar.url = "github:georgeslight/dux-calendar/feat/edit-single-recurring-ocurrence";
     dfiles = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -38,8 +41,8 @@
       nixvim,
       # helix-config,
       dms,
-      dank-greeter,
-      dankcalendar,
+      dux-greeter,
+      dux-calendar,
       catppuccin,
       niri-flake,
       rex,
@@ -58,7 +61,7 @@
       # dms-greeter's go module download intermittently fails with an HTTP/2
       # stream reset against proxy.golang.org; force HTTP/1.1 to work around it.
       dms-greeter = (
-        dank-greeter.packages.${system}.dms-greeter.overrideAttrs (old: {
+        dux-greeter.packages.${system}.dms-greeter.overrideAttrs (old: {
           env = (old.env or { }) // {
             GODEBUG = "http2client=0";
           };
@@ -78,7 +81,7 @@
         nixvim.homeModules.default
         # helix-config.homeManagerModules.default
         catppuccin.homeModules.catppuccin
-        dankcalendar.homeModules.dank-calendar
+        dux-calendar.homeModules.default
       ];
     in
     {
@@ -106,7 +109,7 @@
           modules = [
             ./base/config.nix
             ./hosts/fw13/configuration-niri.nix
-            dank-greeter.nixosModules.dank-greeter
+            dux-greeter.nixosModules.default
             home-manager.nixosModules.home-manager
             inputs.dfiles.nixosModules.dux-files
             inputs.rex.nixosModules.default
@@ -134,7 +137,7 @@
           modules = [
             ./base/config.nix
             ./hosts/dell-xps/configuration-niri.nix
-            dank-greeter.nixosModules.dank-greeter
+            dux-greeter.nixosModules.default
             home-manager.nixosModules.home-manager
             {
               home-manager = {

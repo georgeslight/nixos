@@ -11,6 +11,7 @@
     autoEnable = true;
     flavor = "mocha";
     accent = "mauve";
+    gtk.icon.enable = false;
     cursors = {
       enable = true;
       accent = "dark";

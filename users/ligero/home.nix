@@ -23,7 +23,7 @@ in
     ../../base/modules/home-manager/kitty.nix
     ../../base/modules/home-manager/nix-search-tv.nix
     ../../base/modules/home-manager/dms.nix
-    ../../base/modules/home-manager/dankcalendar.nix
+    ../../base/modules/home-manager/dux-calendar.nix
     ../../base/modules/home-manager/librewolf.nix
     ../../base/modules/home-manager/btop.nix
     ../../base/modules/home-manager/lazygit.nix

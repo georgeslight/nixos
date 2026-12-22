@@ -37,11 +37,10 @@
       # Terminal
       "Mod+Return".action.spawn = "ghostty";
 
-      # File manager (yazi in a terminal)
+      # File manager
       "Mod+E".action.spawn = [
-        "ghostty"
-        "-e"
-        "superfile"
+        "dfiles"
+        "toggle"
       ];
 
       # Browser

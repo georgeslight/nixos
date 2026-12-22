@@ -51,7 +51,7 @@ in
   #
   # DMS watches settings.json, so this applies without restarting the shell.
   home.activation.dmsNotificationSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    settingsFile="$HOME/.config/DankMaterialShell/settings.json"
+    settingsFile="$HOME/.config/dms/settings.json"
     if [ -f "$settingsFile" ]; then
       tmp="$(mktemp "$settingsFile.XXXXXX")"
       ${pkgs.jq}/bin/jq --indent 2 '

@@ -22,7 +22,7 @@
     ./hardware.nix
     ../../base/modules/nixos/niri.nix
     ../../base/modules/nixos/dms.nix
-    ../../base/modules/nixos/dank-greeter.nix
+    ../../base/modules/nixos/dux-greeter.nix
     ../../base/modules/nixos/keyd.nix
     ../../base/modules/nixos/podman.nix
     ../../base/modules/nixos/dfiles.nix
