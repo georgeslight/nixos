@@ -58,7 +58,6 @@ let
       pavucontrol
 
       # TUIs
-      lazygit
       lazydocker
       btop
       powertop
@@ -80,9 +79,9 @@ let
       spotify
     ];
 
-  # Packages installed into the user's Home Manager profile on every host
-  # (NixOS desktop and WSL alike) — cross-platform CLI/TUI tools only.
-  homePackages = with pkgs; [
+  # Packages installed for the user on every host (NixOS desktop and WSL
+  # alike) — cross-platform CLI/TUI tools only.
+  userPackages = with pkgs; [
     bc # software calculator
     htop # process viewer
     # calcure # calendar
@@ -91,7 +90,6 @@ let
     pkgs-unstable.superfile
 
     # Coding agents
-    # pi-coding-agent comes from home-manager/ai/pi.nix.
     gitu
     opencode
 
@@ -110,10 +108,9 @@ let
     gh
   ];
 
-  # Packages only installed into the user's Home Manager profile on the
-  # NixOS desktop: GUI apps and hardware-dependent tools that don't make
-  # sense (or don't work) under WSL.
-  homePackagesGui = with pkgs; [
+  # Packages only installed for the user on the NixOS desktop: GUI apps and
+  # hardware-dependent tools that don't make sense (or don't work) under WSL.
+  desktopUserPackages = with pkgs; [
     pciutils
 
     # TUIs / status (need real hardware)
@@ -140,10 +137,9 @@ let
     pkgs-unstable.dbeaver-bin
 
     # Others
-    wl-clipboard
     adwaita-icon-theme # icon theme for notifications
   ];
 in
 {
-  inherit systemPackages homePackages homePackagesGui;
+  inherit systemPackages userPackages desktopUserPackages;
 }

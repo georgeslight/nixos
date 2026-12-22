@@ -4,13 +4,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.11";
-    # helix-config = {
-    #   url = "path:./base/modules/home-manager/helix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
     nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.11";
-    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,11 +14,6 @@
     dfiles = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    catppuccin.url = "github:catppuccin/nix";
-    niri-flake = {
-      url = "github:sodiboo/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
@@ -36,16 +25,8 @@
     inputs@{
       nixpkgs,
       nixpkgs-unstable,
-      home-manager,
       nixos-wsl,
-      nixvim,
-      # helix-config,
-      dms,
       dux-greeter,
-      dux-calendar,
-      catppuccin,
-      niri-flake,
-      rex,
       ...
     }:
     let
@@ -67,7 +48,7 @@
           };
         })
       );
-      # Args passed to every NixOS / Home Manager configuration.
+      # Args passed to every NixOS configuration.
       specialArgs = {
         inherit
           inputs
@@ -76,30 +57,8 @@
           dms-greeter
           ;
       };
-      # Shared home-manager modules used by every managed user.
-      sharedModules = [
-        nixvim.homeModules.default
-        # helix-config.homeManagerModules.default
-        catppuccin.homeModules.catppuccin
-        dux-calendar.homeModules.default
-      ];
     in
     {
-      # Home Manager Standalone
-      homeConfigurations.ligero = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        # `osConfig` is the NixOS config when managed by NixOS; standalone there
-        # is none, so pass an empty one (home.nix checks `.enable or false`).
-        extraSpecialArgs = specialArgs // {
-          osConfig = { };
-        };
-        modules = [
-          ./users/ligero/home.nix
-          dms.homeModules.dank-material-shell
-        ]
-        ++ sharedModules;
-      };
-
       # NixOS systems
       nixosConfigurations = {
         # NixOS & Niri (DMS shell on top)
@@ -110,23 +69,8 @@
             ./base/config.nix
             ./hosts/fw13/configuration-niri.nix
             dux-greeter.nixosModules.default
-            home-manager.nixosModules.home-manager
             inputs.dfiles.nixosModules.dux-files
             inputs.rex.nixosModules.default
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                extraSpecialArgs = specialArgs;
-                sharedModules = sharedModules ++ [
-                  dms.homeModules.dank-material-shell
-                  dms.homeModules.niri
-                  niri-flake.homeModules.niri
-                ];
-                users.ligero = import ./users/ligero/home.nix;
-              };
-            }
           ];
         };
 
@@ -138,21 +82,6 @@
             ./base/config.nix
             ./hosts/dell-xps/configuration-niri.nix
             dux-greeter.nixosModules.default
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                extraSpecialArgs = specialArgs;
-                sharedModules = sharedModules ++ [
-                  dms.homeModules.dank-material-shell
-                  dms.homeModules.niri
-                  niri-flake.homeModules.niri
-                ];
-                users.ligero = import ./users/ligero/home.nix;
-              };
-            }
           ];
         };
 
@@ -174,17 +103,6 @@
             ./base/config.nix
             ./hosts/wsl/configuration.nix
             nixos-wsl.nixosModules.wsl
-            home-manager.nixosModules.home-manager
-            {
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                extraSpecialArgs = specialArgs;
-                sharedModules = sharedModules;
-                users.ligero = import ./users/ligero/home-wsl.nix;
-              };
-            }
           ];
         };
       };

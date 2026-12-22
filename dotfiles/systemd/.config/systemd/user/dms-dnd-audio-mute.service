@@ -1,0 +1,15 @@
+[Unit]
+Description=Mute app notification sounds while DMS Do Not Disturb is enabled
+After=dms.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/dms-dnd-audio-mute
+Environment=DMS_BIN=/run/current-system/sw/bin/dms
+Environment=DND_MUTE_APPS=thunderbird signal whatsapp discord vesktop telegram slack element libcanberra
+Environment=DND_MUTE_WINDOW_MS=2500
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Dux Calendar
+PartOf=graphical-session.target
+After=graphical-session.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+ExecStart=/run/current-system/sw/bin/dcal run --session --hidden
+Restart=on-failure
+RestartSec=2
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target

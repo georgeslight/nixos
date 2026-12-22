@@ -1,0 +1,24 @@
+[[open.rules]]
+mime = "application/pdf"
+use = ["pdf", "edit"]
+
+[[open.rules]]
+mime = "*/*"
+use = ["edit"]
+
+[[opener.edit]]
+block = true
+desc = "nvim"
+for = "unix"
+run = 'nvim "$@"'
+
+[[opener.edit]]
+block = true
+desc = "$EDITOR"
+for = "unix"
+run = '$EDITOR "$@"'
+
+[[opener.pdf]]
+desc = "Okular"
+for = "unix"
+run = 'okular "$@"'

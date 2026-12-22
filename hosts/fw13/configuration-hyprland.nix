@@ -15,6 +15,7 @@
   };
 
   imports = [
+    ../../base/modules/user.nix
     ./hardware.nix
     ../../base/modules/nixos/hyprland.nix
     ../../base/modules/nixos/dms.nix

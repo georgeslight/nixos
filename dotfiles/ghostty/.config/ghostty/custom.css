@@ -1,0 +1,36 @@
+tabbar {
+  margin: 0;
+  padding: 0;
+}
+tabbar tabbox {
+  padding: 0;
+  margin: 0;
+}
+/* Inactive tabs */
+tabbar tab {
+  border: none;
+  border-radius: 0;
+  padding: 2px 8px;
+  margin: 0;
+  min-height: 20px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 10pt;
+  box-shadow: none;
+}
+/* Active tab */
+tabbar tab:checked {
+  border: none;
+  border-bottom: 2px solid #7aa2f7;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: bold;
+}
+/* Remove button styling */
+tabbar tabbox button {
+  min-height: 16px;
+  min-width: 16px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}

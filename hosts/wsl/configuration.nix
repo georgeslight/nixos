@@ -6,6 +6,11 @@
 }:
 
 {
+  environment.systemPackages = with pkgs; [
+    (writeShellScriptBin "wl-copy" "exec clip.exe")
+    (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
+  ];
+
   ligero.extraSystemPackages = with pkgs; [
     curl
     wget
@@ -21,6 +26,7 @@
   ];
 
   imports = [
+    ../../base/modules/user.nix
     ../../base/modules/nixos/podman.nix
   ];
 

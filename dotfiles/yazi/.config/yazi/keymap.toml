@@ -1,0 +1,14 @@
+[[mgr.prepend_keymap]]
+desc = "Restore last deleted files/folders"
+on = "u"
+run = "plugin restore"
+
+[[mgr.prepend_keymap]]
+desc = "Restore deleted files/folders (Interactive)"
+on = ["D", "u"]
+run = "plugin restore -- --interactive"
+
+[[mgr.prepend_keymap]]
+desc = "Mount manager"
+on = "m"
+run = "plugin mount"

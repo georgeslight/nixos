@@ -1,0 +1,18 @@
+{
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+    "golangci-lint": true
+  },
+  "base_keymap": "JetBrains",
+  "helix_mode": false,
+  "icon_theme": "Catppuccin Mocha",
+  "telemetry": {
+    "metrics": false
+  },
+  "theme": {
+    "mode": "dark",
+    "dark": "Catppuccin Mocha",
+    "light": "Catppuccin Mocha"
+  },
+  "vim_mode": true
+}

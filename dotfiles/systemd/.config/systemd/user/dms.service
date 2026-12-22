@@ -1,0 +1,18 @@
+[Unit]
+Description=Dux Modular Shell
+PartOf=graphical-session.target
+After=graphical-session.target
+Before=tray.target
+
+[Service]
+Type=notify
+BusName=org.freedesktop.Notifications
+NotifyAccess=main
+Environment=QS_DISABLE_CRASH_HANDLER=1
+ExecStart=/run/current-system/sw/bin/dms run --session
+Restart=on-failure
+RestartForceExitStatus=TEMPFAIL
+SuccessExitStatus=TEMPFAIL
+
+[Install]
+WantedBy=graphical-session.target

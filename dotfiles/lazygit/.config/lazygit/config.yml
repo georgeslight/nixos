@@ -1,0 +1,29 @@
+%YAML 1.1
+---
+customCommands:
+- command: tig blame -- {{.SelectedFile.Name}}
+  context: files
+  description: blame file at tree
+  key: b
+  output: terminal
+- command: tig blame {{.SelectedSubCommit.Sha}} -- {{.SelectedCommitFile.Name}}
+  context: commitFiles
+  description: blame file at revision
+  key: b
+  output: terminal
+- command: tig blame -- {{.SelectedCommitFile.Name}}
+  context: commitFiles
+  description: blame file at tree
+  key: B
+  output: terminal
+git:
+  diffRenderers:
+  - colorArg: never
+    command: ydiff -p cat -s --wrap --width={{columnWidth}}
+  log:
+    showGraph: always
+gui:
+  nerdFontsVersion: '3'
+  sidePanelWidth: 0.2
+os:
+  editPreset: nvim-remote

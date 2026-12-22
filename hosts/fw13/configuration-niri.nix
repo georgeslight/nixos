@@ -19,6 +19,7 @@
   };
 
   imports = [
+    ../../base/modules/user.nix
     ./hardware.nix
     ../../base/modules/nixos/niri.nix
     ../../base/modules/nixos/dms.nix
@@ -28,7 +29,7 @@
     ../../base/modules/nixos/dfiles.nix
     # ../../base/modules/nixos/firefox.nix
     # ../../base/modules/nixos/gnome.nix
-    # ../../base/modules/nixos/forgejo-runner.nix
+    ../../base/modules/nixos/forgejo-runner.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
