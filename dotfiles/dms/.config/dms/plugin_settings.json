@@ -1,0 +1,46 @@
+{
+  "dankPomodoroTimer": {
+    "enabled": true,
+    "workDuration": "50",
+    "shortBreakDuration": "10",
+    "longBreakDuration": "30",
+    "longBreakFrequency": 2,
+    "autoSetDND": true,
+    "showBarText": true,
+    "playCompletionSound": true
+  },
+  "bitwarden": {
+    "enabled": true,
+    "colorizeIcon": false,
+    "fingerprintUnlock": true
+  },
+  "dankCalendarAgenda": {
+    "enabled": true,
+    "dynamicWidth": true,
+    "pillDisplayMode": "full",
+    "scrollTitle": true,
+    "barContentWidth": 120,
+    "agendaPastDays": 0,
+    "agendaFutureDays": 10,
+    "lookAheadDays": 1
+  },
+  "nixPackageRunner": {
+    "enabled": false,
+    "terminal": "ghossty",
+    "execFlag": ""
+  },
+  "deepseekWidget": {
+    "enabled": false
+  },
+  "dmsNothingX": {
+    "enabled": false
+  },
+  "dankChat": {
+    "enabled": false
+  },
+  "calculator": {
+    "enabled": true,
+    "trigger": "=",
+    "calcEngine": "default"
+  }
+}

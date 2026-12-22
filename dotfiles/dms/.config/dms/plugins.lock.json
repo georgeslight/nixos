@@ -1,0 +1,38 @@
+{
+  "lockfileVersion": 1,
+  "plugins": {
+    "bitwarden": {
+      "repo": "https://github.com/coldi1337/dms-bitwarden-cli",
+      "commit": "94ef65e27b02fdbb650529d4c1fc5aa643e9676a"
+    },
+    "calculator": {
+      "repo": "https://github.com/rochacbruno/DankCalculator",
+      "commit": "de63b2a40b823d6c08fb17dcf772251cf697e1e6"
+    },
+    "dankCalendarAgenda": {
+      "repo": "https://github.com/arqueon/dms-dankcalendar",
+      "commit": "9152baa39ae3bb76988cbc3425fab4c67e521b7c"
+    },
+    "dankChat": {
+      "repo": "https://github.com/coldi1337/DankChat",
+      "commit": "59f39c334ce61357ef1f96736aa730bf20b6e205"
+    },
+    "dankPomodoroTimer": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankPomodoroTimer",
+      "commit": "be0b733a4036e0d1e5b3a1f11933569e61719be3"
+    },
+    "deepseekWidget": {
+      "repo": "https://github.com/gylove1994/deepseek-dms-widget",
+      "commit": "31548fbe001c4ab122ec0d5e558bda7687db6d4b"
+    },
+    "dmsNothingX": {
+      "repo": "https://github.com/Bestello/dms-nothingx",
+      "commit": "98f1cb629fdde853932054eec1bdbec980e0bb32"
+    },
+    "nixPackageRunner": {
+      "repo": "https://github.com/iahccc/NixPackageRunner",
+      "commit": "829ad93c15b7c0ec82a6d7483728029037442601"
+    }
+  }
+}

@@ -8,7 +8,7 @@ mirrors `$HOME`. If the repo moves, restow from the new path.
 
 ```sh
 stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --restow \
-  ai bat btop ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
 systemctl --user daemon-reload
 ```
 
@@ -16,7 +16,7 @@ systemctl --user daemon-reload
 
 ```sh
 stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --delete \
-  ai bat btop ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
 ```
 
 ## Migrating from home-manager
@@ -29,7 +29,7 @@ find "$HOME" -maxdepth 6 -type l \
   \( -lname '/nix/store/*home-manager-files*' -o -lname '/nix/store/*-hm_*' \) \
   -delete
 stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --restow \
-  ai bat btop ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
 systemctl --user daemon-reload
 systemctl --user enable --now dms.service dcal.service dms-dnd-audio-mute.service
 ```
