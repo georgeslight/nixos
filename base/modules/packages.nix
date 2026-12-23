@@ -122,12 +122,10 @@ let
     # Apps
     thunderbird
     proton-pass
-    signal-desktop
     whatsapp-electron
     krita
     discord
     onlyoffice-desktopeditors
-    spotify
     kdePackages.okular
     element-desktop
     brave

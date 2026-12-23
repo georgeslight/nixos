@@ -6,16 +6,11 @@
 }:
 
 {
-  environment.systemPackages = with pkgs; [
+  ligero.extraSystemPackages = with pkgs; [
     (writeShellScriptBin "wl-copy" "exec clip.exe")
     (writeShellScriptBin "wl-paste" ''powershell.exe Get-Clipboard | tr -d '\r' '')
-  ];
-
-  ligero.extraSystemPackages = with pkgs; [
     curl
     wget
-    git
-    htop
     fastfetch
     file
     unzip
@@ -110,7 +105,6 @@
   };
   programs.ssh.startAgent = true;
 
-  programs.zsh.enable = true;
   programs.nix-ld.enable = true; # NixOS has no /lib/ld-linux.so — all binaries need it to start. nix-ld creates fake one. Without it, any binary not built for NixOS crashes immediately
   programs.nix-ld.libraries = [
     pkgs.stdenv.cc.cc.lib

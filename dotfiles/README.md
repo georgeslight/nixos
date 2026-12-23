@@ -7,16 +7,14 @@ mirrors `$HOME`. If the repo moves, restow from the new path.
 ## Apply
 
 ```sh
-stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --restow \
-  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+(cd "$HOME/nixos/dotfiles" && stow --target="$HOME" --restow */)
 systemctl --user daemon-reload
 ```
 
 ## Remove
 
 ```sh
-stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --delete \
-  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+(cd "$HOME/nixos/dotfiles" && stow --target="$HOME" --delete */)
 ```
 
 ## Migrating from home-manager
@@ -28,8 +26,7 @@ home-manager links first, then restow:
 find "$HOME" -maxdepth 6 -type l \
   \( -lname '/nix/store/*home-manager-files*' -o -lname '/nix/store/*-hm_*' \) \
   -delete
-stow --dir="$HOME/nixos/dotfiles" --target="$HOME" --restow \
-  ai bat btop dms ghostty git gtk hypr kitty k9s lazygit librewolf misc niri nvim systemd tmux yazi zed zsh
+(cd "$HOME/nixos/dotfiles" && stow --target="$HOME" --restow */)
 systemctl --user daemon-reload
 systemctl --user enable --now dms.service dcal.service dms-dnd-audio-mute.service
 ```
