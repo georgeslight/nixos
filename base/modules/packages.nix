@@ -12,6 +12,15 @@ let
   # the compositor or the tray icon.
   whatsapp-electron = pkgs.whatsapp-electron.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [ ./whatsapp-electron.patch ];
+    # WhatsApp's WebRTC pipeline prefers WebGPU for camera capture and video
+    # rendering. On Electron/Intel/Wayland that path produces corrupted, tiled
+    # video frames; disabling WebGPU forces the WebGL fallback.
+    postFixup =
+      (old.postFixup or "")
+      + ''
+        substituteInPlace $out/bin/whatsapp-electron \
+          --replace-fail ' "$@"' ' --disable-features=WebGPUService "$@"'
+      '';
   });
 
   # Drop minikube's kubectl symlink; it collides with standalone kubectl.
