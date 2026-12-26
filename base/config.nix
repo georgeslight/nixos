@@ -86,6 +86,10 @@ in
     i18n.defaultLocale = cfg.defaultLocale;
     system.stateVersion = cfg.stateVersion;
 
+    # NordVPN daemon; the CLI and GUI ship with the desktop package set.
+    services.nordvpn.enable = lib.mkIf cfg.desktop true;
+    users.users.${cfg.userName}.extraGroups = lib.mkIf cfg.desktop [ "nordvpn" ];
+
     environment.systemPackages =
       (lib.optionals cfg.desktop packages.systemPackages) ++ cfg.extraSystemPackages;
   };
