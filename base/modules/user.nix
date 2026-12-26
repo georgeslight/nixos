@@ -16,7 +16,14 @@ let
   monitui = pkgs.callPackage ../pkgs/monitui.nix { };
   d4s = pkgs.callPackage ../pkgs/d4s.nix { };
 
-  dmsPackage = inputs.dms.packages.${system}.default;
+  # DMS only accepts whole percentages and clamps the slider at 1%. Keep the
+  # normal 1-100% curve, and dim through the gamma ramp for 0.9-0.0%.
+  dmsPackage = (inputs.dms.packages.${system}.default).overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./dux-shell-brightness.patch ];
+    postInstall = (old.postInstall or "") + ''
+      ${pkgs.patch}/bin/patch -p1 -d "$out/share/quickshell/dms" < ${./dux-shell-brightness-qml.patch}
+    '';
+  });
   dcalPackage = inputs.dux-calendar.packages.${system}.default;
 
   ns = pkgs.writeShellApplication {

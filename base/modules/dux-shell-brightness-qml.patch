@@ -1,0 +1,434 @@
+--- a/DCommon/Widgets/DSlider.qml
++++ b/DCommon/Widgets/DSlider.qml
+@@ -74,7 +74,8 @@
+     function formatValue(v) {
+         if (decimals <= 0)
+             return Math.round(v) + unit;
+-        return (v / Math.pow(10, decimals)).toFixed(decimals) + unit;
++        const scaled = v / Math.pow(10, decimals);
++        return (scaled === Math.round(scaled) ? String(scaled) : scaled.toFixed(decimals)) + unit;
+     }
+ 
+     function ratioForValue(v) {
+--- a/Modules/ControlCenter/Details/BrightnessDetail.qml
++++ b/Modules/ControlCenter/Details/BrightnessDetail.qml
+@@ -210,8 +210,8 @@
+                                     }
+ 
+                                     NumericText {
+-                                        text: Math.round(deviceItem.deviceBrightness) + deviceItem.brightnessUnit
+-                                        reserveText: deviceSlider.maximum + deviceItem.brightnessUnit
++                                        text: BrightnessService.formatBrightness(deviceItem.deviceBrightness) + deviceItem.brightnessUnit
++                                        reserveText: BrightnessService.formatBrightness(BrightnessService.brightnessMaximum(deviceItem.modelData)) + deviceItem.brightnessUnit
+                                         font.pixelSize: Theme.fontSizeSmall
+                                         font.weight: Theme.fontWeightMedium
+                                         color: deviceItem.active ? deviceRow.contentColor : Theme.surfaceVariantText
+@@ -258,23 +258,24 @@
+                                     trackColor: deviceItem.active ? CcMetrics.rowColor : Theme.secondaryContainer
+                                     minimum: {
+                                         deviceItem.exponential;
+-                                        return BrightnessService.brightnessMinimum(deviceItem.modelData);
++                                        return Math.round(BrightnessService.brightnessMinimum(deviceItem.modelData) * 10);
+                                     }
+                                     maximum: {
+                                         deviceItem.exponential;
+-                                        return BrightnessService.brightnessMaximum(deviceItem.modelData);
++                                        return Math.round(BrightnessService.brightnessMaximum(deviceItem.modelData) * 10);
+                                     }
++                                    decimals: 1
+                                     unit: deviceItem.brightnessUnit
+                                     showValue: true
+                                     enabled: BrightnessService.brightnessAvailable
+                                     Accessible.name: deviceItem.deviceTitle
+                                     Accessible.description: deviceItem.deviceDetail
+-                                    onSliderValueChanged: newValue => BrightnessService.setBrightness(newValue, deviceItem.deviceName, true)
++                                    onSliderValueChanged: newValue => BrightnessService.setBrightness(newValue / 10, deviceItem.deviceName, true)
+ 
+                                     Binding {
+                                         target: deviceSlider
+                                         property: "value"
+-                                        value: Math.round(deviceItem.deviceBrightness)
++                                        value: Math.round(deviceItem.deviceBrightness * 10)
+                                         restoreMode: Binding.RestoreNone
+                                         when: !deviceSlider.isDragging
+                                     }
+--- a/Modules/ControlCenter/Widgets/BrightnessSliderRow.qml
++++ b/Modules/ControlCenter/Widgets/BrightnessSliderRow.qml
+@@ -35,21 +35,22 @@
+     iconLabel: I18n.tr("Configure")
+     iconTooltip: targetDevice ? BrightnessService.deviceTitle(targetDevice) : ""
+     sliderEnabled: BrightnessService.brightnessAvailable && targetDeviceName.length > 0
+-    minimum: BrightnessService.brightnessMinimum(targetDevice)
+-    maximum: BrightnessService.brightnessMaximum(targetDevice)
++    minimum: Math.round(BrightnessService.brightnessMinimum(targetDevice) * 10)
++    maximum: Math.round(BrightnessService.brightnessMaximum(targetDevice) * 10)
++    decimals: 1
+ 
+     onIconClicked: expandClicked()
+ 
+     onSliderValueChanged: newValue => {
+         if (!BrightnessService.brightnessAvailable || targetDevices.length === 0)
+             return;
+-        BrightnessService.setGroupBrightness(newValue, targetDevices, true);
++        BrightnessService.setGroupBrightness(newValue / 10, targetDevices, true);
+     }
+ 
+     Binding {
+         target: root.slider
+         property: "value"
+-        value: root.targetBrightness
++        value: Math.round(root.targetBrightness * 10)
+         restoreMode: Binding.RestoreNone
+         when: !root.isDragging
+     }
+--- a/Modules/ControlCenter/Widgets/CcSliderRow.qml
++++ b/Modules/ControlCenter/Widgets/CcSliderRow.qml
+@@ -28,6 +28,7 @@
+     property alias maximum: slider.maximum
+     property alias valueOverride: slider.valueOverride
+     property alias wheelStep: slider.wheelStep
++    property alias decimals: slider.decimals
+     property bool sliderEnabled: true
+     property alias isDragging: slider.isDragging
+     readonly property bool tall: height >= CcMetrics.gridRowUnit * 2
+--- a/Modules/DBar/Widgets/ControlCenterButton.qml
++++ b/Modules/DBar/Widgets/ControlCenterButton.qml
+@@ -590,7 +590,7 @@
+                         NumericText {
+                             id: brightnessPercentV
+                             visible: verticalGroupItem.modelData.id === "brightness" && root.showBrightnessPercent && isFinite(getBrightness())
+-                            text: Math.round(getBrightness() * 100) + "%"
++                            text: BrightnessService.formatBrightness(getBrightness() * 100) + "%"
+                             reserveText: "100%"
+                             font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
+                             color: Theme.widgetTextColor
+@@ -798,7 +798,7 @@
+                                 NumericText {
+                                     id: brightnessPercent
+                                     visible: root.showBrightnessPercent && isFinite(getBrightness())
+-                                    text: Math.round(getBrightness() * 100) + "%"
++                                    text: BrightnessService.formatBrightness(getBrightness() * 100) + "%"
+                                     reserveText: "100%"
+                                     font.pixelSize: Theme.barTextSize(root.barThickness, root.barConfig?.fontScale, root.barConfig?.maximizeWidgetText)
+                                     color: Theme.widgetTextColor
+--- a/Modules/DIsland/Activities/HomeCompact.qml
++++ b/Modules/DIsland/Activities/HomeCompact.qml
+@@ -40,7 +40,7 @@
+         return BrightnessService.getDeviceBrightness(root.brightnessDeviceId);
+     }
+     readonly property real brightnessMaximum: BrightnessService.brightnessMaximum(root.brightnessDevice)
+-    readonly property int brightnessPercent: root.brightnessMaximum > 0 ? Math.round(root.brightnessLevel / root.brightnessMaximum * 100) : 0
++    readonly property string brightnessPercent: root.brightnessMaximum > 0 ? BrightnessService.formatBrightness(root.brightnessLevel) : "0"
+     readonly property int volumePercent: AudioService.sinkVolumePercent
+     readonly property var slots: root.controller.homeEntries.filter(entry => !SettingsData.isIslandHomeGroup(entry.id) || root.groupShown(entry.id))
+     readonly property bool hasBarWidgets: root.slots.some(entry => !SettingsData.isIslandHomeGroup(entry.id))
+@@ -297,7 +297,7 @@
+         if (!root.brightnessDevice)
+             return;
+         SessionData.suppressOSDTemporarily();
+-        const next = Math.max(BrightnessService.brightnessMinimum(root.brightnessDevice), Math.min(root.brightnessMaximum, root.brightnessLevel + direction * 5));
++        const next = Math.max(BrightnessService.brightnessMinimum(root.brightnessDevice), Math.min(root.brightnessMaximum, BrightnessService.stepBrightness(root.brightnessLevel, 5, direction)));
+         BrightnessService.setGroupBrightness(next, BrightnessService.screenTargets(root.controller.screen), true);
+     }
+ 
+@@ -521,7 +521,7 @@
+         readonly property bool usesBattery: group.isStatus && !group.usesConnectivity && BatteryService.batteryAvailable
+         readonly property bool iconOnly: group.isMedia || (group.isStatus && !group.usesBattery && !group.usesConnectivity)
+         readonly property string levelDisplay: group.isVolume ? root.controller.homeVolumeDisplay : root.controller.homeBrightnessDisplay
+-        readonly property int levelPercent: group.isVolume ? root.volumePercent : root.brightnessPercent
++        readonly property var levelPercent: group.isVolume ? root.volumePercent : root.brightnessPercent
+         readonly property string levelReserve: group.isVolume ? String(AudioService.sinkMaxVolume) : "100"
+ 
+         width: group.vertical ? root.width : (group.iconOnly ? root.iconSize : content.implicitWidth)
+--- a/Modules/DIsland/IslandSystemSource.qml
++++ b/Modules/DIsland/IslandSystemSource.qml
+@@ -68,7 +68,7 @@
+         }
+         return 100;
+     }
+-    readonly property int minimum: brightnessActivity ? BrightnessService.brightnessMinimum(brightnessDevice) : 0
++    readonly property real minimum: brightnessActivity ? BrightnessService.brightnessMinimum(brightnessDevice) : 0
+     readonly property real ratio: maximum > 0 ? Math.max(0, Math.min(1, value / maximum)) : 0
+     readonly property string title: {
+         switch (kind) {
+@@ -132,7 +132,7 @@
+         case "charging":
+             return root.chargingValue();
+         }
+-        return muted ? I18n.tr("Muted", "island system face: muted value label") : Math.round(value) + unit;
++        return muted ? I18n.tr("Muted", "island system face: muted value label") : (kind === "brightness" ? BrightnessService.formatBrightness(value) : Math.round(value)) + unit;
+     }
+     readonly property string iconName: {
+         switch (kind) {
+@@ -299,7 +299,7 @@
+                 mediaPlayer.volume = clampedRatio;
+             return;
+         case "brightness":
+-            BrightnessService.setGroupBrightness(Math.round(clampedRatio * maximum), BrightnessService.screenTargets(controller.screen), true);
++            BrightnessService.setGroupBrightness(BrightnessService.quantizeBrightness(clampedRatio * maximum), BrightnessService.screenTargets(controller.screen), true);
+             return;
+         }
+     }
+--- a/Modules/OSD/BrightnessOSD.qml
++++ b/Modules/OSD/BrightnessOSD.qml
+@@ -8,7 +8,7 @@
+     osdKind: "brightness"
+ 
+     readonly property var device: BrightnessService.getCurrentDeviceInfo()
+-    property int displayLevel: BrightnessService.brightnessLevel
++    property real displayLevel: BrightnessService.brightnessLevel
+ 
+     iconName: BrightnessService.brightnessIconName(device, displayLevel)
+     insetIconName: BrightnessService.brightnessIconName(device)
+@@ -24,17 +24,18 @@
+     }
+     endIconLabel: I18n.tr("Brightness")
+     iconColor: Theme.onPrimary
+-    value: displayLevel
+-    minimum: BrightnessService.brightnessMinimum(device)
+-    maximum: BrightnessService.brightnessMaximum(device)
++    value: Math.round(displayLevel * 10)
++    minimum: Math.round(BrightnessService.brightnessMinimum(device) * 10)
++    maximum: Math.round(BrightnessService.brightnessMaximum(device) * 10)
++    decimals: 1
+     unit: BrightnessService.brightnessUnit(device)
+     available: BrightnessService.brightnessAvailable
+ 
+     sheetSource: Qt.resolvedUrl("BrightnessOsdSheet.qml")
+ 
+     onLevelRequested: level => {
+-        displayLevel = level;
+-        BrightnessService.setGroupBrightness(level, BrightnessService.lastIpcTargets(), true);
++        displayLevel = level / 10;
++        BrightnessService.setGroupBrightness(level / 10, BrightnessService.lastIpcTargets(), true);
+     }
+ 
+     Connections {
+--- a/Modules/OSD/LevelOSD.qml
++++ b/Modules/OSD/LevelOSD.qml
+@@ -21,6 +21,7 @@
+     property int maximum: 100
+     property string unit: "%"
+     property string displayText: ""
++    property int decimals: 0
+     property bool available: true
+ 
+     signal levelRequested(int level)
+@@ -100,6 +101,7 @@
+         maximum: root.maximum
+         unit: root.unit
+         displayText: root.displayText
++        decimals: root.decimals
+         sliderEnabled: root.available
+         onIconClicked: root.iconClicked()
+         onEndIconClicked: {
+--- a/Modules/OSD/OsdLevelRow.qml
++++ b/Modules/OSD/OsdLevelRow.qml
+@@ -23,6 +23,7 @@
+     property int maximum: 100
+     property string unit: "%"
+     property string displayText: ""
++    property int decimals: 0
+     property bool sliderEnabled: true
+     property string sliderSize: "xs"
+     property bool vertical: false
+@@ -45,6 +46,13 @@
+     readonly property real valueExtent: (showValueColumn ? labelExtent + itemSpacing : 0) + (showEndIcon ? endIconExtent + itemSpacing : 0)
+ 
+     signal sliderValueChanged(int newValue)
++
++    function formatLevel(v) {
++        if (decimals <= 0)
++            return Math.round(v) + unit;
++        const scaled = v / Math.pow(10, decimals);
++        return (scaled === Math.round(scaled) ? String(scaled) : scaled.toFixed(decimals)) + unit;
++    }
+     signal iconClicked
+     signal endIconClicked
+     signal hoverChanged(bool hovered)
+@@ -94,6 +102,7 @@
+             maximum: Math.max(root.minimum + 1, root.maximum)
+             enabled: root.sliderEnabled
+             showValue: false
++            decimals: root.decimals
+             unit: root.unit
+             fillColor: root.fillColor
+             valueOverride: root.value
+@@ -125,8 +134,8 @@
+             y: 0
+             width: root.vertical ? parent.width : valueLabel.reservedWidth
+             height: root.vertical ? valueLabel.implicitHeight : parent.height
+-            text: !root.showEndIcon && root.displayText.length > 0 ? root.displayText : Math.round(root.value) + root.unit
+-            reserveText: Math.round(root.maximum) + root.unit
++            text: !root.showEndIcon && root.displayText.length > 0 ? root.displayText : root.formatLevel(root.value)
++            reserveText: root.formatLevel(root.maximum)
+             color: Theme.onSurface
+             font.pixelSize: Theme.fontSizeSmall
+             font.weight: Theme.fontWeightMedium
+--- a/Services/BrightnessService.qml
++++ b/Services/BrightnessService.qml
+@@ -23,7 +23,7 @@
+     property string currentDevice: ""
+     property string lastIpcDevice: ""
+     property var lastIpcGroup: []
+-    property int brightnessLevel: {
++    property real brightnessLevel: {
+         brightnessVersion;
+         const deviceToUse = lastIpcDevice === "" ? getDefaultDevice() : (lastIpcDevice || currentDevice);
+         if (!deviceToUse) {
+@@ -248,7 +248,7 @@
+             return;
+         }
+ 
+-        const clampedValue = Math.max(minValue, Math.min(maxValue, percentage));
++        const clampedValue = quantizeBrightness(Math.max(minValue, Math.min(maxValue, percentage)));
+ 
+         if (!DMSService.isConnected) {
+             log.warn("Not connected to DMS");
+@@ -307,7 +307,7 @@
+         for (const id of deviceIds.slice(1)) {
+             const info = getCurrentDeviceInfoByName(id);
+             const min = brightnessMinimum(info);
+-            setBrightness(Math.round(min + ratio * (brightnessMaximum(info) - min)), id, true);
++            setBrightness(quantizeBrightness(min + ratio * (brightnessMaximum(info) - min)), id, true);
+         }
+         setBrightness(percentage, deviceIds[0], suppressOsd);
+         lastIpcGroup = deviceIds;
+@@ -348,7 +348,7 @@
+         const exponent = SessionData.getBrightnessExponent(deviceName);
+         const hardwarePercent = linearPercent / 100.0;
+         const normalizedPercent = Math.pow(hardwarePercent, 1.0 / exponent);
+-        return Math.round(normalizedPercent * 100.0);
++        return quantizeBrightness(normalizedPercent * 100.0);
+     }
+ 
+     function internalPanelActive() {
+@@ -460,8 +460,7 @@
+         const minValue = brightnessMinimum(info);
+         const maxValue = brightnessMaximum(info);
+         const current = getDeviceBrightness(lead);
+-        const stepValue = Math.max(1, Math.round(step));
+-        const next = Math.max(minValue, Math.min(maxValue, current + direction * stepValue));
++        const next = Math.max(minValue, Math.min(maxValue, stepBrightness(current, step, direction)));
+ 
+         if (lead !== currentDevice)
+             setCurrentDevice(lead, false);
+@@ -535,16 +534,34 @@
+         return brightnessMaximum(getCurrentDeviceInfoByName(deviceName));
+     }
+ 
+-    function brightnessMinimum(deviceInfo) {
+-        if (!deviceInfo || (deviceInfo.class !== "software" && SessionData.getBrightnessExponential(deviceInfo.id)))
+-            return 1;
+-        switch (deviceInfo.class) {
+-        case "backlight":
+-        case "ddc":
+-            return 1;
+-        default:
++    function quantizeBrightness(value) {
++        if (value >= 1)
++            return Math.round(value);
++        if (value <= 0)
+             return 0;
++        return Math.round(value * 10) / 10;
++    }
++
++    function formatBrightness(value) {
++        if (Math.abs(value - Math.round(value)) < 0.05)
++            return String(Math.round(value));
++        return Number(value).toFixed(1);
++    }
++
++    function stepBrightness(current, step, direction) {
++        const value = Number(current) || 0;
++        if (direction < 0) {
++            if (value <= 1)
++                return quantizeBrightness(value - 0.1);
++            return Math.max(1, quantizeBrightness(value - step));
+         }
++        if (value < 1)
++            return quantizeBrightness(value + 0.1);
++        return quantizeBrightness(value + (Number(step) || 0));
++    }
++
++    function brightnessMinimum(deviceInfo) {
++        return 0;
+     }
+ 
+     function brightnessMaximum(deviceInfo) {
+@@ -809,7 +826,7 @@
+             if (!root.brightnessAvailable)
+                 return "Brightness control not available";
+ 
+-            const value = parseInt(percentage);
++            const value = parseFloat(percentage);
+             if (isNaN(value))
+                 return "Invalid brightness value: " + percentage;
+ 
+@@ -820,8 +837,8 @@
+                 return "Device not found: " + actualDevice;
+ 
+             const deviceInfo = actualDevice ? root.getCurrentDeviceInfoByName(actualDevice) : null;
+-            const minValue = (deviceInfo && (deviceInfo.class === "backlight" || deviceInfo.class === "ddc")) ? 1 : 0;
+-            const clampedValue = Math.max(minValue, Math.min(100, value));
++            const minValue = root.brightnessMinimum(deviceInfo);
++            const clampedValue = root.quantizeBrightness(Math.max(minValue, Math.min(100, value)));
+ 
+             root.lastIpcDevice = actualDevice;
+             if (actualDevice && actualDevice !== root.currentDevice)
+@@ -842,7 +859,7 @@
+             if (actualDevice && !root.devices.some(d => d.id === actualDevice))
+                 return "Device not found: " + actualDevice;
+ 
+-            const stepValue = parseInt(step || "5");
++            const stepValue = parseFloat(step || "5");
+ 
+             root.lastIpcDevice = actualDevice;
+             if (actualDevice && actualDevice !== root.currentDevice)
+@@ -851,7 +868,7 @@
+             const currentBrightness = root.getDeviceBrightness(actualDevice);
+             const deviceInfo = root.getCurrentDeviceInfoByName(actualDevice);
+             const maxValue = root.brightnessMaximum(deviceInfo);
+-            const newBrightness = Math.min(maxValue, currentBrightness + stepValue);
++            const newBrightness = Math.min(maxValue, root.stepBrightness(currentBrightness, stepValue, 1));
+ 
+             root.setGroupBrightness(newBrightness, targets);
+ 
+@@ -868,7 +885,7 @@
+             if (actualDevice && !root.devices.some(d => d.id === actualDevice))
+                 return "Device not found: " + actualDevice;
+ 
+-            const stepValue = parseInt(step || "5");
++            const stepValue = parseFloat(step || "5");
+ 
+             root.lastIpcDevice = actualDevice;
+             if (actualDevice && actualDevice !== root.currentDevice)
+@@ -878,7 +895,7 @@
+             const deviceInfo = root.getCurrentDeviceInfoByName(actualDevice);
+             const minValue = root.brightnessMinimum(deviceInfo);
+ 
+-            const newBrightness = Math.max(minValue, currentBrightness - stepValue);
++            const newBrightness = Math.max(minValue, root.stepBrightness(currentBrightness, stepValue, -1));
+ 
+             root.setGroupBrightness(newBrightness, targets);
+ 
+@@ -890,7 +907,7 @@
+                 return "Brightness control not available";
+             }
+ 
+-            return "Device: " + root.currentDevice + " - Brightness: " + root.brightnessLevel + "%";
++            return "Device: " + root.currentDevice + " - Brightness: " + root.formatBrightness(root.brightnessLevel) + "%";
+         }
+ 
+         function list(): string {
+--- a/Services/DisplayService.qml
++++ b/Services/DisplayService.qml
+@@ -14,7 +14,7 @@
+     readonly property int brightnessVersion: BrightnessService.brightnessVersion
+     readonly property string currentDevice: BrightnessService.currentDevice
+     readonly property string lastIpcDevice: BrightnessService.lastIpcDevice
+-    readonly property int brightnessLevel: BrightnessService.brightnessLevel
++    readonly property real brightnessLevel: BrightnessService.brightnessLevel
+     readonly property bool nightModeEnabled: NightModeService.nightModeEnabled
+     readonly property bool automationAvailable: NightModeService.automationAvailable
+     readonly property bool gammaControlAvailable: NightModeService.gammaControlAvailable

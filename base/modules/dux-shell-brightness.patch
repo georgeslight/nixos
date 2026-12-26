@@ -1,0 +1,537 @@
+--- a/cmd/dms/commands_brightness.go
++++ b/cmd/dms/commands_brightness.go
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"fmt"
++	"strconv"
+ 	"strings"
+ 	"time"
+ 
+@@ -185,7 +186,7 @@
+ 	fmt.Println()
+ 
+ 	for _, device := range allDevices {
+-		fmt.Printf("%-*s  %-12s  %-*s  %3d%%\n",
++		fmt.Printf("%-*s  %-12s  %-*s  %3.1f%%\n",
+ 			idPad,
+ 			device.ID,
+ 			device.Class,
+@@ -198,8 +199,8 @@
+ 
+ func runBrightnessSet(cmd *cobra.Command, args []string) {
+ 	deviceID := args[0]
+-	var percent int
+-	if _, err := fmt.Sscanf(args[1], "%d", &percent); err != nil {
++	percent, err := strconv.ParseFloat(args[1], 64)
++	if err != nil {
+ 		log.Fatalf("Invalid percent value: %s", args[1])
+ 	}
+ 
+@@ -221,7 +222,7 @@
+ 	sysfs, err := brightness.NewSysfsBackend()
+ 	if err == nil {
+ 		if err := sysfs.SetBrightnessWithExponent(deviceID, percent, exponential, exponent); err == nil {
+-			fmt.Printf("Set %s to %d%%\n", deviceID, percent)
++			fmt.Printf("Set %s to %.1f%%\n", deviceID, percent)
+ 			return
+ 		}
+ 		log.Debugf("sysfs.SetBrightness failed: %v", err)
+@@ -237,7 +238,7 @@
+ 			time.Sleep(100 * time.Millisecond)
+ 			if err := ddc.SetBrightnessWithExponent(deviceID, percent, exponential, exponent, nil); err == nil {
+ 				ddc.WaitPending()
+-				fmt.Printf("Set %s to %d%%\n", deviceID, percent)
++				fmt.Printf("Set %s to %.1f%%\n", deviceID, percent)
+ 				return
+ 			}
+ 			log.Debugf("ddc.SetBrightness failed: %v", err)
+@@ -249,7 +250,7 @@
+ 	log.Fatalf("Failed to set brightness for device: %s", deviceID)
+ }
+ 
+-func tryLogindBrightness(subsystem, name, deviceID string, percent int, exponential bool, exponent float64) bool {
++func tryLogindBrightness(subsystem, name, deviceID string, percent float64, exponential bool, exponent float64) bool {
+ 	sysfs, err := brightness.NewSysfsBackend()
+ 	if err != nil {
+ 		log.Debugf("NewSysfsBackend failed: %v", err)
+@@ -275,8 +276,8 @@
+ 		return false
+ 	}
+ 
+-	log.Debugf("set %s to %d%% (%d) via logind", deviceID, percent, value)
+-	fmt.Printf("Set %s to %d%%\n", deviceID, percent)
++	log.Debugf("set %s to %.1f%% (%d) via logind", deviceID, percent, value)
++	fmt.Printf("Set %s to %.1f%%\n", deviceID, percent)
+ 	return true
+ }
+ 
+@@ -297,7 +298,7 @@
+ 
+ 	for _, device := range allDevices {
+ 		if device.ID == deviceID {
+-			fmt.Printf("%s: %d%% (%d/%d)\n",
++			fmt.Printf("%s: %.1f%% (%d/%d)\n",
+ 				device.ID,
+ 				device.CurrentPercent,
+ 				device.Current,
+--- a/internal/server/brightness/ddc.go
++++ b/internal/server/brightness/ddc.go
+@@ -380,11 +380,11 @@
+ 	return connectors
+ }
+ 
+-func (b *DDCBackend) SetBrightness(id string, value int, exponential bool, callback func()) error {
++func (b *DDCBackend) SetBrightness(id string, value float64, exponential bool, callback func()) error {
+ 	return b.SetBrightnessWithExponent(id, value, exponential, 1.2, callback)
+ }
+ 
+-func (b *DDCBackend) SetBrightnessWithExponent(id string, value int, exponential bool, exponent float64, callback func()) error {
++func (b *DDCBackend) SetBrightnessWithExponent(id string, value float64, exponential bool, exponent float64, callback func()) error {
+ 	_, ok := b.devices.Load(id)
+ 
+ 	if !ok {
+@@ -398,8 +398,8 @@
+ 		return fmt.Errorf("device not found: %s", id)
+ 	}
+ 
+-	if value < 0 {
+-		return fmt.Errorf("value out of range: %d", value)
++	if value < 0 || value > 100 {
++		return fmt.Errorf("value out of range: %v", value)
+ 	}
+ 
+ 	b.debounceMutex.Lock()
+@@ -441,7 +441,7 @@
+ 	return nil
+ }
+ 
+-func (b *DDCBackend) setBrightnessImmediateWithExponent(id string, value int) error {
++func (b *DDCBackend) setBrightnessImmediateWithExponent(id string, value float64) error {
+ 	dev, ok := b.devices.Load(id)
+ 
+ 	if !ok {
+@@ -507,7 +507,7 @@
+ 		return fmt.Errorf("set vcp feature: %w", err)
+ 	}
+ 
+-	log.Debugf("set %s to %d/%d", id, raw, maxValue)
++	log.Debugf("set %s to %d/%d (%.1f%%)", id, raw, maxValue, value)
+ 
+ 	dev.max = maxValue
+ 	dev.lastBrightness = raw
+@@ -531,16 +531,16 @@
+ 	return nil
+ }
+ 
+-func ddcRawFromPercent(percent, maxValue int) int {
++func ddcRawFromPercent(percent float64, maxValue int) int {
+ 	percent = min(max(percent, 0), 100)
+-	return int(math.Round(float64(percent*maxValue) / 100))
++	return int(math.Round(percent * float64(maxValue) / 100))
+ }
+ 
+-func ddcPercentFromRaw(raw, maxValue int) int {
++func ddcPercentFromRaw(raw, maxValue int) float64 {
+ 	if maxValue <= 0 {
+ 		return 0
+ 	}
+-	return min(int(math.Round(float64(raw*100)/float64(maxValue))), 100)
++	return min(float64(raw)*100/float64(maxValue), 100)
+ }
+ 
+ func (b *DDCBackend) getVCPFeature(fd int, vcp byte) (*ddcCapability, error) {
+--- a/internal/server/brightness/handlers.go
++++ b/internal/server/brightness/handlers.go
+@@ -38,7 +38,7 @@
+ 		return
+ 	}
+ 
+-	percent, err := params.Int(req.Params, "percent")
++	percent, err := params.Float(req.Params, "percent")
+ 	if err != nil {
+ 		conn.RespondError(req.ID, err.Error())
+ 		return
+--- a/internal/server/brightness/manager.go
++++ b/internal/server/brightness/manager.go
+@@ -3,6 +3,7 @@
+ import (
+ 	"errors"
+ 	"fmt"
++	"math"
+ 	"sort"
+ 	"strings"
+ 	"time"
+@@ -150,6 +151,20 @@
+ 	}
+ 
+ 	allDevices = append(allDevices, m.softwareDevices(allDevices)...)
++	if gamma := m.gamma.Load(); gamma != nil {
++		levels := gamma.GetOutputBrightness()
++		for i := range allDevices {
++			if allDevices[i].Class != ClassBacklight {
++				continue
++			}
++			for name, level := range levels {
++				if internalOutputPattern().MatchString(name) && level < 100 {
++					allDevices[i].CurrentPercent = float64(level) / 100.0
++					break
++				}
++			}
++		}
++	}
+ 	sortDevices(allDevices)
+ 
+ 	m.stateMutex.Lock()
+@@ -167,20 +182,20 @@
+ 	m.NotifySubscribers()
+ }
+ 
+-func (m *Manager) SetBrightness(deviceID string, percent int) error {
++func (m *Manager) SetBrightness(deviceID string, percent float64) error {
+ 	return m.SetBrightnessWithMode(deviceID, percent, m.exponential)
+ }
+ 
+-func (m *Manager) SetBrightnessWithMode(deviceID string, percent int, exponential bool) error {
++func (m *Manager) SetBrightnessWithMode(deviceID string, percent float64, exponential bool) error {
+ 	return m.SetBrightnessWithExponent(deviceID, percent, exponential, 1.2)
+ }
+ 
+-func (m *Manager) SetBrightnessWithExponent(deviceID string, percent int, exponential bool, exponent float64) error {
+-	if percent < 0 {
+-		return fmt.Errorf("percent out of range: %d", percent)
++func (m *Manager) SetBrightnessWithExponent(deviceID string, percent float64, exponential bool, exponent float64) error {
++	if percent < 0 || percent > 100 {
++		return fmt.Errorf("percent out of range: %v", percent)
+ 	}
+ 
+-	log.Debugf("SetBrightness: %s to %d%%", deviceID, percent)
++	log.Debugf("SetBrightness: %s to %.1f%%", deviceID, percent)
+ 
+ 	m.stateMutex.Lock()
+ 	currentState := m.state
+@@ -225,7 +240,7 @@
+ 			err = fmt.Errorf("no gamma control for %s", deviceID)
+ 			break
+ 		}
+-		err = gamma.SetOutputBrightness(strings.TrimPrefix(deviceID, softwareIDPrefix), percent)
++		err = gamma.SetOutputBrightness(strings.TrimPrefix(deviceID, softwareIDPrefix), int(math.Round(percent)))
+ 	case m.logindReady && m.logindBackend != nil:
+ 		log.Debugf("Calling logind backend for %s", deviceID)
+ 		err = m.setViaSysfsWithLogindWithExponent(deviceID, percent, exponential, exponent)
+@@ -241,6 +256,22 @@
+ 		return fmt.Errorf("failed to set brightness: %w", err)
+ 	}
+ 
++	if deviceClass == ClassBacklight {
++		if gamma := m.gamma.Load(); gamma != nil {
++			level := 100
++			if percent < 1 {
++				level = int(math.Round(percent * 100))
++			}
++			for _, name := range gamma.ListOutputs() {
++				if internalOutputPattern().MatchString(name) {
++					if err := gamma.SetOutputBrightness(name, level); err != nil {
++						log.Debugf("failed to dim %s for sub-1%% brightness: %v", name, err)
++					}
++				}
++			}
++		}
++	}
++
+ 	if deviceClass != ClassDDC {
+ 		log.Debugf("Queueing broadcast for %s", deviceID)
+ 		m.debouncedBroadcast(deviceID)
+@@ -261,7 +292,7 @@
+ 	currentState := m.state
+ 	m.stateMutex.RUnlock()
+ 
+-	var currentPercent int
++	var currentPercent float64
+ 	var found bool
+ 
+ 	for _, dev := range currentState.Devices {
+@@ -276,7 +307,7 @@
+ 		return fmt.Errorf("device not found: %s", deviceID)
+ 	}
+ 
+-	newPercent := max(min(currentPercent+step, 100), 0)
++	newPercent := max(min(currentPercent+float64(step), 100), 0)
+ 
+ 	return m.SetBrightnessWithExponent(deviceID, newPercent, exponential, exponent)
+ }
+@@ -285,7 +316,7 @@
+ 	return m.IncrementBrightness(deviceID, -step)
+ }
+ 
+-func (m *Manager) setViaSysfsWithLogindWithExponent(deviceID string, percent int, exponential bool, exponent float64) error {
++func (m *Manager) setViaSysfsWithLogindWithExponent(deviceID string, percent float64, exponential bool, exponent float64) error {
+ 	parts := strings.SplitN(deviceID, ":", 2)
+ 	if len(parts) != 2 {
+ 		return fmt.Errorf("invalid device id: %s", deviceID)
+@@ -311,7 +342,7 @@
+ 		return m.sysfsBackend.SetBrightnessWithExponent(deviceID, percent, exponential, exponent)
+ 	}
+ 
+-	log.Debugf("set %s to %d%% (%d/%d) via logind", deviceID, percent, value, dev.maxBrightness)
++	log.Debugf("set %s to %.1f%% (%d/%d) via logind", deviceID, percent, value, dev.maxBrightness)
+ 	return nil
+ }
+ 
+@@ -361,7 +392,7 @@
+ 
+ 	update := DeviceUpdate{Device: *targetDevice}
+ 
+-	log.Debugf("Broadcasting device update: %s at %d%%", deviceID, targetDevice.CurrentPercent)
++	log.Debugf("Broadcasting device update: %s at %.1f%%", deviceID, targetDevice.CurrentPercent)
+ 
+ 	m.updateSubscribers.Publish(update)
+ }
+--- a/internal/server/brightness/native_linux.go
++++ b/internal/server/brightness/native_linux.go
+@@ -25,7 +25,7 @@
+ 
+ 	log.Infof("Sysfs backend initialized with %d devices", len(devices))
+ 	for _, d := range devices {
+-		log.Debugf("  - %s: %s (%d%%)", d.ID, d.Name, d.CurrentPercent)
++		log.Debugf("  - %s: %s (%.1f%%)", d.ID, d.Name, d.CurrentPercent)
+ 	}
+ 
+ 	m.sysfsBackend = sysfs
+--- a/internal/server/brightness/software.go
++++ b/internal/server/brightness/software.go
+@@ -63,6 +63,9 @@
+ 	uncovered := uncoveredOutputs(outputs, hasBacklight, ddcConnectors)
+ 	levels := gamma.GetOutputBrightness()
+ 	for _, name := range takenOverOutputs(outputs, uncovered, levels) {
++		if hasBacklight && internalOutputPattern().MatchString(name) {
++			continue
++		}
+ 		if err := gamma.SetOutputBrightness(name, 100); err != nil {
+ 			log.Debugf("failed to drop software brightness for %s: %v", name, err)
+ 		}
+@@ -84,7 +87,7 @@
+ 			Name:           name,
+ 			Current:        percent,
+ 			Max:            100,
+-			CurrentPercent: percent,
++			CurrentPercent: float64(percent),
+ 			Backend:        "gamma",
+ 		})
+ 	}
+--- a/internal/server/brightness/sysfs.go
++++ b/internal/server/brightness/sysfs.go
+@@ -181,18 +181,18 @@
+ 	return dev, nil
+ }
+ 
+-func (b *SysfsBackend) SetBrightness(id string, percent int, exponential bool) error {
++func (b *SysfsBackend) SetBrightness(id string, percent float64, exponential bool) error {
+ 	return b.SetBrightnessWithExponent(id, percent, exponential, 1.2)
+ }
+ 
+-func (b *SysfsBackend) SetBrightnessWithExponent(id string, percent int, exponential bool, exponent float64) error {
++func (b *SysfsBackend) SetBrightnessWithExponent(id string, percent float64, exponential bool, exponent float64) error {
+ 	dev, err := b.GetDevice(id)
+ 	if err != nil {
+ 		return err
+ 	}
+ 
+-	if percent < 0 {
+-		return fmt.Errorf("percent out of range: %d", percent)
++	if percent < 0 || percent > 100 {
++		return fmt.Errorf("percent out of range: %v", percent)
+ 	}
+ 
+ 	value := b.PercentToValueWithExponent(percent, dev, exponential, exponent)
+@@ -213,46 +213,44 @@
+ 		return fmt.Errorf("write brightness: %w", err)
+ 	}
+ 
+-	log.Debugf("set %s to %d%% (%d/%d) via direct sysfs", id, percent, value, dev.maxBrightness)
++	log.Debugf("set %s to %.1f%% (%d/%d) via direct sysfs", id, percent, value, dev.maxBrightness)
+ 
+ 	return nil
+ }
+ 
+-func (b *SysfsBackend) PercentToValue(percent int, dev *sysfsDevice, exponential bool) int {
++func (b *SysfsBackend) PercentToValue(percent float64, dev *sysfsDevice, exponential bool) int {
+ 	return b.PercentToValueWithExponent(percent, dev, exponential, 1.2)
+ }
+ 
+-func (b *SysfsBackend) PercentToValueWithExponent(percent int, dev *sysfsDevice, exponential bool, exponent float64) int {
+-	if percent == 0 {
++func (b *SysfsBackend) PercentToValueWithExponent(percent float64, dev *sysfsDevice, exponential bool, exponent float64) int {
++	if percent < 1 {
+ 		return dev.minValue
+ 	}
++	if percent > 100 {
++		percent = 100
++	}
+ 
+ 	usableRange := dev.maxBrightness - dev.minValue
+-	var value int
+-
++	normalizedPercent := (percent - 1.0) / 99.0
++	hardwarePercent := normalizedPercent
+ 	if exponential {
+-		normalizedPercent := float64(percent-1) / 99.0
+-		hardwarePercent := math.Pow(normalizedPercent, exponent)
+-		value = dev.minValue + int(math.Round(hardwarePercent*float64(usableRange)))
+-	} else {
+-		value = dev.minValue + ((percent - 1) * usableRange / 99)
++		hardwarePercent = math.Pow(normalizedPercent, exponent)
+ 	}
+-
++	value := dev.minValue + int(math.Round(hardwarePercent*float64(usableRange)))
+ 	if value < dev.minValue {
+ 		value = dev.minValue
+ 	}
+ 	if value > dev.maxBrightness {
+ 		value = dev.maxBrightness
+ 	}
+-
+ 	return value
+ }
+ 
+-func (b *SysfsBackend) ValueToPercent(value int, dev *sysfsDevice, exponential bool) int {
++func (b *SysfsBackend) ValueToPercent(value int, dev *sysfsDevice, exponential bool) float64 {
+ 	return b.ValueToPercentWithExponent(value, dev, exponential, 1.2)
+ }
+ 
+-func (b *SysfsBackend) ValueToPercentWithExponent(value int, dev *sysfsDevice, exponential bool, exponent float64) int {
++func (b *SysfsBackend) ValueToPercentWithExponent(value int, dev *sysfsDevice, exponential bool, exponent float64) float64 {
+ 	if value <= dev.minValue {
+ 		if dev.minValue == 0 && value == 0 {
+ 			return 0
+@@ -261,26 +259,23 @@
+ 	}
+ 
+ 	usableRange := dev.maxBrightness - dev.minValue
+-	if usableRange == 0 {
++	if usableRange <= 0 {
+ 		return 100
+ 	}
+ 
+-	var percent int
+-
++	hardwarePercent := float64(value-dev.minValue) / float64(usableRange)
++	var percent float64
+ 	if exponential {
+-		hardwarePercent := float64(value-dev.minValue) / float64(usableRange)
+ 		normalizedPercent := math.Pow(hardwarePercent, 1.0/exponent)
+-		percent = 1 + int(math.Round(normalizedPercent*99.0))
++		percent = 1 + math.Round(normalizedPercent*99.0)
+ 	} else {
+-		percent = 1 + int(math.Round(float64(value-dev.minValue)*99.0/float64(usableRange)))
+-	}
+-
+-	if percent > 100 {
+-		percent = 100
++		percent = 1 + math.Round(hardwarePercent*99.0)
+ 	}
+ 	if percent < 1 {
+ 		percent = 1
+ 	}
+-
++	if percent > 100 {
++		percent = 100
++	}
+ 	return percent
+ }
+--- a/internal/server/brightness/sysfs_test.go
++++ b/internal/server/brightness/sysfs_test.go
+@@ -10,7 +10,7 @@
+ 	tests := []struct {
+ 		name      string
+ 		device    *sysfsDevice
+-		percent   int
++		percent   float64
+ 		wantValue int
+ 		tolerance int
+ 	}{
+@@ -59,7 +59,7 @@
+ 
+ 			gotPercent := b.ValueToPercent(got, tt.device, false)
+ 			if tt.percent > 1 && gotPercent == 0 {
+-				t.Errorf("valueToPercent() returned 0 for non-zero input (percent=%d, got value=%d)", tt.percent, got)
++				t.Errorf("valueToPercent() returned 0 for non-zero input (percent=%.1f, got value=%d)", tt.percent, got)
+ 			}
+ 		})
+ 	}
+@@ -70,7 +70,7 @@
+ 		name        string
+ 		device      *sysfsDevice
+ 		value       int
+-		wantPercent int
++		wantPercent float64
+ 	}{
+ 		{
+ 			name:        "backlight min value",
+@@ -197,3 +197,16 @@
+ 		t.Error("user-controlled LED missing from brightness devices")
+ 	}
+ }
++
++func TestSysfsBackend_SubPercentFloorsAtHardwareMinimum(t *testing.T) {
++	b := &SysfsBackend{}
++	dev := &sysfsDevice{maxBrightness: 192000, minValue: 1, class: ClassBacklight}
++	for _, percent := range []float64{0, 0.1, 0.5, 0.9, 1} {
++		if got := b.PercentToValueWithExponent(percent, dev, true, 1.2); got != dev.minValue {
++			t.Errorf("%.1f%% should map to the hardware minimum %d, got %d", percent, dev.minValue, got)
++		}
++	}
++	if got := b.PercentToValueWithExponent(2, dev, true, 1.2); got <= dev.minValue {
++		t.Errorf("2%% should be above the hardware minimum, got %d", got)
++	}
++}
+--- a/internal/server/brightness/types.go
++++ b/internal/server/brightness/types.go
+@@ -25,7 +25,7 @@
+ 	Name           string      `json:"name"`
+ 	Current        int         `json:"current"`
+ 	Max            int         `json:"max"`
+-	CurrentPercent int         `json:"currentPercent"`
++	CurrentPercent float64     `json:"currentPercent"`
+ 	Backend        string      `json:"backend"`
+ }
+ 
+@@ -40,7 +40,7 @@
+ type Backend interface {
+ 	Rescan() error
+ 	GetDevices() ([]Device, error)
+-	SetBrightnessWithExponent(id string, percent int, exponential bool, exponent float64) error
++	SetBrightnessWithExponent(id string, percent float64, exponential bool, exponent float64) error
+ }
+ 
+ type deviceMonitor interface {
+@@ -111,7 +111,7 @@
+ }
+ 
+ type ddcPendingSet struct {
+-	percent  int
++	percent  float64
+ 	callback func()
+ }
+ 
+--- a/internal/server/brightness/udev_linux.go
++++ b/internal/server/brightness/udev_linux.go
+@@ -251,6 +251,6 @@
+ 		return
+ 	}
+ 
+-	log.Debugf("Udev brightness change: %s -> %d (%d%%)", deviceID, rawBrightness, percent)
++	log.Debugf("Udev brightness change: %s -> %d (%.1f%%)", deviceID, rawBrightness, percent)
+ 	m.broadcastDeviceUpdate(deviceID)
+ }
+--- a/internal/server/brightness/udev_linux_test.go
++++ b/internal/server/brightness/udev_linux_test.go
+@@ -68,7 +68,7 @@
+ 		t.Errorf("expected Current=750, got %d", dev.Current)
+ 	}
+ 	if dev.CurrentPercent != 75 {
+-		t.Errorf("expected CurrentPercent=75, got %d", dev.CurrentPercent)
++		t.Errorf("expected CurrentPercent=75, got %.1f", dev.CurrentPercent)
+ 	}
+ }
+ 
