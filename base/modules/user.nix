@@ -15,6 +15,7 @@ let
 
   monitui = pkgs.callPackage ../pkgs/monitui.nix { };
   d4s = pkgs.callPackage ../pkgs/d4s.nix { };
+  hangar = pkgs.callPackage ../pkgs/hangar.nix { };
 
   # DMS only accepts whole percentages and clamps the slider at 1%. Keep the
   # normal 1-100% curve, and dim through the gamma ramp for 0.9-0.0%.
@@ -152,6 +153,7 @@ let
     pkgs-unstable.claude-code
     d4s
     monitui
+    hangar
     fd
     neovim
     # Neovim language servers / formatters / tools
