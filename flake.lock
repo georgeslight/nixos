@@ -19,22 +19,6 @@
     "dank-qml-common_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1797621214,
-        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-qml-common",
-        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-qml-common",
-        "type": "github"
-      }
-    },
-    "dank-qml-common_3": {
-      "flake": false,
-      "locked": {
         "lastModified": 1797534662,
         "narHash": "sha256-eGI8BrI4tBsJOOmROGzqqVVxJhLNziJRt9VrYjU3R3A=",
         "owner": "duxlabs-dev",
@@ -48,7 +32,39 @@
         "type": "github"
       }
     },
+    "dank-qml-common_3": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798293944,
+        "narHash": "sha256-NAIM6RZ1YXNdL1QDyZu9vowNmn76QiRu2JgS422ojHE=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "rev": "24cc4de4e6742a333d3304c960d1289ef10d6906",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "type": "github"
+      }
+    },
     "dank-qml-common_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798293944,
+        "narHash": "sha256-NAIM6RZ1YXNdL1QDyZu9vowNmn76QiRu2JgS422ojHE=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "rev": "24cc4de4e6742a333d3304c960d1289ef10d6906",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "type": "github"
+      }
+    },
+    "dank-qml-common_5": {
       "flake": false,
       "locked": {
         "lastModified": 1797621214,
@@ -64,32 +80,10 @@
         "type": "github"
       }
     },
-    "dfiles": {
+    "dms": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
         "dux-qt-runtime": "dux-qt-runtime",
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797832598,
-        "narHash": "sha256-QKpXLMpdeih9QH6KJw/ZHpVHmvVjgYeYmGsTUiidZTk=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-files",
-        "rev": "f4971fa64f10f1e2aa4af5d70ac92a2716652931",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-files",
-        "type": "github"
-      }
-    },
-    "dms": {
-      "inputs": {
-        "dank-qml-common": "dank-qml-common_2",
-        "dux-qt-runtime": "dux-qt-runtime_2",
         "flake-compat": "flake-compat",
         "nixpkgs": [
           "nixpkgs"
@@ -112,8 +106,8 @@
     },
     "dux-calendar": {
       "inputs": {
-        "dank-qml-common": "dank-qml-common_3",
-        "dux-qt-runtime": "dux-qt-runtime_3",
+        "dank-qml-common": "dank-qml-common_2",
+        "dux-qt-runtime": "dux-qt-runtime_2",
         "nixpkgs": "nixpkgs"
       },
       "locked": {
@@ -131,11 +125,53 @@
         "type": "github"
       }
     },
-    "dux-greeter": {
+    "dux-edit": {
+      "inputs": {
+        "dank-qml-common": "dank-qml-common_3",
+        "dux-qt-runtime": "dux-qt-runtime_3",
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1798370135,
+        "narHash": "sha256-dz4JIXuMxPfMIt4CUHZnzY58bMYQDsu26TW7Btp4vlM=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-edit",
+        "rev": "85e65b79fb8a450d1445c87c09c03268c4fd897b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-edit",
+        "type": "github"
+      }
+    },
+    "dux-files": {
       "inputs": {
         "dank-qml-common": "dank-qml-common_4",
         "dux-qt-runtime": "dux-qt-runtime_4",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798368271,
+        "narHash": "sha256-TsjPuEd4WIekGtI+SmOfziG6Qi4N6/E427xyGPFVD3o=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-files",
+        "rev": "8049f30537a13d7268ff2766981db17766c0d67b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-files",
+        "type": "github"
+      }
+    },
+    "dux-greeter": {
+      "inputs": {
+        "dank-qml-common": "dank-qml-common_5",
+        "dux-qt-runtime": "dux-qt-runtime_5",
+        "nixpkgs": "nixpkgs_3"
       },
       "locked": {
         "lastModified": 1797865078,
@@ -152,27 +188,6 @@
       }
     },
     "dux-qt-runtime": {
-      "inputs": {
-        "nixpkgs": [
-          "dfiles",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797619750,
-        "narHash": "sha256-w+eztNcsSCuPS1Zor888fNmAzJFiDrggnbywvWqXKis=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-qt-runtime",
-        "rev": "9883f70c5fd83c87b28cca1fe8d2cac20cf876e6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-qt-runtime",
-        "type": "github"
-      }
-    },
-    "dux-qt-runtime_2": {
       "inputs": {
         "nixpkgs": [
           "dms",
@@ -193,7 +208,7 @@
         "type": "github"
       }
     },
-    "dux-qt-runtime_3": {
+    "dux-qt-runtime_2": {
       "inputs": {
         "nixpkgs": [
           "dux-calendar",
@@ -214,7 +229,49 @@
         "type": "github"
       }
     },
+    "dux-qt-runtime_3": {
+      "inputs": {
+        "nixpkgs": [
+          "dux-edit",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798298258,
+        "narHash": "sha256-X5/+SQlL5aICbR+mOROk8NcG0ZKg5lHvjkMAliJhzZg=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "rev": "528880a2ffa180828925fd9fc07595a1c2f0f69e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "type": "github"
+      }
+    },
     "dux-qt-runtime_4": {
+      "inputs": {
+        "nixpkgs": [
+          "dux-files",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798298258,
+        "narHash": "sha256-X5/+SQlL5aICbR+mOROk8NcG0ZKg5lHvjkMAliJhzZg=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "rev": "528880a2ffa180828925fd9fc07595a1c2f0f69e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "type": "github"
+      }
+    },
+    "dux-qt-runtime_5": {
       "inputs": {
         "nixpkgs": [
           "dux-greeter",
@@ -270,7 +327,7 @@
     "nixos-wsl": {
       "inputs": {
         "flake-compat": "flake-compat_2",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
         "lastModified": 1796594010,
@@ -337,6 +394,22 @@
     },
     "nixpkgs_3": {
       "locked": {
+        "lastModified": 1792773339,
+        "narHash": "sha256-rZLrzrC6i+jnTAlvPZHogKDulY7WWDEv9hJeHieO7Zw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "3ec636362e1816bc2f0888fa0fa2c69f1bc9e504",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
         "lastModified": 1796288735,
         "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
@@ -351,7 +424,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1797808816,
         "narHash": "sha256-vJFigjmXHH8iHNqF5rExgZeRZktXNgyxaGLo+jFnY28=",
@@ -386,12 +459,13 @@
     },
     "root": {
       "inputs": {
-        "dfiles": "dfiles",
         "dms": "dms",
         "dux-calendar": "dux-calendar",
+        "dux-edit": "dux-edit",
+        "dux-files": "dux-files",
         "dux-greeter": "dux-greeter",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_5",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex"
       }

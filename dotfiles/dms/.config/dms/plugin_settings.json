@@ -42,5 +42,9 @@
     "enabled": true,
     "trigger": "=",
     "calcEngine": "default"
+  },
+  "displayManager": {
+    "enabled": true,
+    "dataVersion": 2
   }
 }

@@ -87,7 +87,11 @@
       ],
       "showOnLastDisplay": true,
       "leftWidgets": [
-        "launcherButton",
+        {
+          "id": "launcherButton",
+          "enabled": true,
+          "launcherLogoMode": "apps"
+        },
         {
           "id": "workspaceSwitcher",
           "enabled": true,
@@ -183,6 +187,10 @@
           "id": "vpn",
           "enabled": true
         },
+        {
+          "id": "displayManager",
+          "enabled": true
+        },
         "controlCenterButton",
         {
           "id": "powerMenuButton",
@@ -217,7 +225,8 @@
       "hoverPopouts": false,
       "hoverPopoutDelay": 0,
       "island": false,
-      "dot": false
+      "dot": false,
+      "scrollEnabled": false
     }
   ],
   "configVersion": 52,
@@ -831,5 +840,6 @@
   "iconTileStyle": "tonal",
   "iconFileStyle": "color",
   "connectedFrameBarStyleBackups": {},
-  "frameEnabled": false
+  "frameEnabled": false,
+  "osdBrightnessEnabled": true
 }

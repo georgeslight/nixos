@@ -699,10 +699,15 @@ do
     vim.lsp.config(
         "jdtls",
         __wrapConfig({
-            cmd = {
-                "jdtls",
-                "--java-executable",
-                "java",
+            settings = {
+                java = {
+                    configuration = { updateBuildConfiguration = "automatic" },
+                    import = {
+                        gradle = {
+                            java = { home = "/etc/jdk-17" },
+                        },
+                    },
+                },
             },
         })
     )

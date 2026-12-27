@@ -26,6 +26,10 @@
       "repo": "https://github.com/gylove1994/deepseek-dms-widget",
       "commit": "31548fbe001c4ab122ec0d5e558bda7687db6d4b"
     },
+    "displayManager": {
+      "repo": "https://github.com/felri/display-manager-plugin-niri-dank-linux",
+      "commit": "ba8e9418e0393ca3e9bbcda76be044f126cbed14"
+    },
     "dmsNothingX": {
       "repo": "https://github.com/Bestello/dms-nothingx",
       "commit": "98f1cb629fdde853932054eec1bdbec980e0bb32"

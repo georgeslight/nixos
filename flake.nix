@@ -11,10 +11,11 @@
     };
     dux-greeter.url = "github:duxlabs-dev/dux-greeter";
     dux-calendar.url = "github:georgeslight/dux-calendar/feat/edit-single-recurring-ocurrence";
-    dfiles = {
+    dux-files = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    dux-edit.url = "github:duxlabs-dev/dux-edit";
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -69,7 +70,8 @@
             ./base/config.nix
             ./hosts/fw13/configuration-niri.nix
             dux-greeter.nixosModules.default
-            inputs.dfiles.nixosModules.dux-files
+            inputs.dux-files.nixosModules.dux-files
+            inputs.dux-edit.nixosModules.dux-edit
             inputs.rex.nixosModules.default
           ];
         };
