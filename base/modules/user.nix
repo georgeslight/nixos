@@ -192,6 +192,11 @@ in
     "/share/tmux-plugins"
   ];
 
+  # jdtls runs Gradle imports with the JVM it was started with (JDK 25).
+  # Wrapper versions from older Spring Boot projects (e.g. Gradle 7.5.1) fail
+  # on JDK 25, so expose a stable JDK 17 path for jdtls to launch Gradle.
+  environment.etc."jdk-17".source = pkgs-unstable.temurin-bin-17;
+
   environment.systemPackages =
     commonPackages
     ++ packages.userPackages
