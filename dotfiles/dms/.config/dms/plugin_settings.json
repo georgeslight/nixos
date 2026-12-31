@@ -46,5 +46,13 @@
   "displayManager": {
     "enabled": true,
     "dataVersion": 2
+  },
+  "emojiLauncher": {
+    "enabled": true,
+    "trigger": ":e"
+  },
+  "dankKDEConnect": {
+    "enabled": true,
+    "selectedDeviceId": "eade6833_e549_4de5_931a_3acbfe1e4b30"
   }
 }

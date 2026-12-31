@@ -17,10 +17,15 @@
       "repo": "https://github.com/coldi1337/DankChat",
       "commit": "59f39c334ce61357ef1f96736aa730bf20b6e205"
     },
+    "dankKDEConnect": {
+      "repo": "https://github.com/duxlabs-dev/dux-plugins",
+      "path": "DankKDEConnect",
+      "commit": "e48729c399fa81468e5425c0a5b2a1ca1da86138"
+    },
     "dankPomodoroTimer": {
       "repo": "https://github.com/duxlabs-dev/dux-plugins",
       "path": "DankPomodoroTimer",
-      "commit": "be0b733a4036e0d1e5b3a1f11933569e61719be3"
+      "commit": "e48729c399fa81468e5425c0a5b2a1ca1da86138"
     },
     "deepseekWidget": {
       "repo": "https://github.com/gylove1994/deepseek-dms-widget",
@@ -33,6 +38,10 @@
     "dmsNothingX": {
       "repo": "https://github.com/Bestello/dms-nothingx",
       "commit": "98f1cb629fdde853932054eec1bdbec980e0bb32"
+    },
+    "emojiLauncher": {
+      "repo": "https://github.com/devnullvoid/dms-emoji-launcher",
+      "commit": "b24315e6958d5d226c80f2a6aee7d2199e63428b"
     },
     "nixPackageRunner": {
       "repo": "https://github.com/iahccc/NixPackageRunner",

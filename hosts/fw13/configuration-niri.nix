@@ -90,6 +90,8 @@
   # DBus service for storage device management.
   services.udisks2.enable = true;
 
+  programs.kdeconnect.enable = true;
+
   # Rex remote host: a shared server run as the rex account. Members of the
   # rex group (ligero) can connect over /run/rex/server.sock.
   services.rex.enable = true;
